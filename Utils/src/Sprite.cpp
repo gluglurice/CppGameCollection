@@ -54,10 +54,17 @@ void CSprite::Update(const float delta_time)
 		break;
 	case PS_CYCLE_TERMINAL:
 		m_waited_time += delta_time;
-
-		if (m_cur_frame == m_frame_count - 1)
+		if (m_cur_frame == 0)
 		{
 			if (m_waited_time >= m_cycle_terminal)
+			{
+				m_cur_frame++;
+				m_waited_time = 0.0f;
+			}
+		}
+		else if (m_cur_frame == m_frame_count - 1)
+		{
+			if (m_waited_time >= m_frame_terminal)
 			{
 				m_cur_frame = 0;
 				m_waited_time = 0.0f;

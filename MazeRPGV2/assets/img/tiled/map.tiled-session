@@ -1,5 +1,5 @@
 {
-    "activeFile": "levels/level_2.tmx",
+    "activeFile": "levels/level_0.tmx",
     "expandedProjectPaths": [
         "levels",
         "."
@@ -36,7 +36,7 @@
             "selectedLayer": 2,
             "viewCenter": {
                 "x": 190.49999999999997,
-                "y": 118.33333333333334
+                "y": 168.5
             }
         },
         "levels/level_1.tmx": {
@@ -79,11 +79,11 @@
     ],
     "project": "map.tiled-project",
     "recentFiles": [
+        "levels/level_2.tmx",
+        "levels/level_1.tmx",
+        "levels/level_0.tmx",
         "Enemies.tsx",
         "Objects.tsx",
-        "levels/level_0.tmx",
-        "levels/level_1.tmx",
-        "levels/level_2.tmx",
         "level_0.tmx",
         "map.tmx",
         "Dungeon.tsx",
