@@ -18,3 +18,5 @@ void class::Set##name(type val)\
 {\
     member = val;\
 }
+
+std::wstring StringToWString(const char* text, const char* encoding = "UTF-8");

@@ -20,11 +20,18 @@ public:
 
 GET_SET_FUN_DECLAR(Camp, m_camp, Camp)
 GET_SET_FUN_DECLAR(Type, m_type, Type)
+GET_SET_FUN_DECLAR(string, m_name, Name)
+GET_SET_FUN_DECLAR(int, m_hp, HP)
+GET_SET_FUN_DECLAR(int, m_max_hp, MaxHP)
+GET_SET_FUN_DECLAR(int, m_mp, MP)
+GET_SET_FUN_DECLAR(int, m_max_mp, MaxMP)
+GET_SET_FUN_DECLAR(int, m_atk, Atk)
+GET_SET_FUN_DECLAR(int, m_def, Def)
 
 public:
 	CCharacter();
 
-	CCharacter(CVector3D center, CVector3D position_logic, CVector3D position_render, CVector3D rotation, CVector3D scale, int tile_size, Direction direction, float velocity, State state, CActor::SpritesMap sprites, Camp camp, Type type);
+	CCharacter(CVector3D center, CVector3D position_logic, CVector3D position_render, CVector3D rotation, CVector3D scale, int tile_size, Direction direction, float velocity, State state, CActor::SpritesMap sprites, Camp camp, Type type, string name, int max_hp, int max_mp, int atk, int def);
 
 	~CCharacter();
 

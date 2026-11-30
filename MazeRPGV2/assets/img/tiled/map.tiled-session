@@ -1,5 +1,5 @@
 {
-    "activeFile": "levels/level_0.tmx",
+    "activeFile": "levels/level_2.tmx",
     "expandedProjectPaths": [
         "levels",
         "."
@@ -74,9 +74,9 @@
     ],
     "project": "map.tiled-project",
     "recentFiles": [
-        "levels/level_2.tmx",
-        "levels/level_1.tmx",
         "levels/level_0.tmx",
+        "levels/level_1.tmx",
+        "levels/level_2.tmx",
         "Objects.tsx",
         "level_0.tmx",
         "map.tmx",

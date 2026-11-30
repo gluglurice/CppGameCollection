@@ -45,6 +45,9 @@
     <ClInclude Include="include\DoorFC.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="include\Drug.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Actor\Character.cpp">
@@ -78,6 +81,9 @@
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="src\Actor\DoorFC.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Actor\Drug.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>

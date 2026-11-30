@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 
+#include <graphics.h>
 #include <tinyxml.h>
 
 #include "src/Solution/CSolution.h"
@@ -57,7 +58,7 @@ void CItemFC::Init()
 		xml_item->QueryIntAttribute("def", &item_def);
 		item_name = xml_item->Attribute("name");
 		std::string item_img_path = xml_item->Attribute("img_path");
-		std::wstring item_img_path_w(item_img_path.begin(), item_img_path.end());
+		std::wstring item_img_path_w = StringToWString(item_img_path.c_str(), "ANSI");
 		switch (static_cast<CItem::EItemType>(item_type))
 		{
 		case CItem::EItemType::IT_DRUG:
@@ -72,7 +73,7 @@ void CItemFC::Init()
 			item = new CItem();
 			break;
 		}
-		loadimage(&item_img, item_img_path.c_str());
+		loadimage(&item_img, item_img_path_w.c_str());
 
 		m_item_map[id] = std::make_pair(item, item_img);
 	}

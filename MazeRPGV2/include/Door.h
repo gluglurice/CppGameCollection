@@ -23,12 +23,6 @@ public:
 
 	~CDoor();
 
-	void UpdateCurSprite() override;
-
-	void UpdateState(State state, Direction direction) override;
-
-	void Update() override;
-
 	void Idle() override;
 
 	void Open();
