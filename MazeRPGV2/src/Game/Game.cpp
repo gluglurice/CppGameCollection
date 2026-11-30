@@ -302,10 +302,10 @@ void CGame::Draw()
 {
 	CGraphic::GetInstance()->BeginDraw();
 	m_map->Draw(CMap::L_TERRAIN);
-	m_map->Draw(CMap::L_ENVIRONMENT_BACKGROUND);
+	m_map->Draw(CMap::L_ENV_BG);
 	m_map->DrawObjects();
 	m_character->Draw();
-	m_map->Draw(CMap::L_ENVIRONMENT_FOREGROUND);
+	m_map->Draw(CMap::L_ENV_FG);
 	CGraphic::GetInstance()->EndDraw();
 }
 

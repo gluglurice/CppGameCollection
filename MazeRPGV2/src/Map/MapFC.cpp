@@ -76,7 +76,7 @@ CMapFC::CMapFC()
 
 					switch (elem_val)
 					{
-					case CMap::ME_DOOR_SINGLE_OPEN:
+					case CMap::ME_OBJ_DOOR_SINGLE_OPEN:
 					{
 						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
 						objects[object_position_logic] = CDoorFC::GetInstance()->CreateDoor(object_position_logic, CDoor::T_SINGLE, true);
@@ -85,11 +85,11 @@ CMapFC::CMapFC()
 						door->Open();
 					}
 						break;
-					case CMap::ME_DOOR_SINGLE_CLOSED:
+					case CMap::ME_OBJ_DOOR_SINGLE_CLOSED:
 						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
 						objects[object_position_logic] = CDoorFC::GetInstance()->CreateDoor(object_position_logic, CDoor::T_SINGLE, false);
 						break;
-					case CMap::ME_DOOR_DOUBLE_LEFT_OPEN:
+					case CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN:
 					{
 						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
 						objects[object_position_logic] = CDoorFC::GetInstance()->CreateDoor(object_position_logic, CDoor::T_DOUBLE_LEFT, true);
@@ -98,11 +98,11 @@ CMapFC::CMapFC()
 						door->Open();
 					}
 						break;
-					case CMap::ME_DOOR_DOUBLE_LEFT_CLOSED:
+					case CMap::ME_OBJ_DOOR_DOUBLE_LEFT_CLOSED:
 						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
 						objects[object_position_logic] = CDoorFC::GetInstance()->CreateDoor(object_position_logic, CDoor::T_DOUBLE_LEFT, false);
 						break;
-					case CMap::ME_DOOR_DOUBLE_RIGHT_OPEN:
+					case CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN:
 					{
 						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
 						objects[object_position_logic] = CDoorFC::GetInstance()->CreateDoor(object_position_logic, CDoor::T_DOUBLE_RIGHT, true);
@@ -111,7 +111,7 @@ CMapFC::CMapFC()
 						door->Open();
 					}
 						break;
-					case CMap::ME_DOOR_DOUBLE_RIGHT_CLOSED:
+					case CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_CLOSED:
 						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
 						objects[object_position_logic] = CDoorFC::GetInstance()->CreateDoor(object_position_logic, CDoor::T_DOUBLE_RIGHT, false);
 						break;

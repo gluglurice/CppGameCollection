@@ -32,21 +32,21 @@ void CCharacter::DetectCollision(CMap* map, CVector3D position)
 		return;
 	}
 
-	CMap::MapElem elem_obj = map->GetMap()[CMap::L_OBJECT][static_cast<int>(position.y)][static_cast<int>(position.x)];
-	CMap::MapElem elem_env_fg = map->GetMap()[CMap::L_ENVIRONMENT_FOREGROUND][static_cast<int>(position.y)][static_cast<int>(position.x)];
+	CMap::MapElem elem_obj = map->GetMap()[CMap::L_OBJ][static_cast<int>(position.y)][static_cast<int>(position.x)];
+	CMap::MapElem elem_env_fg = map->GetMap()[CMap::L_ENV_FG][static_cast<int>(position.y)][static_cast<int>(position.x)];
 	int move_tile_num = 1;
 
-	if (elem_obj == CMap::ME_DOOR_SINGLE_OPEN
-		|| elem_obj == CMap::ME_DOOR_DOUBLE_LEFT_OPEN
-		|| elem_obj == CMap::ME_DOOR_DOUBLE_RIGHT_OPEN
-		|| elem_env_fg == CMap::ME_DOOR_WALL_1
-		|| elem_env_fg == CMap::ME_DOOR_WALL_2)
+	if (elem_obj == CMap::ME_OBJ_DOOR_SINGLE_OPEN
+		|| elem_obj == CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN
+		|| elem_obj == CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN
+		|| elem_env_fg == CMap::ME_ENV_FG_DOOR_WALL_1
+		|| elem_env_fg == CMap::ME_ENV_FG_DOOR_WALL_2)
 	{
 		this->UpdateState(CCharacter::S_MOVE, this->GetDirection());
 		move_tile_num++;
 		position += CGame::UNIT_VECS[this->GetDirection()];
-		while (map->GetMap()[CMap::L_ENVIRONMENT_FOREGROUND][static_cast<int>(position.y)][static_cast<int>(position.x)] != CMap::ME_EMPTY
-			|| map->GetMap()[CMap::L_OBJECT][static_cast<int>(position.y)][static_cast<int>(position.x)] != CMap::ME_EMPTY)
+		while (map->GetMap()[CMap::L_ENV_FG][static_cast<int>(position.y)][static_cast<int>(position.x)] != CMap::ME_EMPTY
+			|| map->GetMap()[CMap::L_OBJ][static_cast<int>(position.y)][static_cast<int>(position.x)] != CMap::ME_EMPTY)
 		{
 			move_tile_num++;
 			position += CGame::UNIT_VECS[this->GetDirection()];
@@ -59,9 +59,9 @@ void CCharacter::DetectCollision(CMap* map, CVector3D position)
 		this->SetTargetPositionLogic(this->GetPositionLogic() + CGame::UNIT_VECS[this->GetDirection()] * move_tile_num);
 	}
 
-	else if (elem_obj == CMap::ME_DOOR_SINGLE_CLOSED
-		|| elem_obj == CMap::ME_DOOR_DOUBLE_LEFT_CLOSED
-		|| elem_obj == CMap::ME_DOOR_DOUBLE_RIGHT_CLOSED)
+	else if (elem_obj == CMap::ME_OBJ_DOOR_SINGLE_CLOSED
+		|| elem_obj == CMap::ME_OBJ_DOOR_DOUBLE_LEFT_CLOSED
+		|| elem_obj == CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_CLOSED)
 	{
 		map->OpenDoorRender(position);
 	}

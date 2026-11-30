@@ -41,19 +41,19 @@ bool CMap::IsWalkable(CVector3D position_logic)
 		|| m_map[CMap::L_TERRAIN][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_TERRAIN_40
 		|| m_map[CMap::L_TERRAIN][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_TERRAIN_49;
 	
-	bool is_environment_background_walkable = m_map[CMap::L_ENVIRONMENT_BACKGROUND][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_EMPTY;
+	bool is_environment_background_walkable = m_map[CMap::L_ENV_BG][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_EMPTY;
 
-	bool is_environment_foreground_walkable = m_map[CMap::L_ENVIRONMENT_FOREGROUND][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_EMPTY
-		|| m_map[CMap::L_ENVIRONMENT_FOREGROUND][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_DOOR_WALL_1
-		|| m_map[CMap::L_ENVIRONMENT_FOREGROUND][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_DOOR_WALL_2;
+	bool is_environment_foreground_walkable = m_map[CMap::L_ENV_FG][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_EMPTY
+		|| m_map[CMap::L_ENV_FG][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_ENV_FG_DOOR_WALL_1
+		|| m_map[CMap::L_ENV_FG][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_ENV_FG_DOOR_WALL_2;
 
-	bool is_object_walkable = m_map[CMap::L_OBJECT][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_EMPTY
-		|| m_map[CMap::L_OBJECT][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_DOOR_SINGLE_OPEN
-		|| m_map[CMap::L_OBJECT][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_DOOR_DOUBLE_LEFT_OPEN
-		|| m_map[CMap::L_OBJECT][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_DOOR_DOUBLE_RIGHT_OPEN
-		|| m_map[CMap::L_OBJECT][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_DOOR_SINGLE_CLOSED
-		|| m_map[CMap::L_OBJECT][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_DOOR_DOUBLE_LEFT_CLOSED
-		|| m_map[CMap::L_OBJECT][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_DOOR_DOUBLE_RIGHT_CLOSED;
+	bool is_object_walkable = m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_EMPTY
+		|| m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_OBJ_DOOR_SINGLE_OPEN
+		|| m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN
+		|| m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN
+		|| m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_OBJ_DOOR_SINGLE_CLOSED
+		|| m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_OBJ_DOOR_DOUBLE_LEFT_CLOSED
+		|| m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_CLOSED;
 
 	return is_environment_background_walkable && is_object_walkable && is_terrain_walkable;
 }
@@ -85,7 +85,7 @@ void CMap::OpenDoorRender(CVector3D position_logic)
 		break;
 	case CDoor::T_DOUBLE_RIGHT:
 	{
-		CDoor* door_left = dynamic_cast<CDoor*>(m_objects[position_logic - CGame::UNIT_VECS[CActor::D_LEFT]]);
+		CDoor* door_left = dynamic_cast<CDoor*>(m_objects[position_logic + CGame::UNIT_VECS[CActor::D_LEFT]]);
 		door->UpdateState(CActor::S_MOVE, door->GetDirection());
 		door_left->UpdateState(CActor::S_MOVE, door_left->GetDirection());
 		door->Open();
@@ -106,15 +106,15 @@ void CMap::OpenDoorLogic(CVector3D position_logic)
 	switch (door_type)
 	{
 	case CDoor::T_SINGLE:
-		m_map[CMap::L_OBJECT][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] = CMap::ME_DOOR_SINGLE_OPEN;
+		m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] = CMap::ME_OBJ_DOOR_SINGLE_OPEN;
 		break;
 	case CDoor::T_DOUBLE_LEFT:
-		m_map[CMap::L_OBJECT][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] = CMap::ME_DOOR_DOUBLE_LEFT_OPEN;
-		m_map[CMap::L_OBJECT][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x + 1)] = CMap::ME_DOOR_DOUBLE_RIGHT_OPEN;
+		m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] = CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN;
+		m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x + 1)] = CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN;
 		break;
 	case CDoor::T_DOUBLE_RIGHT:
-		m_map[CMap::L_OBJECT][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x - 1)] = CMap::ME_DOOR_DOUBLE_LEFT_OPEN;
-		m_map[CMap::L_OBJECT][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] = CMap::ME_DOOR_DOUBLE_RIGHT_OPEN;
+		m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x - 1)] = CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN;
+		m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] = CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN;
 		break;
 	}
 }
