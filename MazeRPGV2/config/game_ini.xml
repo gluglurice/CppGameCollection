@@ -1,7 +1,9 @@
 ﻿<game graph_width="640" graph_height="640" fps="60" delta_time="0.1" scale="1.0">
 	<name>Game</name>
 	<version>dev-0.1</version>
+	
 	<characters>
+		<!-- 林克 -->
 		<character scale="1.5" tile_size="32" velocity="3.0" camp="0" type="0" name="Link" max_hp="100" max_mp="100" atk="10" def="5">
 			<sprite state="1" row_num="4" col_num="3" direction="0" read_mode="1" play_row="0" play_col="0" frame_terminal="3.0" cycle_terminal="20.0" img_path="assets/img/character/Link_idle.png" />
 			<sprite state="1" row_num="4" col_num="3" direction="1" read_mode="1" play_row="1" play_col="0" frame_terminal="3.0" cycle_terminal="20.0" img_path="assets/img/character/Link_idle.png" />
@@ -12,15 +14,32 @@
 			<sprite state="2" row_num="4" col_num="10" direction="2" read_mode="1" play_row="2" play_col="0" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/character/Link_walk.png" />
 			<sprite state="2" row_num="4" col_num="10" direction="3" read_mode="1" play_row="3" play_col="0" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/character/Link_walk.png" />
 		</character>
+
+		<!-- 怪物 -->
+		<character scale="1.0" tile_size="32" velocity="0.0" camp="1" type="1" name="Skeleton_1" max_hp="10" max_mp="10" atk="2" def="0">
+			<sprite state="1" row_num="60" col_num="4" direction="0" read_mode="1" play_row="0" play_col="0" frame_terminal="3.0" cycle_terminal="0.0" img_path="assets/img/character/enemies_32.png" />
+		</character>
+		<character scale="1.0" tile_size="32" velocity="0.0" camp="1" type="2" name="Skeleton_2" max_hp="10" max_mp="10" atk="2" def="0">
+			<sprite state="1" row_num="60" col_num="4" direction="0" read_mode="1" play_row="1" play_col="0" frame_terminal="3.0" cycle_terminal="0.0" img_path="assets/img/character/enemies_32.png" />
+		</character>
+		<character scale="1.0" tile_size="32" velocity="0.0" camp="1" type="3" name="Skeleton_3" max_hp="10" max_mp="10" atk="2" def="0">
+			<sprite state="1" row_num="60" col_num="4" direction="0" read_mode="1" play_row="2" play_col="0" frame_terminal="3.0" cycle_terminal="0.0" img_path="assets/img/character/enemies_32.png" />
+		</character>
+		<character scale="1.0" tile_size="32" velocity="0.0" camp="1" type="4" name="Skeleton_4" max_hp="10" max_mp="10" atk="2" def="0">
+			<sprite state="1" row_num="60" col_num="4" direction="0" read_mode="1" play_row="3" play_col="0" frame_terminal="3.0" cycle_terminal="0.0" img_path="assets/img/character/enemies_32.png" />
+		</character>
 	</characters>
+	
 	<maps tile_size="16" scale="2.0">
 		<elems>
+			<!-- 地面 可行走 -->
 			<elem type="37" img_path="assets/img/tiled/tiles/tile_0036.png" />
 			<elem type="38" img_path="assets/img/tiled/tiles/tile_0037.png" />
 			<elem type="39" img_path="assets/img/tiled/tiles/tile_0038.png" />
 			<elem type="40" img_path="assets/img/tiled/tiles/tile_0039.png" />
 			<elem type="49" img_path="assets/img/tiled/tiles/tile_0048.png" />
 			
+			<!-- 墙 不可行走 -->
 			<elem type="1" img_path="assets/img/tiled/tiles/tile_0000.png" />
 			<elem type="2" img_path="assets/img/tiled/tiles/tile_0001.png" />
 			<elem type="3" img_path="assets/img/tiled/tiles/tile_0002.png" />
@@ -44,39 +63,92 @@
 			
 			<elem type="58" img_path="assets/img/tiled/tiles/tile_0057.png" />
 			<elem type="60" img_path="assets/img/tiled/tiles/tile_0059.png" />
-			
+
+			<!-- 障碍物 不可行走 -->
 			<elem type="56" img_path="assets/img/tiled/tiles/tile_0055.png" />
 			<elem type="68" img_path="assets/img/tiled/tiles/tile_0067.png" />
 			<elem type="69" img_path="assets/img/tiled/tiles/tile_0068.png" />
 			<elem type="82" img_path="assets/img/tiled/tiles/tile_0081.png" />
-			
-			<elem type="10" img_path="assets/img/tiled/tiles/tile_0009.png" />
-			<elem type="11" img_path="assets/img/tiled/tiles/tile_0010.png" />
-			<elem type="12" img_path="assets/img/tiled/tiles/tile_0011.png" />
+
+			<!-- 门 可行走 -->
+			<elem type="10" img_path="" />
+			<elem type="11" img_path="" />
+			<elem type="12" img_path="" />
 			<elem type="133" img_path="assets/img/tiled/tiles/objects/door_wall_1.png" />
 			<elem type="134" img_path="assets/img/tiled/tiles/objects/door_wall_2.png" />
-			
-			<elem type="46" img_path="assets/img/tiled/tiles/tile_0045.png" />
-			<elem type="47" img_path="assets/img/tiled/tiles/tile_0046.png" />
-			<elem type="48" img_path="assets/img/tiled/tiles/tile_0047.png" />
+
+			<!-- 门 不可行走 -->
+			<elem type="46" img_path="" />
+			<elem type="47" img_path="" />
+			<elem type="48" img_path="" />
+
+			<!-- 物品 -->
+			<elem type="135" item_id="0001" img_path="" />
+			<elem type="116" item_id="1001" img_path="" />
+			<elem type="117" item_id="1002" img_path="" />
+			<elem type="115" item_id="1003" img_path="" />
+			<elem type="114" item_id="1004" img_path="" />
+			<elem type="104" item_id="2001" img_path="" />
+			<elem type="103" item_id="2002" img_path="" />
+
+			<!-- 怪物 -->
+			<elem type="136" character_type="1" img_path="" />
+			<elem type="140" character_type="2" img_path="" />
+			<elem type="144" character_type="3" img_path="" />
+			<elem type="148" character_type="4" img_path="" />
 		</elems>
 		
 		<map src_txt_path="config/levels/level_0.txt" />
 		<map src_txt_path="config/levels/level_1.txt" />
 		<map src_txt_path="config/levels/level_2.txt" />
 	</maps>
+	
 	<doors>
+		<!-- 单扇门 -->
 		<door scale="2.0" tile_size="16" type="0">
 			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="0" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door.png" />
 			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="0" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door.png" />
 		</door>
+		<!-- 双扇门 左半 -->
 		<door scale="2.0" tile_size="16" type="1">
 			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="1" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door.png" />
 			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="1" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door.png" />
 		</door>
+		<!-- 双扇门 右半 -->
 		<door scale="2.0" tile_size="16" type="2">
 			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="2" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door.png" />
 			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="2" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door.png" />
 		</door>
 	</doors>
+	
+	<items>
+		<!-- 钥匙 -->
+		<item scale="2.0" tile_size="16" id="0001" type="0" name="key" hp="0" mp="0" atk="0" def="0" key_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/object/key.png" />
+		</item>
+		<!-- 生命药水 -->
+		<item scale="2.0" tile_size="16" id="1001" type="1" name="heal_potion" hp="50" mp="0" atk="0" def="0" potion_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/object/drug_heal.png" />
+		</item>
+		<!-- 魔法药水 -->
+		<item scale="2.0" tile_size="16" id="1002" type="1" name="mana_potion" hp="0" mp="50" atk="0" def="0" potion_type="1">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/object/drug_mana.png" />
+		</item>
+		<!-- 攻击药水 -->
+		<item scale="2.0" tile_size="16" id="1003" type="1" name="buff_atk_potion" hp="0" mp="0" atk="10" def="0" potion_type="2">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/object/drug_buff_atk.png" />
+		</item>
+		<!-- 防御药水 -->
+		<item scale="2.0" tile_size="16" id="1004" type="1" name="buff_def_potion" hp="0" mp="0" atk="0" def="10" potion_type="3">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/object/drug_buff_def.png" />
+		</item>
+		<!-- 剑 -->
+		<item scale="2.0" tile_size="16" id="2001" type="2" name="sword" hp="0" mp="0" atk="10" def="0" equip_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/object/sword.png" />
+		</item>
+		<!-- 盾 -->
+		<item scale="2.0" tile_size="16" id="2002" type="2" name="shield" hp="0" mp="0" atk="0" def="10" equip_type="1">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/object/shield.png" />
+		</item>
+	</items>
 </game>

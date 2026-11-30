@@ -5,6 +5,16 @@
 #include "Game.h"
 #include "Door.h"
 #include "DoorFC.h"
+#include "Item.h"
+#include "ItemFC.h"
+#include "Key.h"
+#include "Potion.h"
+#include "Equipment.h"
+#include "Character.h"
+#include "CharacterFC.h"
+
+map<CMap::MapElem, int> CMapFC::m_map_elem_to_item_id;
+map<CMap::MapElem, int> CMapFC::m_map_elem_to_character_type;
 
 CMapFC::CMapFC()
 {
@@ -26,15 +36,36 @@ CMapFC::CMapFC()
 
 	for (TiXmlElement* xml_elem = xml_maps->FirstChildElement("elems")->FirstChildElement("elem"); xml_elem; xml_elem = xml_elem->NextSiblingElement("elem"))
 	{
-		int elem_type;
+		CMap::MapElem elem_type;
 		Image elem_img;
+		int item_id = 0;
+		int character_type = 0;
 
-		xml_elem->QueryIntAttribute("type", &elem_type);
+		xml_elem->QueryIntAttribute("type", reinterpret_cast<int*>(&elem_type));
 		string elem_img_path = xml_elem->Attribute("img_path");
-		wstring elem_img_path_w(elem_img_path.begin(), elem_img_path.end());
 
+		xml_elem->QueryIntAttribute("item_id", &item_id);
+		if (item_id != 0)
+		{
+			m_map_elem_to_item_id[elem_type] = item_id;
+			continue;
+		}
+
+		xml_elem->QueryIntAttribute("character_type", &character_type);
+		if (character_type != 0)
+		{
+			m_map_elem_to_character_type[elem_type] = character_type;
+			continue;
+		}
+
+		if (elem_img_path.empty())
+		{
+			continue;
+		}
+
+		wstring elem_img_path_w(elem_img_path.begin(), elem_img_path.end());
 		CGraphic::GetInstance()->LoadTex(elem_img_path_w.c_str(), elem_img);
-		m_elem_imgs_map[static_cast<CMap::MapElem>(elem_type)] = elem_img;
+		m_elem_imgs_map[elem_type] = elem_img;
 	}
 
 	int level = 0;
@@ -76,6 +107,7 @@ CMapFC::CMapFC()
 
 					switch (elem_val)
 					{
+						/* 门 */
 					case CMap::ME_OBJ_DOOR_SINGLE_OPEN:
 					{
 						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
@@ -83,8 +115,8 @@ CMapFC::CMapFC()
 						CDoor* door = dynamic_cast<CDoor*>(objects[object_position_logic]);
 						door->UpdateState(CActor::S_MOVE, door->GetDirection());
 						door->Open();
-					}
 						break;
+					}
 					case CMap::ME_OBJ_DOOR_SINGLE_CLOSED:
 						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
 						objects[object_position_logic] = CDoorFC::GetInstance()->CreateDoor(object_position_logic, CDoor::T_SINGLE, false);
@@ -96,8 +128,8 @@ CMapFC::CMapFC()
 						CDoor* door = dynamic_cast<CDoor*>(objects[object_position_logic]);
 						door->UpdateState(CActor::S_MOVE, door->GetDirection());
 						door->Open();
-					}
 						break;
+					}
 					case CMap::ME_OBJ_DOOR_DOUBLE_LEFT_CLOSED:
 						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
 						objects[object_position_logic] = CDoorFC::GetInstance()->CreateDoor(object_position_logic, CDoor::T_DOUBLE_LEFT, false);
@@ -109,11 +141,32 @@ CMapFC::CMapFC()
 						CDoor* door = dynamic_cast<CDoor*>(objects[object_position_logic]);
 						door->UpdateState(CActor::S_MOVE, door->GetDirection());
 						door->Open();
-					}
 						break;
+					}
 					case CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_CLOSED:
 						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
 						objects[object_position_logic] = CDoorFC::GetInstance()->CreateDoor(object_position_logic, CDoor::T_DOUBLE_RIGHT, false);
+						break;
+
+						/* 物品 */
+					case CMap::ME_OBJ_ITEM_KEY:
+					case CMap::ME_OBJ_ITEM_POTION_HEAL:
+					case CMap::ME_OBJ_ITEM_POTION_MANA:
+					case CMap::ME_OBJ_ITEM_POTION_BUFF_ATK:
+					case CMap::ME_OBJ_ITEM_POTION_BUFF_DEF:
+					case CMap::ME_OBJ_ITEM_EQUIP_SWORD:
+					case CMap::ME_OBJ_ITEM_EQUIP_SHIELD:
+						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
+						objects[object_position_logic] = CItemFC::GetInstance()->CreateItem(object_position_logic, m_map_elem_to_item_id[static_cast<CMap::MapElem>(elem_val)]);
+						break;
+
+						/* 怪物 */
+					case CMap::ME_OBJ_MONSTER_SKELETON_1:
+					case CMap::ME_OBJ_MONSTER_SKELETON_2:
+					case CMap::ME_OBJ_MONSTER_SKELETON_3:
+					case CMap::ME_OBJ_MONSTER_SKELETON_4:
+						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
+						objects[object_position_logic] = CCharacterFC::GetInstance()->CreateCharacter(object_position_logic, CCharacter::C_ENEMY, static_cast<CCharacter::Type>(m_map_elem_to_character_type[static_cast<CMap::MapElem>(elem_val)]));
 						break;
 					}
 				}

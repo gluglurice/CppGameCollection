@@ -106,6 +106,16 @@ CGame::CGame()
 	m_level = 0;
 	m_map = CMapFC::GetInstance()->GetLevelMap(m_level);
 	m_character = CCharacterFC::GetInstance()->CreateCharacter(m_map->GetStartPositionLogic(), CCharacter::C_PLAYER, CCharacter::T_LINK);
+	m_character->UpdateState(m_character->GetState(), CActor::D_UP);
+	for (auto& pair : m_map->GetObjects())
+	{
+		CCharacter* enemy = dynamic_cast<CCharacter*>(pair.second);
+		if (enemy && enemy != m_character)
+		{
+			enemy->UpdateState(CActor::S_IDLE, CActor::D_DOWN);
+			enemy->Idle();
+		}
+	}
 }
 
 void CGame::CheckMessage()
@@ -298,6 +308,21 @@ void CGame::ListenDoorOpenEvent()
 	}
 }
 
+void CGame::ListenEnemiesIdleEvent()
+{
+	for (auto& pair : m_map->GetObjects())
+	{
+		CCharacter* enemy = dynamic_cast<CCharacter*>(pair.second);
+		if (!enemy)
+		{
+			continue;
+		}
+		enemy->UpdateState(CCharacter::S_IDLE, enemy->GetDirection());
+		enemy->Idle();
+		enemy->Update();
+	}
+}
+
 void CGame::Draw()
 {
 	CGraphic::GetInstance()->BeginDraw();
@@ -319,6 +344,7 @@ int CGame::WinRun(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _I
 		ListenCharacterIdleEvent();
 		ListenCharacterMoveEvent();
 		ListenDoorOpenEvent();
+		ListenEnemiesIdleEvent();
 	}
 
 	return 0;

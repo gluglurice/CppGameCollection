@@ -44,7 +44,7 @@ CCharacterFC::CCharacterFC()
 		CVector3D rotation(0.0f, 0.0f, 0.0f);
 		CVector3D scale_vec(scale, scale, 1.0f);
 
-		CActor::SpritesMap sprites;
+		map<int, CSprite*> sprites;
 		map<wstring, Image*> img_map;
 
 		for (TiXmlElement* xml_sprite = xml_character->FirstChildElement("sprite"); xml_sprite; xml_sprite = xml_sprite->NextSiblingElement("sprite"))
@@ -86,8 +86,8 @@ CCharacterFC::CCharacterFC()
 			int sprite_index = static_cast<int>(sprite_state) * static_cast<int>(CActor::Direction::D_COUNT) + static_cast<int>(direction);
 			sprites[sprite_index] = new CSprite(img, row_num, col_num, center, position_render, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
 		}
-		int character_index = static_cast<int>(camp) * static_cast<int>(CCharacter::Type::T_COUNT) + static_cast<int>(type);
-		m_character_map[character_index] = new CCharacter(center, position_logic, position_render, rotation, scale_vec, tile_size, CActor::D_UP, velocity, CActor::S_IDLE, sprites, camp, type, name, max_hp, max_mp, atk, def);
+		int character_index = static_cast<int>(type);
+		m_character_map[character_index] = new CCharacter(center, position_logic, position_render, rotation, scale_vec, tile_size, CActor::D_DOWN, velocity, CActor::S_IDLE, sprites, camp, type, name, max_hp, max_mp, atk, def);
 	}
 }
 
@@ -106,7 +106,7 @@ CCharacterFC::~CCharacterFC()
 
 CCharacter* CCharacterFC::CreateCharacter(CVector3D position_logic, CCharacter::Camp camp, CCharacter::Type type)
 {
-	int character_index = static_cast<int>(camp) * static_cast<int>(CCharacter::Type::T_COUNT) + static_cast<int>(type);
+	int character_index = static_cast<int>(type);
 	CCharacter* character = m_character_map[character_index];
 	CActor::SpritesMap new_sprites;
 

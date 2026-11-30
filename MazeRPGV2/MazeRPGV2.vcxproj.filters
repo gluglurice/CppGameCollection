@@ -45,7 +45,13 @@
     <ClInclude Include="include\DoorFC.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="include\Drug.h">
+    <ClInclude Include="include\Potion.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ItemFC.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\Key.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
@@ -83,7 +89,13 @@
     <ClCompile Include="src\Actor\DoorFC.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="src\Actor\Drug.cpp">
+    <ClCompile Include="src\Actor\Potion.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Actor\ItemFC.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Actor\Key.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>

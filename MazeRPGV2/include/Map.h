@@ -23,14 +23,14 @@ public:
 	{
 		ME_EMPTY = 0,
 
-		/* 地面 可行走 */
+		/* 地形 可行走 */
 		ME_TERRAIN_37 = 37,
 		ME_TERRAIN_38 = 38,
 		ME_TERRAIN_39 = 39,
 		ME_TERRAIN_40 = 40,
 		ME_TERRAIN_49 = 49,
 
-		/* 墙 不可行走 */
+		/* 环境背景 不可行走 */
 		ME_ENV_BG_1 = 1,
 		ME_ENV_BG_2 = 2,
 		ME_ENV_BG_3 = 3,
@@ -55,7 +55,7 @@ public:
 		ME_ENV_BG_58 = 58,
 		ME_ENV_BG_60 = 60,
 
-		/* 障碍物 不可行走 */
+		/* 环境前景 不可行走 */
 		ME_ENV_FG_56 = 56,
 		ME_ENV_FG_68 = 68,
 		ME_ENV_FG_69 = 69,
@@ -72,6 +72,21 @@ public:
 		ME_OBJ_DOOR_SINGLE_CLOSED = 46,
 		ME_OBJ_DOOR_DOUBLE_LEFT_CLOSED = 47,
 		ME_OBJ_DOOR_DOUBLE_RIGHT_CLOSED = 48,
+
+		/* 物品 */
+		ME_OBJ_ITEM_KEY = 135,
+		ME_OBJ_ITEM_POTION_HEAL = 116,
+		ME_OBJ_ITEM_POTION_MANA = 117,
+		ME_OBJ_ITEM_POTION_BUFF_ATK = 115,
+		ME_OBJ_ITEM_POTION_BUFF_DEF = 114,
+		ME_OBJ_ITEM_EQUIP_SWORD = 104,
+		ME_OBJ_ITEM_EQUIP_SHIELD = 103,
+
+		/* 怪物 */
+		ME_OBJ_MONSTER_SKELETON_1 = 136,
+		ME_OBJ_MONSTER_SKELETON_2 = 140,
+		ME_OBJ_MONSTER_SKELETON_3 = 144,
+		ME_OBJ_MONSTER_SKELETON_4 = 148,
 	};
 
 	using ObjectsMap = map<CVector3D, CActor*>;

@@ -15,6 +15,10 @@ public:
 	enum Type
 	{
 		T_LINK,
+		T_SKELETON_1,
+		T_SKELETON_2,
+		T_SKELETON_3,
+		T_SKELETON_4,
 		T_COUNT,
 	};
 

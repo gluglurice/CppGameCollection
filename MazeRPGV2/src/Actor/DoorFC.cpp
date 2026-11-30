@@ -33,7 +33,7 @@ CDoorFC::CDoorFC()
 		CVector3D rotation(0.0f, 0.0f, 0.0f);
 		CVector3D scale_vec(scale, scale, 1.0f);
 
-		CActor::SpritesMap sprites;
+		map<int, CSprite*> sprites;
 		map<wstring, Image*> img_map;
 
 		for (TiXmlElement* xml_sprite = xml_door->FirstChildElement("sprite"); xml_sprite; xml_sprite = xml_sprite->NextSiblingElement("sprite"))
