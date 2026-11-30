@@ -210,10 +210,11 @@ void CGame::ListenCharacterMoveEvent()
 					m_character->MoveRender(UNIT_VECS[m_character->GetDirection()] * m_character->GetVelocity());
 					m_character->Update();
 				}
-				Draw();
 				tick = clock();
-				CheckMessage();
 			}
+			ListenEnemiesIdleEvent();
+			Draw();
+			CheckMessage();
 		}
 		m_character->MoveLogic(m_character->GetTargetPositionLogic() - m_character->GetPositionLogic());
 
@@ -279,11 +280,12 @@ void CGame::ListenDoorOpenEvent()
 					{
 						door_left->Update();
 					}
-					Draw();
 					tick = clock();
-					CheckMessage();
 					cur_frame = door->GetSprites()[door->GetCurSprite()]->GetCurFrame();
 				}
+				ListenEnemiesIdleEvent();
+				Draw();
+				CheckMessage();
 			}
 			m_map->OpenDoorLogic(door->GetPositionLogic());
 			if (door_right)
@@ -317,7 +319,6 @@ void CGame::ListenEnemiesIdleEvent()
 		{
 			continue;
 		}
-		enemy->UpdateState(CCharacter::S_IDLE, enemy->GetDirection());
 		enemy->Idle();
 		enemy->Update();
 	}
