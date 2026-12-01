@@ -56,6 +56,10 @@ public:
 
 	void MoveLogic(CVector3D offset);
 
+	void AcquireKey(int key_type);
+
+	void UseKey(int key_type);
+
 	void Destroy() override;
 
 	void Draw() override;

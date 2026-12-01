@@ -111,6 +111,21 @@ void CMap::OpenDoorLogic(CVector3D position_logic)
 	}
 }
 
+void CMap::RemoveObj(CVector3D position_logic)
+{
+	if (m_objects.find(position_logic) != m_objects.end())
+	{
+		m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] = CMap::ME_EMPTY;
+
+		CActor* actor = m_objects[position_logic];
+		if (actor)
+		{
+			actor->Destroy();
+		}
+		m_objects.erase(position_logic);
+	}
+}
+
 void CMap::Draw(CMap::Layer layer)
 {
 	for (int row = 0; row < m_height; row++)

@@ -131,6 +131,8 @@ public:
 
 	void OpenDoorLogic(CVector3D position_logic);
 
+	void RemoveObj(CVector3D position_logic);
+
 	void Draw(Layer layer);
 
 	void DrawObjects();

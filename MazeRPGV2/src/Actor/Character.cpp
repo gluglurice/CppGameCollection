@@ -45,6 +45,18 @@ void CCharacter::DetectCollision(CMap* map, CVector3D position)
 	CMap::MapElem elem_env_fg = map->GetMap()[CMap::L_ENV_FG][static_cast<int>(position.y)][static_cast<int>(position.x)];
 	int move_tile_num = 1;
 
+	/* 检测与 物品 Key 的碰撞 */
+	if (elem_obj == CMap::ME_OBJ_ITEM_KEY_BLUE
+		|| elem_obj == CMap::ME_OBJ_ITEM_KEY_RED
+		|| elem_obj == CMap::ME_OBJ_ITEM_KEY_WHITE
+		|| elem_obj == CMap::ME_OBJ_ITEM_KEY_YELLOW)
+	{
+		CKey* key = dynamic_cast<CKey*>(map->GetObjects()[position]);
+		AcquireKey(static_cast<int>(key->GetKeyType()));
+		map->RemoveObj(position);
+	}
+
+	/* 检测与 开门 的碰撞 */
 	if (elem_obj == CMap::ME_OBJ_DOOR_SINGLE_OPEN
 		|| elem_obj == CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN
 		|| elem_obj == CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN
@@ -68,6 +80,7 @@ void CCharacter::DetectCollision(CMap* map, CVector3D position)
 		this->SetTargetPositionLogic(this->GetPositionLogic() + CGame::UNIT_VECS[this->GetDirection()] * move_tile_num);
 	}
 
+	/* 检测与 闭门 的碰撞 */
 	else if (elem_obj == CMap::ME_OBJ_DOOR_BLUE_SINGLE_CLOSED
 		|| elem_obj == CMap::ME_OBJ_DOOR_BLUE_DOUBLE_LEFT_CLOSED
 		|| elem_obj == CMap::ME_OBJ_DOOR_BLUE_DOUBLE_RIGHT_CLOSED
@@ -81,9 +94,39 @@ void CCharacter::DetectCollision(CMap* map, CVector3D position)
 		|| elem_obj == CMap::ME_OBJ_DOOR_YELLOW_DOUBLE_LEFT_CLOSED
 		|| elem_obj == CMap::ME_OBJ_DOOR_YELLOW_DOUBLE_RIGHT_CLOSED)
 	{
-		map->OpenDoorRender(position);
+		int key_type = -1;
+		switch (elem_obj)
+		{
+		case CMap::ME_OBJ_DOOR_BLUE_SINGLE_CLOSED:
+		case CMap::ME_OBJ_DOOR_BLUE_DOUBLE_LEFT_CLOSED:
+		case CMap::ME_OBJ_DOOR_BLUE_DOUBLE_RIGHT_CLOSED:
+			key_type = static_cast<int>(CKey::KT_BLUE);
+			break;
+		case CMap::ME_OBJ_DOOR_RED_SINGLE_CLOSED:
+		case CMap::ME_OBJ_DOOR_RED_DOUBLE_LEFT_CLOSED:
+		case CMap::ME_OBJ_DOOR_RED_DOUBLE_RIGHT_CLOSED:
+			key_type = static_cast<int>(CKey::KT_RED);
+			break;
+		case CMap::ME_OBJ_DOOR_WHITE_SINGLE_CLOSED:
+		case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_LEFT_CLOSED:
+		case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_RIGHT_CLOSED:
+			key_type = static_cast<int>(CKey::KT_WHITE);
+			break;
+		case CMap::ME_OBJ_DOOR_YELLOW_SINGLE_CLOSED:
+		case CMap::ME_OBJ_DOOR_YELLOW_DOUBLE_LEFT_CLOSED:
+		case CMap::ME_OBJ_DOOR_YELLOW_DOUBLE_RIGHT_CLOSED:
+			key_type = static_cast<int>(CKey::KT_YELLOW);
+			break;
+		}
+
+		if (key_type != -1 && m_keys[key_type] > 0)
+		{
+			UseKey(key_type);
+			map->OpenDoorRender(position);
+		}
 	}
 
+	/* 无碰撞 */
 	else
 	{
 		this->UpdateState(CCharacter::S_MOVE, this->GetDirection());
@@ -110,6 +153,19 @@ void CCharacter::MoveRender(CVector3D offset)
 void CCharacter::MoveLogic(CVector3D offset)
 {
 	m_position_logic += offset;
+}
+
+void CCharacter::AcquireKey(int key_type)
+{
+	m_keys[key_type]++;
+}
+
+void CCharacter::UseKey(int key_type)
+{
+	if (m_keys[key_type] > 0)
+	{
+		m_keys[key_type]--;
+	}
 }
 
 void CCharacter::Destroy()
