@@ -47,15 +47,7 @@ bool CMap::IsWalkable(CVector3D position_logic)
 		|| m_map[CMap::L_ENV_FG][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_ENV_FG_DOOR_WALL_1
 		|| m_map[CMap::L_ENV_FG][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_ENV_FG_DOOR_WALL_2;
 
-	bool is_object_walkable = m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_EMPTY
-		|| m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_OBJ_DOOR_SINGLE_OPEN
-		|| m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN
-		|| m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN
-		|| m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_OBJ_DOOR_SINGLE_CLOSED
-		|| m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_OBJ_DOOR_DOUBLE_LEFT_CLOSED
-		|| m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] == CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_CLOSED;
-
-	return is_environment_background_walkable && is_object_walkable && is_terrain_walkable;
+	return is_environment_background_walkable && is_terrain_walkable;
 }
 
 void CMap::OpenDoorRender(CVector3D position_logic)

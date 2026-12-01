@@ -16,5 +16,5 @@ protected:
 public:
 	~CDoorFC();
 
-	CDoor* CreateDoor(CVector3D position_logic, CDoor::Type type, bool is_open);
+	CDoor* CreateDoor(CVector3D position_logic, CDoor::Type type, CDoor::Color color, bool is_open);
 };

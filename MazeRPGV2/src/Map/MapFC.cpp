@@ -109,47 +109,100 @@ CMapFC::CMapFC()
 					{
 						/* 门 */
 					case CMap::ME_OBJ_DOOR_SINGLE_OPEN:
-					{
-						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
-						objects[object_position_logic] = CDoorFC::GetInstance()->CreateDoor(object_position_logic, CDoor::T_SINGLE, true);
-						CDoor* door = dynamic_cast<CDoor*>(objects[object_position_logic]);
-						door->UpdateState(CActor::S_MOVE, door->GetDirection());
-						door->Open();
-						break;
-					}
-					case CMap::ME_OBJ_DOOR_SINGLE_CLOSED:
-						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
-						objects[object_position_logic] = CDoorFC::GetInstance()->CreateDoor(object_position_logic, CDoor::T_SINGLE, false);
-						break;
 					case CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN:
-					{
-						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
-						objects[object_position_logic] = CDoorFC::GetInstance()->CreateDoor(object_position_logic, CDoor::T_DOUBLE_LEFT, true);
-						CDoor* door = dynamic_cast<CDoor*>(objects[object_position_logic]);
-						door->UpdateState(CActor::S_MOVE, door->GetDirection());
-						door->Open();
-						break;
-					}
-					case CMap::ME_OBJ_DOOR_DOUBLE_LEFT_CLOSED:
-						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
-						objects[object_position_logic] = CDoorFC::GetInstance()->CreateDoor(object_position_logic, CDoor::T_DOUBLE_LEFT, false);
-						break;
 					case CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN:
+					case CMap::ME_OBJ_DOOR_BLUE_SINGLE_CLOSED:
+					case CMap::ME_OBJ_DOOR_BLUE_DOUBLE_LEFT_CLOSED:
+					case CMap::ME_OBJ_DOOR_BLUE_DOUBLE_RIGHT_CLOSED:
+					case CMap::ME_OBJ_DOOR_RED_SINGLE_CLOSED:
+					case CMap::ME_OBJ_DOOR_RED_DOUBLE_LEFT_CLOSED:
+					case CMap::ME_OBJ_DOOR_RED_DOUBLE_RIGHT_CLOSED:
+					case CMap::ME_OBJ_DOOR_WHITE_SINGLE_CLOSED:
+					case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_LEFT_CLOSED:
+					case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_RIGHT_CLOSED:
+					case CMap::ME_OBJ_DOOR_YELLOW_SINGLE_CLOSED:
+					case CMap::ME_OBJ_DOOR_YELLOW_DOUBLE_LEFT_CLOSED:
+					case CMap::ME_OBJ_DOOR_YELLOW_DOUBLE_RIGHT_CLOSED:
 					{
+						CDoor::Type type = CDoor::T_SINGLE;
+						CDoor::Color color = CDoor::C_BLUE;
+						bool is_open = false;
+
+						switch (elem_val)
+						{
+						case CMap::ME_OBJ_DOOR_SINGLE_OPEN:
+						case CMap::ME_OBJ_DOOR_BLUE_SINGLE_CLOSED:
+						case CMap::ME_OBJ_DOOR_RED_SINGLE_CLOSED:
+						case CMap::ME_OBJ_DOOR_WHITE_SINGLE_CLOSED:
+						case CMap::ME_OBJ_DOOR_YELLOW_SINGLE_CLOSED:
+							type = CDoor::T_SINGLE;
+							break;
+						case CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN:
+						case CMap::ME_OBJ_DOOR_BLUE_DOUBLE_LEFT_CLOSED:
+						case CMap::ME_OBJ_DOOR_RED_DOUBLE_LEFT_CLOSED:
+						case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_LEFT_CLOSED:
+						case CMap::ME_OBJ_DOOR_YELLOW_DOUBLE_LEFT_CLOSED:
+							type = CDoor::T_DOUBLE_LEFT;
+							break;
+						case CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN:
+						case CMap::ME_OBJ_DOOR_BLUE_DOUBLE_RIGHT_CLOSED:
+						case CMap::ME_OBJ_DOOR_RED_DOUBLE_RIGHT_CLOSED:
+						case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_RIGHT_CLOSED:
+						case CMap::ME_OBJ_DOOR_YELLOW_DOUBLE_RIGHT_CLOSED:
+							type = CDoor::T_DOUBLE_RIGHT;
+							break;
+						}
+
+						switch (elem_val)
+						{
+						case CMap::ME_OBJ_DOOR_BLUE_SINGLE_CLOSED:
+						case CMap::ME_OBJ_DOOR_BLUE_DOUBLE_LEFT_CLOSED:
+						case CMap::ME_OBJ_DOOR_BLUE_DOUBLE_RIGHT_CLOSED:
+							color = CDoor::C_BLUE;
+							break;
+						case CMap::ME_OBJ_DOOR_RED_SINGLE_CLOSED:
+						case CMap::ME_OBJ_DOOR_RED_DOUBLE_LEFT_CLOSED:
+						case CMap::ME_OBJ_DOOR_RED_DOUBLE_RIGHT_CLOSED:
+							color = CDoor::C_RED;
+							break;
+						case CMap::ME_OBJ_DOOR_WHITE_SINGLE_CLOSED:
+						case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_LEFT_CLOSED:
+						case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_RIGHT_CLOSED:
+							color = CDoor::C_WHITE;
+							break;
+						case CMap::ME_OBJ_DOOR_YELLOW_SINGLE_CLOSED:
+						case CMap::ME_OBJ_DOOR_YELLOW_DOUBLE_LEFT_CLOSED:
+						case CMap::ME_OBJ_DOOR_YELLOW_DOUBLE_RIGHT_CLOSED:
+							color = CDoor::C_YELLOW;
+							break;
+						}
+
+						switch (elem_val)
+						{
+						case CMap::ME_OBJ_DOOR_SINGLE_OPEN:
+						case CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN:
+						case CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN:
+							is_open = true;
+							break;
+						}
+
 						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
-						objects[object_position_logic] = CDoorFC::GetInstance()->CreateDoor(object_position_logic, CDoor::T_DOUBLE_RIGHT, true);
+						objects[object_position_logic] = CDoorFC::GetInstance()->CreateDoor(object_position_logic, type, color, is_open);
 						CDoor* door = dynamic_cast<CDoor*>(objects[object_position_logic]);
-						door->UpdateState(CActor::S_MOVE, door->GetDirection());
-						door->Open();
+
+						if (is_open)
+						{
+							door->UpdateState(CActor::S_MOVE, door->GetDirection());
+							door->Open();
+						}
 						break;
 					}
-					case CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_CLOSED:
-						object_position_logic = CVector3D(static_cast<float>(c), static_cast<float>(r), 0.0f);
-						objects[object_position_logic] = CDoorFC::GetInstance()->CreateDoor(object_position_logic, CDoor::T_DOUBLE_RIGHT, false);
-						break;
 
 						/* 物品 */
-					case CMap::ME_OBJ_ITEM_KEY:
+					case CMap::ME_OBJ_ITEM_KEY_BLUE:
+					case CMap::ME_OBJ_ITEM_KEY_RED:
+					case CMap::ME_OBJ_ITEM_KEY_WHITE:
+					case CMap::ME_OBJ_ITEM_KEY_YELLOW:
 					case CMap::ME_OBJ_ITEM_POTION_HEAL:
 					case CMap::ME_OBJ_ITEM_POTION_MANA:
 					case CMap::ME_OBJ_ITEM_POTION_BUFF_ATK:

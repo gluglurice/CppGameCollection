@@ -7,7 +7,10 @@ class CKey : public CItem
 public:
 	enum KeyType
 	{
+		KT_BLUE,
+		KT_RED,
 		KT_WHITE,
+		KT_YELLOW,
 		KT_COUNT,
 	};
 

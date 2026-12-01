@@ -4,8 +4,8 @@
 
 CDoor::CDoor() {}
 
-CDoor::CDoor(CVector3D center, CVector3D position_logic, CVector3D position_render, CVector3D rotation, CVector3D scale, int tile_size, Direction direction, float velocity, State state, CActor::SpritesMap sprites, Type type, bool is_open)
-	: CActor(center, position_logic, position_render, rotation, scale, tile_size, direction, velocity, state, sprites), m_type(type), m_is_open(is_open) {}
+CDoor::CDoor(CVector3D center, CVector3D position_logic, CVector3D position_render, CVector3D rotation, CVector3D scale, int tile_size, Direction direction, float velocity, State state, CActor::SpritesMap sprites, Type type, Color color, bool is_open)
+	: CActor(center, position_logic, position_render, rotation, scale, tile_size, direction, velocity, state, sprites), m_type(type), m_color(color), m_is_open(is_open) {}
 
 void CDoor::Idle()
 {
@@ -34,4 +34,5 @@ void CDoor::Draw()
 }
 
 GET_SET_FUN_DEFINE(CDoor::Type, CDoor, m_type, Type)
+GET_SET_FUN_DEFINE(CDoor::Color, CDoor, m_color, Color)
 GET_SET_FUN_DEFINE(bool, CDoor, m_is_open, IsOpen)

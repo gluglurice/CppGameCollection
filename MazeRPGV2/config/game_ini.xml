@@ -1,6 +1,8 @@
-﻿<game graph_width="640" graph_height="640" fps="60" delta_time="0.1" scale="1.0">
+﻿<game graph_width="840" graph_height="640" fps="60" delta_time="0.1" scale="1.0">
 	<name>Game</name>
 	<version>dev-0.1</version>
+	
+	<ui ui_width="200" img_path="assets/img/ui/ui.png" />
 	
 	<characters>
 		<!-- 林克 -->
@@ -71,31 +73,49 @@
 			<elem type="82" img_path="assets/img/tiled/tiles/tile_0081.png" />
 
 			<!-- 门 可行走 -->
+			<elem type="133" img_path="assets/img/tiled/tiles/objects/door_wall_1.png" />
+			<elem type="134" img_path="assets/img/tiled/tiles/objects/door_wall_2.png" />
+			
 			<elem type="10" img_path="" />
 			<elem type="11" img_path="" />
 			<elem type="12" img_path="" />
-			<elem type="133" img_path="assets/img/tiled/tiles/objects/door_wall_1.png" />
-			<elem type="134" img_path="assets/img/tiled/tiles/objects/door_wall_2.png" />
 
 			<!-- 门 不可行走 -->
-			<elem type="46" img_path="" />
-			<elem type="47" img_path="" />
-			<elem type="48" img_path="" />
+			<elem type="140" img_path="" />
+			<elem type="141" img_path="" />
+			<elem type="142" img_path="" />
+			
+			<elem type="152" img_path="" />
+			<elem type="153" img_path="" />
+			<elem type="154" img_path="" />
+			
+			<elem type="164" img_path="" />
+			<elem type="165" img_path="" />
+			<elem type="166" img_path="" />
+			
+			<elem type="176" img_path="" />
+			<elem type="177" img_path="" />
+			<elem type="178" img_path="" />
 
 			<!-- 物品 -->
 			<elem type="135" item_id="0001" img_path="" />
+			<elem type="136" item_id="0002" img_path="" />
+			<elem type="137" item_id="0003" img_path="" />
+			<elem type="138" item_id="0004" img_path="" />
+			
 			<elem type="116" item_id="1001" img_path="" />
 			<elem type="117" item_id="1002" img_path="" />
 			<elem type="115" item_id="1003" img_path="" />
 			<elem type="114" item_id="1004" img_path="" />
+			
 			<elem type="104" item_id="2001" img_path="" />
 			<elem type="103" item_id="2002" img_path="" />
 
 			<!-- 怪物 -->
-			<elem type="136" character_type="1" img_path="" />
-			<elem type="140" character_type="2" img_path="" />
-			<elem type="144" character_type="3" img_path="" />
-			<elem type="148" character_type="4" img_path="" />
+			<elem type="188" character_type="1" img_path="" />
+			<elem type="192" character_type="2" img_path="" />
+			<elem type="196" character_type="3" img_path="" />
+			<elem type="200" character_type="4" img_path="" />
 		</elems>
 		
 		<map src_txt_path="config/levels/level_0.txt" />
@@ -104,27 +124,88 @@
 	</maps>
 	
 	<doors>
+		<!-- 蓝 -->
 		<!-- 单扇门 -->
-		<door scale="2.0" tile_size="16" type="0">
-			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="0" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door.png" />
-			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="0" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door.png" />
+		<door scale="2.0" tile_size="16" type="0" color="0">
+			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="0" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_blue.png" />
+			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="0" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_blue.png" />
 		</door>
 		<!-- 双扇门 左半 -->
-		<door scale="2.0" tile_size="16" type="1">
-			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="1" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door.png" />
-			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="1" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door.png" />
+		<door scale="2.0" tile_size="16" type="1" color="0">
+			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="1" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_blue.png" />
+			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="1" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_blue.png" />
 		</door>
 		<!-- 双扇门 右半 -->
-		<door scale="2.0" tile_size="16" type="2">
-			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="2" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door.png" />
-			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="2" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door.png" />
+		<door scale="2.0" tile_size="16" type="2" color="0">
+			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="2" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_blue.png" />
+			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="2" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_blue.png" />
+		</door>
+
+		<!-- 红 -->
+		<!-- 单扇门 -->
+		<door scale="2.0" tile_size="16" type="0" color="1">
+			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="0" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_red.png" />
+			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="0" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_red.png" />
+		</door>
+		<!-- 双扇门 左半 -->
+		<door scale="2.0" tile_size="16" type="1" color="1">
+			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="1" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_red.png" />
+			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="1" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_red.png" />
+		</door>
+		<!-- 双扇门 右半 -->
+		<door scale="2.0" tile_size="16" type="2" color="1">
+			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="2" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_red.png" />
+			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="2" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_red.png" />
+		</door>
+
+		<!-- 白 -->
+		<!-- 单扇门 -->
+		<door scale="2.0" tile_size="16" type="0" color="2">
+			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="0" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_white.png" />
+			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="0" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_white.png" />
+		</door>
+		<!-- 双扇门 左半 -->
+		<door scale="2.0" tile_size="16" type="1" color="2">
+			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="1" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_white.png" />
+			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="1" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_white.png" />
+		</door>
+		<!-- 双扇门 右半 -->
+		<door scale="2.0" tile_size="16" type="2" color="2">
+			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="2" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_white.png" />
+			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="2" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_white.png" />
+		</door>
+
+		<!-- 黄 -->
+		<!-- 单扇门 -->
+		<door scale="2.0" tile_size="16" type="0" color="3">
+			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="0" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_yellow.png" />
+			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="0" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_yellow.png" />
+		</door>
+		<!-- 双扇门 左半 -->
+		<door scale="2.0" tile_size="16" type="1" color="3">
+			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="1" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_yellow.png" />
+			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="1" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_yellow.png" />
+		</door>
+		<!-- 双扇门 右半 -->
+		<door scale="2.0" tile_size="16" type="2" color="3">
+			<sprite state="0" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="2" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_yellow.png" />
+			<sprite state="2" row_num="4" col_num="3" direction="0" read_mode="2" play_row="0" play_col="2" frame_terminal="0.5" cycle_terminal="0.0" img_path="assets/img/object/door_yellow.png" />
 		</door>
 	</doors>
 	
 	<items>
 		<!-- 钥匙 -->
 		<item scale="2.0" tile_size="16" id="0001" type="0" name="key" hp="0" mp="0" atk="0" def="0" key_type="0">
-			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/object/key.png" />
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/object/key_blue.png" />
+		</item>
+		<item scale="2.0" tile_size="16" id="0002" type="0" name="key" hp="0" mp="0" atk="0" def="0" key_type="1">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/object/key_red.png" />
+		</item>
+		<item scale="2.0" tile_size="16" id="0003" type="0" name="key" hp="0" mp="0" atk="0" def="0" key_type="2">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/object/key_white.png" />
+		</item>
+		<item scale="2.0" tile_size="16" id="0004" type="0" name="key" hp="0" mp="0" atk="0" def="0" key_type="3">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/object/key_yellow.png" />
 		</item>
 		<!-- 生命药水 -->
 		<item scale="2.0" tile_size="16" id="1001" type="1" name="heal_potion" hp="50" mp="0" atk="0" def="0" potion_type="0">

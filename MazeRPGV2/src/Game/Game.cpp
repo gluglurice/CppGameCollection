@@ -1,5 +1,6 @@
 ﻿#include "Game.h"
 
+#include "UI.h"
 #include "Map.h"
 #include "MapFC.h"
 #include "Character.h"
@@ -116,6 +117,12 @@ CGame::CGame()
 			enemy->Idle();
 		}
 	}
+}
+
+CGame::~CGame()
+{
+	delete m_map;
+	delete m_character;
 }
 
 void CGame::CheckMessage()
@@ -327,11 +334,16 @@ void CGame::ListenEnemiesIdleEvent()
 void CGame::Draw()
 {
 	CGraphic::GetInstance()->BeginDraw();
+
 	m_map->Draw(CMap::L_TERRAIN);
 	m_map->Draw(CMap::L_ENV_BG);
 	m_map->DrawObjects();
 	m_character->Draw();
 	m_map->Draw(CMap::L_ENV_FG);
+
+	CUI::GetInstance()->DrawBackground();
+	CUI::GetInstance()->DrawCharacterAttributes(m_character);
+
 	CGraphic::GetInstance()->EndDraw();
 }
 
@@ -347,6 +359,5 @@ int CGame::WinRun(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _I
 		ListenDoorOpenEvent();
 		ListenEnemiesIdleEvent();
 	}
-
 	return 0;
 }

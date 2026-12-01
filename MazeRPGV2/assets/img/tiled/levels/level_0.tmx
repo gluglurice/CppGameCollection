@@ -2,7 +2,11 @@
 <map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="20" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="6" nextobjectid="1">
  <tileset firstgid="1" source="../Dungeon.tsx"/>
  <tileset firstgid="133" source="../Objects.tsx"/>
- <tileset firstgid="136" source="../Enemies.tsx"/>
+ <tileset firstgid="140" source="../door_blue.tsx"/>
+ <tileset firstgid="152" source="../door_red.tsx"/>
+ <tileset firstgid="164" source="../door_white.tsx"/>
+ <tileset firstgid="176" source="../door_yellow.tsx"/>
+ <tileset firstgid="188" source="../Enemies.tsx"/>
  <layer id="1" name="Terrain" width="20" height="20">
   <data encoding="csv">
 49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,
@@ -54,11 +58,11 @@
  <layer id="3" name="Object" width="20" height="20">
   <data encoding="csv">
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,47,48,0,0,0,0,0,0,0,0,0,
-0,0,136,140,144,148,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,165,166,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,135,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,188,0,192,0,0,0,0,0,0,0,0,138,0,135,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,196,0,200,0,0,0,0,0,0,0,0,136,0,137,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,

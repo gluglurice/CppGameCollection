@@ -59,9 +59,18 @@ void CCharacter::DetectCollision(CMap* map, CVector3D position)
 		this->SetTargetPositionLogic(this->GetPositionLogic() + CGame::UNIT_VECS[this->GetDirection()] * move_tile_num);
 	}
 
-	else if (elem_obj == CMap::ME_OBJ_DOOR_SINGLE_CLOSED
-		|| elem_obj == CMap::ME_OBJ_DOOR_DOUBLE_LEFT_CLOSED
-		|| elem_obj == CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_CLOSED)
+	else if (elem_obj == CMap::ME_OBJ_DOOR_BLUE_SINGLE_CLOSED
+		|| elem_obj == CMap::ME_OBJ_DOOR_BLUE_DOUBLE_LEFT_CLOSED
+		|| elem_obj == CMap::ME_OBJ_DOOR_BLUE_DOUBLE_RIGHT_CLOSED
+		|| elem_obj == CMap::ME_OBJ_DOOR_RED_SINGLE_CLOSED
+		|| elem_obj == CMap::ME_OBJ_DOOR_RED_DOUBLE_LEFT_CLOSED
+		|| elem_obj == CMap::ME_OBJ_DOOR_RED_DOUBLE_RIGHT_CLOSED
+		|| elem_obj == CMap::ME_OBJ_DOOR_WHITE_SINGLE_CLOSED
+		|| elem_obj == CMap::ME_OBJ_DOOR_WHITE_DOUBLE_LEFT_CLOSED
+		|| elem_obj == CMap::ME_OBJ_DOOR_WHITE_DOUBLE_RIGHT_CLOSED
+		|| elem_obj == CMap::ME_OBJ_DOOR_YELLOW_SINGLE_CLOSED
+		|| elem_obj == CMap::ME_OBJ_DOOR_YELLOW_DOUBLE_LEFT_CLOSED
+		|| elem_obj == CMap::ME_OBJ_DOOR_YELLOW_DOUBLE_RIGHT_CLOSED)
 	{
 		map->OpenDoorRender(position);
 	}

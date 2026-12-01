@@ -20,11 +20,13 @@ CDoorFC::CDoorFC()
 		float scale;
 		int tile_size;
 		CDoor::Type type;
+		CDoor::Color color;
 		bool is_open = false;
 
 		xml_door->QueryFloatAttribute("scale", &scale);
 		xml_door->QueryIntAttribute("tile_size", &tile_size);
 		xml_door->QueryIntAttribute("type", reinterpret_cast<int*>(&type));
+		xml_door->QueryIntAttribute("color", reinterpret_cast<int*>(&color));
 
 		float velocity = 0.0f;
 		CVector3D center(tile_size / 2.0f, tile_size / 2.0f, 0);
@@ -75,8 +77,8 @@ CDoorFC::CDoorFC()
 			int sprite_index = static_cast<int>(sprite_state) * CActor::D_COUNT + static_cast<int>(direction);
 			sprites[sprite_index] = new CSprite(img, row_num, col_num, center, position_render, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
 		}
-		int door_index = static_cast<int>(type);
-		m_door_map[door_index] = new CDoor(center, position_logic, position_render, rotation, scale_vec, tile_size, CActor::D_DOWN, velocity, CActor::S_STILL, sprites, type, is_open);
+		int door_index = static_cast<int>(type) * static_cast<int>(CDoor::C_COUNT) + static_cast<int>(color);
+		m_door_map[door_index] = new CDoor(center, position_logic, position_render, rotation, scale_vec, tile_size, CActor::D_DOWN, velocity, CActor::S_STILL, sprites, type, color, is_open);
 	}
 }
 
@@ -92,9 +94,9 @@ CDoorFC::~CDoorFC()
 	m_door_map.clear();
 }
 
-CDoor* CDoorFC::CreateDoor(CVector3D position_logic, CDoor::Type type, bool is_open)
+CDoor* CDoorFC::CreateDoor(CVector3D position_logic, CDoor::Type type, CDoor::Color color, bool is_open)
 {
-	int door_index = static_cast<int>(type);
+	int door_index = static_cast<int>(type) * static_cast<int>(CDoor::C_COUNT) + static_cast<int>(color);
 	CDoor* door = m_door_map[door_index];
 	CActor::SpritesMap new_sprites;
 
@@ -104,5 +106,5 @@ CDoor* CDoorFC::CreateDoor(CVector3D position_logic, CDoor::Type type, bool is_o
 	}
 
 	CVector3D position_render = position_logic * CGame::MAP_TILE_SIZE + CVector3D(CGame::MAP_TILE_SIZE / 2.0f, CGame::MAP_TILE_SIZE / 2.0f, 0.0f);
-	return new CDoor(door->GetCenter(), position_logic, position_render, door->GetRotation(), door->GetScale(), door->GetTileSize(), door->GetDirection(), door->GetVelocity(), door->GetState(), new_sprites, type, is_open);
+	return new CDoor(door->GetCenter(), position_logic, position_render, door->GetRotation(), door->GetScale(), door->GetTileSize(), door->GetDirection(), door->GetVelocity(), door->GetState(), new_sprites, type, color, is_open);
 }
