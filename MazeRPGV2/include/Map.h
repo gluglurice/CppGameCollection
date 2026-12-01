@@ -120,20 +120,13 @@ GET_SET_FUN_DECLAR(ObjectsMap, m_objects, Objects)
 
 public:
 	CMap();
-
 	CMap(int level, int width, int height, int tile_size, float scale, vector<vector<vector<MapElem>>>& map, CVector3D start_position_logic, ObjectsMap objects);
-
 	~CMap();
 
 	bool IsWalkable(CVector3D position_logic);
-
 	void OpenDoorRender(CVector3D position_logic);
-
 	void OpenDoorLogic(CVector3D position_logic);
-
 	void RemoveObj(CVector3D position_logic);
-
 	void Draw(Layer layer);
-
 	void DrawObjects();
 };

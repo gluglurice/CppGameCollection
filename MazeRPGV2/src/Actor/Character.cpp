@@ -56,6 +56,28 @@ void CCharacter::DetectCollision(CMap* map, CVector3D position)
 		map->RemoveObj(position);
 	}
 
+	/* 检测与 物品 Potion 和 Equipment 的碰撞 */
+	if (elem_obj == CMap::ME_OBJ_ITEM_POTION_HEAL
+		|| elem_obj == CMap::ME_OBJ_ITEM_POTION_MANA
+		|| elem_obj == CMap::ME_OBJ_ITEM_POTION_BUFF_ATK
+		|| elem_obj == CMap::ME_OBJ_ITEM_POTION_BUFF_DEF
+		|| elem_obj == CMap::ME_OBJ_ITEM_EQUIP_SWORD
+		|| elem_obj == CMap::ME_OBJ_ITEM_EQUIP_SHIELD)
+	{
+		CItem* item = dynamic_cast<CItem*>(map->GetObjects()[position]);
+		UseItem(item);
+		map->RemoveObj(position);
+	}
+
+	/* 检测与 敌人 的碰撞 */
+	if (elem_obj == CMap::ME_OBJ_MONSTER_SKELETON_1
+		|| elem_obj == CMap::ME_OBJ_MONSTER_SKELETON_2
+		|| elem_obj == CMap::ME_OBJ_MONSTER_SKELETON_3
+		|| elem_obj == CMap::ME_OBJ_MONSTER_SKELETON_4)
+	{
+		
+	}
+
 	/* 检测与 开门 的碰撞 */
 	if (elem_obj == CMap::ME_OBJ_DOOR_SINGLE_OPEN
 		|| elem_obj == CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN
@@ -166,6 +188,14 @@ void CCharacter::UseKey(int key_type)
 	{
 		m_keys[key_type]--;
 	}
+}
+
+void CCharacter::UseItem(CItem* item)
+{
+	m_hp = min(m_hp + item->GetHP(), m_max_hp);
+	m_mp = min(m_mp + item->GetMP(), m_max_mp);
+	m_atk += item->GetAtk();
+	m_def += item->GetDef();
 }
 
 void CCharacter::Destroy()

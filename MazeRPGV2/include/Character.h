@@ -2,6 +2,8 @@
 
 #include "Actor.h"
 
+class CItem;
+
 class CCharacter : public CActor
 {
 public:
@@ -37,30 +39,21 @@ GET_SET_FUN_DECLAR(KeysMap, m_keys, Keys)
 
 public:
 	CCharacter();
-
 	CCharacter(CVector3D center, CVector3D position_logic, CVector3D position_render, CVector3D rotation, CVector3D scale, int tile_size, Direction direction, float velocity, State state, CActor::SpritesMap sprites, Camp camp, Type type, string name, int max_hp, int max_mp, int atk, int def);
-
 	~CCharacter();
 
 	void UpdateCurSprite() override;
-
 	void UpdateState(State state, Direction direction) override;
-
 	void Update() override;
 
 	void DetectCollision(CMap* map, CVector3D position) override;
-
 	void Idle() override;
-
 	void MoveRender(CVector3D offset);
-
 	void MoveLogic(CVector3D offset);
-
 	void AcquireKey(int key_type);
-
 	void UseKey(int key_type);
+	void UseItem(CItem* item);
 
 	void Destroy() override;
-
 	void Draw() override;
 };

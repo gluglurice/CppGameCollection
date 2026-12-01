@@ -61,9 +61,7 @@ GET_SET_FUN_DECLAR(float, m_waited_time, WaitedTime)
 
 public:
 	CSprite();
-
 	CSprite(Image* img, int row_num, int col_num, CVector3D center, CVector3D position, CVector3D rotation, CVector3D scale, Direction direction, ReadMode read_mode, int play_row, int play_col, float frame_terminal, float cycle_terminal);
-
 	~CSprite();
 
 	void Update(const float delta_time);

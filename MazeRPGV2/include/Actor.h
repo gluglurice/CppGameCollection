@@ -45,22 +45,16 @@ GET_SET_FUN_DECLAR(int, m_cur_sprite, CurSprite)
 
 public:
 	CActor();
-
 	CActor(CVector3D center, CVector3D position_logic, CVector3D position_render, CVector3D rotation, CVector3D scale, int tile_size, Direction direction, float velocity, State state, SpritesMap sprites);
-
 	~CActor();
 
 	virtual void UpdateCurSprite();
-
 	virtual void UpdateState(State state, Direction direction);
-
 	virtual void Update();
 
 	virtual void DetectCollision(CMap* map, CVector3D position);
-
 	virtual void Idle();
 
 	virtual void Destroy();
-
 	virtual void Draw();
 };

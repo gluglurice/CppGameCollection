@@ -20,6 +20,5 @@ public:
 	~CUI();
 
 	void DrawBackground();
-
 	void DrawCharacterAttributes(CCharacter* character);
 };
