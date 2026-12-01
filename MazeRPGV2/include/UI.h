@@ -1,6 +1,5 @@
 ﻿#pragma once
 
-#include <Singleton.h>
 #include <Graphic.h>
 
 class CCharacter;
@@ -13,6 +12,7 @@ protected:
 	static int UI_WIDTH;
 
 	Image m_ui_img;
+	Image m_battle_img;
 
 	CUI();
 
@@ -21,4 +21,5 @@ public:
 
 	void DrawBackground();
 	void DrawCharacterAttributes(CCharacter* character);
+	void DrawBattle(CCharacter* character, CCharacter* enemy);
 };

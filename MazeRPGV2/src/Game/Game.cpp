@@ -340,6 +340,8 @@ void CGame::ListenBattleEvent()
 		{
 			while (m_character->GetState() == CActor::S_BATTLE && enemy->GetState() == CActor::S_BATTLE)
 			{
+				DrawBattle(enemy);
+				Sleep(ONE_SEC);
 				m_character->Attack(enemy);
 				enemy->Attack(m_character);
 			}
@@ -361,6 +363,23 @@ void CGame::Draw()
 	m_map->DrawObjects();
 	m_character->Draw();
 	m_map->Draw(CMap::L_ENV_FG);
+
+	CUI::GetInstance()->DrawBackground();
+	CUI::GetInstance()->DrawCharacterAttributes(m_character);
+
+	CGraphic::GetInstance()->EndDraw();
+}
+
+void CGame::DrawBattle(CCharacter* enemy)
+{
+	CGraphic::GetInstance()->BeginDraw();
+
+	m_map->Draw(CMap::L_TERRAIN);
+	m_map->Draw(CMap::L_ENV_BG);
+	m_map->DrawObjects();
+	m_character->Draw();
+	m_map->Draw(CMap::L_ENV_FG);
+	CUI::GetInstance()->DrawBattle(m_character, enemy);
 
 	CUI::GetInstance()->DrawBackground();
 	CUI::GetInstance()->DrawCharacterAttributes(m_character);
