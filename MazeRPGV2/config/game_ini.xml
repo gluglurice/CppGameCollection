@@ -83,31 +83,31 @@
 			<elem type="11" img_path="" />
 			<elem type="12" img_path="" />
 
+			<elem type="172" img_path="" />
 			<elem type="173" img_path="" />
 			<elem type="174" img_path="" />
-			<elem type="175" img_path="" />
 
 			<!-- 门 不可行走 -->
+			<elem type="139" img_path="" />
 			<elem type="140" img_path="" />
 			<elem type="141" img_path="" />
-			<elem type="142" img_path="" />
 			
+			<elem type="151" img_path="" />
 			<elem type="152" img_path="" />
 			<elem type="153" img_path="" />
-			<elem type="154" img_path="" />
 			
+			<elem type="163" img_path="" />
 			<elem type="164" img_path="" />
 			<elem type="165" img_path="" />
-			<elem type="166" img_path="" />
 			
+			<elem type="175" img_path="" />
 			<elem type="176" img_path="" />
 			<elem type="177" img_path="" />
-			<elem type="178" img_path="" />
 
 			<!-- 物品 -->
-			<elem type="135" item_id="0001" img_path="" />
-			<elem type="136" item_id="0002" img_path="" />
-			<elem type="137" item_id="0003" img_path="" />
+			<elem type="136" item_id="0001" img_path="" />
+			<elem type="137" item_id="0002" img_path="" />
+			<elem type="135" item_id="0003" img_path="" />
 			<elem type="138" item_id="0004" img_path="" />
 			
 			<elem type="116" item_id="1001" img_path="" />
@@ -119,10 +119,10 @@
 			<elem type="103" item_id="2002" img_path="" />
 
 			<!-- 怪物 -->
-			<elem type="188" character_type="1" img_path="" />
-			<elem type="192" character_type="2" img_path="" />
-			<elem type="196" character_type="3" img_path="" />
-			<elem type="200" character_type="4" img_path="" />
+			<elem type="187" character_type="1" img_path="" />
+			<elem type="191" character_type="2" img_path="" />
+			<elem type="195" character_type="3" img_path="" />
+			<elem type="199" character_type="4" img_path="" />
 		</elems>
 		
 		<map src_txt_path="config/levels/level_0.txt" />
