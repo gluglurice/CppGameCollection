@@ -2,6 +2,7 @@
 
 #include "Game.h"
 #include "Character.h"
+#include "Key.h"
 
 int CUI::UI_WIDTH;
 
@@ -44,4 +45,16 @@ void CUI::DrawCharacterAttributes(CCharacter* character)
 
 	wstring str_def = to_wstring(character->GetDef());
 	CGraphic::GetInstance()->DrawTextW(str_def, { CGame::GRAPH_WIDTH - UI_WIDTH + 100, 116, CGame::GRAPH_WIDTH - UI_WIDTH + 200, 136 }, DT_LEFT | DT_TOP, D3DCOLOR_RGBA(255, 241, 210, 255));
+
+	wstring str_key_yellow = to_wstring(character->GetKeys()[static_cast<int>(CKey::KT_YELLOW)]);
+	CGraphic::GetInstance()->DrawTextW(str_key_yellow, { CGame::GRAPH_WIDTH - UI_WIDTH + 60, 192, CGame::GRAPH_WIDTH - UI_WIDTH + 80, 212 }, DT_LEFT | DT_TOP, D3DCOLOR_RGBA(255, 241, 210, 255));
+
+	wstring str_key_white = to_wstring(character->GetKeys()[static_cast<int>(CKey::KT_WHITE)]);
+	CGraphic::GetInstance()->DrawTextW(str_key_white, { CGame::GRAPH_WIDTH - UI_WIDTH + 128, 192, CGame::GRAPH_WIDTH - UI_WIDTH + 148, 212 }, DT_LEFT | DT_TOP, D3DCOLOR_RGBA(255, 241, 210, 255));
+
+	wstring str_key_blue = to_wstring(character->GetKeys()[static_cast<int>(CKey::KT_BLUE)]);
+	CGraphic::GetInstance()->DrawTextW(str_key_blue, { CGame::GRAPH_WIDTH - UI_WIDTH + 60, 248, CGame::GRAPH_WIDTH - UI_WIDTH + 80, 268 }, DT_LEFT | DT_TOP, D3DCOLOR_RGBA(255, 241, 210, 255));
+
+	wstring str_key_red = to_wstring(character->GetKeys()[static_cast<int>(CKey::KT_RED)]);
+	CGraphic::GetInstance()->DrawTextW(str_key_red, { CGame::GRAPH_WIDTH - UI_WIDTH + 128, 248, CGame::GRAPH_WIDTH - UI_WIDTH + 148, 268 }, DT_LEFT | DT_TOP, D3DCOLOR_RGBA(255, 241, 210, 255));
 }

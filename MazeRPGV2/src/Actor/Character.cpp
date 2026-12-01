@@ -2,11 +2,20 @@
 
 #include "Game.h"
 #include "Map.h"
+#include "Key.h"
 
 CCharacter::CCharacter() {}
 
 CCharacter::CCharacter(CVector3D center, CVector3D position_logic, CVector3D position_render, CVector3D rotation, CVector3D scale, int tile_size, Direction direction, float velocity, State state, CActor::SpritesMap sprites, Camp camp, Type type, string name, int max_hp, int max_mp, int atk, int def)
-	: CActor(center, position_logic, position_render, rotation, scale, tile_size, direction, velocity, state, sprites), m_camp(camp), m_type(type), m_name(name), m_hp(max_hp), m_max_hp(max_hp), m_mp(max_mp), m_max_mp(max_mp), m_atk(atk), m_def(def) { }
+	: CActor(center, position_logic, position_render, rotation, scale, tile_size, direction, velocity, state, sprites), m_camp(camp), m_type(type), m_name(name), m_hp(max_hp), m_max_hp(max_hp), m_mp(max_mp), m_max_mp(max_mp), m_atk(atk), m_def(def)
+{
+	m_keys = {
+		{ static_cast<int>(CKey::KT_BLUE), 0 },
+		{ static_cast<int>(CKey::KT_RED), 0 },
+		{ static_cast<int>(CKey::KT_WHITE), 0 },
+		{ static_cast<int>(CKey::KT_YELLOW), 0 }
+	};
+}
 
 CCharacter::~CCharacter() {}
 
@@ -122,3 +131,4 @@ GET_SET_FUN_DEFINE(int, CCharacter, m_mp, MP)
 GET_SET_FUN_DEFINE(int, CCharacter, m_max_mp, MaxMP)
 GET_SET_FUN_DEFINE(int, CCharacter, m_atk, Atk)
 GET_SET_FUN_DEFINE(int, CCharacter, m_def, Def)
+GET_SET_FUN_DEFINE(CCharacter::KeysMap, CCharacter, m_keys, Keys)

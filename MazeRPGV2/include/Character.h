@@ -22,6 +22,8 @@ public:
 		T_COUNT,
 	};
 
+	using KeysMap = map<int, int>;
+
 GET_SET_FUN_DECLAR(Camp, m_camp, Camp)
 GET_SET_FUN_DECLAR(Type, m_type, Type)
 GET_SET_FUN_DECLAR(string, m_name, Name)
@@ -31,6 +33,7 @@ GET_SET_FUN_DECLAR(int, m_mp, MP)
 GET_SET_FUN_DECLAR(int, m_max_mp, MaxMP)
 GET_SET_FUN_DECLAR(int, m_atk, Atk)
 GET_SET_FUN_DECLAR(int, m_def, Def)
+GET_SET_FUN_DECLAR(KeysMap, m_keys, Keys)
 
 public:
 	CCharacter();
