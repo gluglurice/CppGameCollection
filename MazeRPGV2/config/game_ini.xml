@@ -76,9 +76,16 @@
 			<elem type="133" img_path="assets/img/tiled/tiles/objects/door_wall_1.png" />
 			<elem type="134" img_path="assets/img/tiled/tiles/objects/door_wall_2.png" />
 			
+			<elem type="427" img_path="assets/img/tiled/tiles/objects/door_wall_exit_1.png" />
+			<elem type="428" img_path="assets/img/tiled/tiles/objects/door_wall_exit_2.png" />
+			
 			<elem type="10" img_path="" />
 			<elem type="11" img_path="" />
 			<elem type="12" img_path="" />
+
+			<elem type="173" img_path="" />
+			<elem type="174" img_path="" />
+			<elem type="175" img_path="" />
 
 			<!-- 门 不可行走 -->
 			<elem type="140" img_path="" />

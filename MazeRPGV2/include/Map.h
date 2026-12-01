@@ -65,9 +65,16 @@ public:
 		ME_ENV_FG_DOOR_WALL_1 = 133,
 		ME_ENV_FG_DOOR_WALL_2 = 134,
 
+		ME_ENV_FG_DOOR_WALL_EXIT_1 = 427,
+		ME_ENV_FG_DOOR_WALL_EXIT_2 = 428,
+
 		ME_OBJ_DOOR_SINGLE_OPEN = 10,
 		ME_OBJ_DOOR_DOUBLE_LEFT_OPEN = 11,
 		ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN = 12,
+
+		ME_OBJ_DOOR_WHITE_SINGLE_OPEN = 173,
+		ME_OBJ_DOOR_WHITE_DOUBLE_LEFT_OPEN = 174,
+		ME_OBJ_DOOR_WHITE_DOUBLE_RIGHT_OPEN = 175,
 
 		/* 门 不可行走 */
 		ME_OBJ_DOOR_BLUE_SINGLE_CLOSED = 140,
@@ -116,11 +123,12 @@ GET_SET_FUN_DECLAR(int, m_tile_size, TileSize)
 GET_SET_FUN_DECLAR(float, m_scale, Scale)
 GET_SET_FUN_DECLAR(vector<vector<vector<MapElem>>>, m_map, Map)
 GET_SET_FUN_DECLAR(CVector3D, m_start_position_logic, StartPositionLogic)
+GET_SET_FUN_DECLAR(CVector3D, m_end_position_logic, EndPositionLogic)
 GET_SET_FUN_DECLAR(ObjectsMap, m_objects, Objects)
 
 public:
 	CMap();
-	CMap(int level, int width, int height, int tile_size, float scale, vector<vector<vector<MapElem>>>& map, CVector3D start_position_logic, ObjectsMap objects);
+	CMap(int level, int width, int height, int tile_size, float scale, vector<vector<vector<MapElem>>>& map, CVector3D start_position_logic, CVector3D end_position_logic, ObjectsMap objects);
 	~CMap();
 
 	bool IsWalkable(CVector3D position_logic);

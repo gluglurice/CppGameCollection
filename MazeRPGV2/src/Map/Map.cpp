@@ -7,8 +7,8 @@
 
 CMap::CMap() {}
 
-CMap::CMap(int level, int width, int height, int tile_size, float scale, vector<vector<vector<MapElem>>>& map, CVector3D start_position_logic, ObjectsMap objects)
-	: m_level(level), m_width(width), m_height(height), m_tile_size(tile_size), m_scale(scale), m_start_position_logic(start_position_logic), m_objects(objects)
+CMap::CMap(int level, int width, int height, int tile_size, float scale, vector<vector<vector<MapElem>>>& map, CVector3D start_position_logic, CVector3D end_position_logic, ObjectsMap objects)
+	: m_level(level), m_width(width), m_height(height), m_tile_size(tile_size), m_scale(scale), m_start_position_logic(start_position_logic), m_end_position_logic(end_position_logic), m_objects(objects)
 {
 	for (int layer = 0; layer < static_cast<int>(CMap::Layer::L_COUNT); layer++)
 	{
@@ -95,16 +95,34 @@ void CMap::OpenDoorLogic(CVector3D position_logic)
 	}
 	CDoor* door = dynamic_cast<CDoor*>(m_objects[position_logic]);
 	CDoor::Type door_type = door->GetType();
+	CDoor::Color door_color = door->GetColor();
 	switch (door_type)
 	{
 	case CDoor::T_SINGLE:
+		if (door_color == CDoor::C_WHITE)
+		{
+			m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] = CMap::ME_OBJ_DOOR_WHITE_SINGLE_OPEN;
+			break;
+		}
 		m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] = CMap::ME_OBJ_DOOR_SINGLE_OPEN;
 		break;
 	case CDoor::T_DOUBLE_LEFT:
+		if (door_color == CDoor::C_WHITE)
+		{
+			m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] = CMap::ME_OBJ_DOOR_WHITE_DOUBLE_LEFT_OPEN;
+			m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x + 1)] = CMap::ME_OBJ_DOOR_WHITE_DOUBLE_RIGHT_OPEN;
+			break;
+		}
 		m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] = CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN;
 		m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x + 1)] = CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN;
 		break;
 	case CDoor::T_DOUBLE_RIGHT:
+		if (door_color == CDoor::C_WHITE)
+		{
+			m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x - 1)] = CMap::ME_OBJ_DOOR_WHITE_DOUBLE_LEFT_OPEN;
+			m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] = CMap::ME_OBJ_DOOR_WHITE_DOUBLE_RIGHT_OPEN;
+			break;
+		}
 		m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x - 1)] = CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN;
 		m_map[CMap::L_OBJ][static_cast<int>(position_logic.y)][static_cast<int>(position_logic.x)] = CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN;
 		break;
@@ -161,4 +179,5 @@ GET_SET_FUN_DEFINE(int, CMap, m_tile_size, TileSize)
 GET_SET_FUN_DEFINE(float, CMap, m_scale, Scale)
 GET_SET_FUN_DEFINE(vector<vector<vector<CMap::MapElem>>>, CMap, m_map, Map)
 GET_SET_FUN_DEFINE(CVector3D, CMap, m_start_position_logic, StartPositionLogic)
+GET_SET_FUN_DEFINE(CVector3D, CMap, m_end_position_logic, EndPositionLogic)
 GET_SET_FUN_DEFINE(CMap::ObjectsMap, CMap, m_objects, Objects)

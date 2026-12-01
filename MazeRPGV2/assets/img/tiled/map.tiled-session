@@ -15,6 +15,10 @@
             "scaleInDock": 1,
             "scaleInEditor": 1
         },
+        "Exits.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
         "Objects.tsx": {
             "dynamicWrapping": true,
             "scaleInDock": 1,
@@ -53,8 +57,8 @@
             "scale": 3,
             "selectedLayer": 3,
             "viewCenter": {
-                "x": 180.49999999999997,
-                "y": 178.16666666666666
+                "x": 204.49999999999997,
+                "y": 181.83333333333331
             }
         },
         "levels/level_1.tmx": {
@@ -67,7 +71,7 @@
         },
         "levels/level_2.tmx": {
             "scale": 3,
-            "selectedLayer": 2,
+            "selectedLayer": 3,
             "viewCenter": {
                 "x": 159.83333333333337,
                 "y": 159.83333333333331
@@ -97,23 +101,23 @@
     ],
     "project": "map.tiled-project",
     "recentFiles": [
+        "Exits.tsx",
+        "Objects.tsx",
         "levels/level_2.tmx",
         "levels/level_1.tmx",
         "levels/level_0.tmx",
-        "Objects.tsx",
         "door_blue.tsx",
         "door_yellow.tsx",
         "door_white.tsx",
         "door_red.tsx",
         "Enemies.tsx",
         "level_0.tmx",
-        "map.tmx",
-        "Dungeon.tsx"
+        "map.tmx"
     ],
     "tileset.lastUsedFormat": "tsx",
     "tileset.tileSize": {
         "height": 16,
         "width": 16
     },
-    "tileset.type": 0
+    "tileset.type": 1
 }

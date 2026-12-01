@@ -76,6 +76,7 @@ CMapFC::CMapFC()
 		int row;
 		int col;
 		CVector3D start_position_logic(0.0f, 0.0f, 0.0f);
+		CVector3D end_position_logic(0.0f, 0.0f, 0.0f);
 		string src_txt_path = xml_map->Attribute("src_txt_path");
 
 		/* 根据 txt 读取地图地形数据 */
@@ -85,7 +86,7 @@ CMapFC::CMapFC()
 			cerr << "打开地图文件失败：" << src_txt_path << endl;
 			return;
 		}
-		in_file >> col >> row >> start_position_logic.x >> start_position_logic.y;
+		in_file >> col >> row >> start_position_logic.x >> start_position_logic.y >> end_position_logic.x >> end_position_logic.y;
 
 		vector<vector<vector<CMap::MapElem>>> map_vals(
 			static_cast<int>(CMap::Layer::L_COUNT),vector<vector<CMap::MapElem>>(
@@ -111,6 +112,9 @@ CMapFC::CMapFC()
 					case CMap::ME_OBJ_DOOR_SINGLE_OPEN:
 					case CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN:
 					case CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN:
+					case CMap::ME_OBJ_DOOR_WHITE_SINGLE_OPEN:
+					case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_LEFT_OPEN:
+					case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_RIGHT_OPEN:
 					case CMap::ME_OBJ_DOOR_BLUE_SINGLE_CLOSED:
 					case CMap::ME_OBJ_DOOR_BLUE_DOUBLE_LEFT_CLOSED:
 					case CMap::ME_OBJ_DOOR_BLUE_DOUBLE_RIGHT_CLOSED:
@@ -131,6 +135,7 @@ CMapFC::CMapFC()
 						switch (elem_val)
 						{
 						case CMap::ME_OBJ_DOOR_SINGLE_OPEN:
+						case CMap::ME_OBJ_DOOR_WHITE_SINGLE_OPEN:
 						case CMap::ME_OBJ_DOOR_BLUE_SINGLE_CLOSED:
 						case CMap::ME_OBJ_DOOR_RED_SINGLE_CLOSED:
 						case CMap::ME_OBJ_DOOR_WHITE_SINGLE_CLOSED:
@@ -138,6 +143,7 @@ CMapFC::CMapFC()
 							type = CDoor::T_SINGLE;
 							break;
 						case CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN:
+						case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_LEFT_OPEN:
 						case CMap::ME_OBJ_DOOR_BLUE_DOUBLE_LEFT_CLOSED:
 						case CMap::ME_OBJ_DOOR_RED_DOUBLE_LEFT_CLOSED:
 						case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_LEFT_CLOSED:
@@ -145,6 +151,7 @@ CMapFC::CMapFC()
 							type = CDoor::T_DOUBLE_LEFT;
 							break;
 						case CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN:
+						case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_RIGHT_OPEN:
 						case CMap::ME_OBJ_DOOR_BLUE_DOUBLE_RIGHT_CLOSED:
 						case CMap::ME_OBJ_DOOR_RED_DOUBLE_RIGHT_CLOSED:
 						case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_RIGHT_CLOSED:
@@ -165,6 +172,9 @@ CMapFC::CMapFC()
 						case CMap::ME_OBJ_DOOR_RED_DOUBLE_RIGHT_CLOSED:
 							color = CDoor::C_RED;
 							break;
+						case CMap::ME_OBJ_DOOR_WHITE_SINGLE_OPEN:
+						case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_LEFT_OPEN:
+						case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_RIGHT_OPEN:
 						case CMap::ME_OBJ_DOOR_WHITE_SINGLE_CLOSED:
 						case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_LEFT_CLOSED:
 						case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_RIGHT_CLOSED:
@@ -182,6 +192,9 @@ CMapFC::CMapFC()
 						case CMap::ME_OBJ_DOOR_SINGLE_OPEN:
 						case CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN:
 						case CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN:
+						case CMap::ME_OBJ_DOOR_WHITE_SINGLE_OPEN:
+						case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_LEFT_OPEN:
+						case CMap::ME_OBJ_DOOR_WHITE_DOUBLE_RIGHT_OPEN:
 							is_open = true;
 							break;
 						}
@@ -226,7 +239,7 @@ CMapFC::CMapFC()
 			}
 		}
 
-		map = new CMap(level, col, row, tile_size, scale, map_vals, start_position_logic, objects);
+		map = new CMap(level, col, row, tile_size, scale, map_vals, start_position_logic, end_position_logic, objects);
 
 		m_level_maps_origin.push_back(map);
 		m_level_maps.push_back(map);

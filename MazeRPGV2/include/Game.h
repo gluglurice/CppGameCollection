@@ -29,6 +29,7 @@ protected:
 	MSG m_msg;
 	bool m_is_game_quit;
 	int m_level;
+	int m_level_change_offset;
 	CMap* m_map;
 	CCharacter* m_character;
 
@@ -38,6 +39,7 @@ protected:
 
 public:
 	~CGame();
+
 	void CheckMessage();
 	void ListenLevelChangeEvent();
 	void ListenCharacterIdleEvent();
@@ -45,8 +47,12 @@ public:
 	void ListenDoorOpenEvent();
 	void ListenEnemiesIdleEvent();
 	void ListenBattleEvent();
+
 	void Update();
+	void ChangeLevel(int offset);
+
 	void Draw();
 	void DrawBattle(CCharacter* enemy);
+
 	int WinRun(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPSTR lpCmdLine, _In_ int nShowCmd);
 };

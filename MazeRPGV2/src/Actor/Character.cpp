@@ -92,8 +92,11 @@ void CCharacter::DetectCollision(CMap* map, CVector3D position)
 	if (elem_obj == CMap::ME_OBJ_DOOR_SINGLE_OPEN
 		|| elem_obj == CMap::ME_OBJ_DOOR_DOUBLE_LEFT_OPEN
 		|| elem_obj == CMap::ME_OBJ_DOOR_DOUBLE_RIGHT_OPEN
+		|| elem_obj == CMap::ME_OBJ_DOOR_WHITE_SINGLE_OPEN
+		|| elem_obj == CMap::ME_OBJ_DOOR_WHITE_DOUBLE_LEFT_OPEN
+		|| elem_obj == CMap::ME_OBJ_DOOR_WHITE_DOUBLE_RIGHT_OPEN
 		|| elem_env_fg == CMap::ME_ENV_FG_DOOR_WALL_1
-		|| elem_env_fg == CMap::ME_ENV_FG_DOOR_WALL_2)
+		|| elem_env_fg == CMap::ME_ENV_FG_DOOR_WALL_EXIT_1)
 	{
 		this->UpdateState(CCharacter::S_MOVE, this->GetDirection());
 		move_tile_num++;
@@ -110,6 +113,18 @@ void CCharacter::DetectCollision(CMap* map, CVector3D position)
 		}
 		this->SetTargetPositionRender(this->GetPositionRender() + CGame::UNIT_VECS[this->GetDirection()] * CGame::MAP_TILE_SIZE * move_tile_num);
 		this->SetTargetPositionLogic(this->GetPositionLogic() + CGame::UNIT_VECS[this->GetDirection()] * move_tile_num);
+
+		if (elem_obj == CMap::ME_OBJ_DOOR_WHITE_SINGLE_OPEN
+			|| elem_obj == CMap::ME_OBJ_DOOR_WHITE_DOUBLE_LEFT_OPEN
+			|| elem_obj == CMap::ME_OBJ_DOOR_WHITE_DOUBLE_RIGHT_OPEN)
+		{
+			CGame::GetInstance()->ChangeLevel(1);
+		}
+		else if (elem_env_fg == CMap::ME_ENV_FG_DOOR_WALL_EXIT_1)
+		{
+			CGame::GetInstance()->ChangeLevel(-1);
+		}
+
 		return;
 	}
 

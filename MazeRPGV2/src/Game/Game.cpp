@@ -30,8 +30,6 @@ map<int, vector<bool>> CGame::m_key_pressed = {
 	{ 'A', { false } },
 	{ 'S', { false } },
 	{ 'D', { false } },
-	{ 'J', { false, false } },
-	{ 'K', { false, false } },
 };
 
 unsigned CGame::m_moving_key_pressed_count = 0;
@@ -57,10 +55,6 @@ LRESULT CGame::WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 			if (wParam == 'W' || wParam == 'A' || wParam == 'S' || wParam == 'D')
 			{
 				m_moving_key_pressed_count--;
-			}
-			if (wParam == 'J' || wParam == 'K')
-			{
-				m_key_pressed[wParam][1] = false;
 			}
 		}
 		break;
@@ -140,23 +134,27 @@ void CGame::CheckMessage()
 
 void CGame::ListenLevelChangeEvent()
 {
-	if (m_key_pressed['J'][0] && !m_key_pressed['J'][1] && m_level > 0)
+	if (m_level_change_offset == -1 && m_level > 0)
 	{
-		m_key_pressed['J'][1] = true;
 		m_map = CMapFC::GetInstance()->GetLevelMap(--m_level);
-		m_character->SetPositionLogic(m_map->GetStartPositionLogic());
+		m_character->SetPositionLogic(m_map->GetEndPositionLogic());
 		CVector3D position_render = m_character->GetPositionLogic() * MAP_TILE_SIZE + CVector3D(MAP_TILE_SIZE / 2.0f, MAP_TILE_SIZE / 2.0f, 0.0f);
 		m_character->SetPositionRender(position_render);
-		m_character->UpdateState(m_character->GetState(), CActor::D_UP);
+		m_character->SetTargetPositionRender(position_render);
+		m_character->SetTargetPositionLogic(m_character->GetPositionLogic());
+		m_character->UpdateState(m_character->GetState(), CActor::D_DOWN);
+		m_level_change_offset = 0;
 	}
-	if (m_key_pressed['K'][0] && !m_key_pressed['K'][1] && m_level < CMapFC::GetInstance()->GetLevelCount() - 1)
+	if (m_level_change_offset == 1 && m_level < CMapFC::GetInstance()->GetLevelCount() - 1)
 	{
-		m_key_pressed['K'][1] = true;
 		m_map = CMapFC::GetInstance()->GetLevelMap(++m_level);
 		m_character->SetPositionLogic(m_map->GetStartPositionLogic());
 		CVector3D position_render = m_character->GetPositionLogic() * MAP_TILE_SIZE + CVector3D(MAP_TILE_SIZE / 2.0f, MAP_TILE_SIZE / 2.0f, 0.0f);
 		m_character->SetPositionRender(position_render);
+		m_character->SetTargetPositionRender(position_render);
+		m_character->SetTargetPositionLogic(m_character->GetPositionLogic());
 		m_character->UpdateState(m_character->GetState(), CActor::D_UP);
+		m_level_change_offset = 0;
 	}
 }
 
@@ -352,6 +350,11 @@ void CGame::ListenBattleEvent()
 			}
 		}
 	}
+}
+
+void CGame::ChangeLevel(int offset)
+{
+	m_level_change_offset = offset;
 }
 
 void CGame::Draw()
