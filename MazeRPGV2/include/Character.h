@@ -53,6 +53,8 @@ public:
 	void AcquireKey(int key_type);
 	void UseKey(int key_type);
 	void UseItem(CItem* item);
+	void EnterBattle(CCharacter* enemy);
+	void Attack(CCharacter* other);
 
 	void Destroy() override;
 	void Draw() override;

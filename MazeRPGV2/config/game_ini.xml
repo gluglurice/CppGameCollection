@@ -18,16 +18,16 @@
 		</character>
 
 		<!-- 怪物 -->
-		<character scale="1.0" tile_size="32" velocity="0.0" camp="1" type="1" name="Skeleton_1" max_hp="10" max_mp="10" atk="2" def="0">
+		<character scale="1.0" tile_size="32" velocity="0.0" camp="1" type="1" name="Skeleton_1" max_hp="10" max_mp="10" atk="10" def="10">
 			<sprite state="1" row_num="60" col_num="4" direction="0" read_mode="1" play_row="0" play_col="0" frame_terminal="3.0" cycle_terminal="3.0" img_path="assets/img/character/enemies_32.png" />
 		</character>
-		<character scale="1.0" tile_size="32" velocity="0.0" camp="1" type="2" name="Skeleton_2" max_hp="10" max_mp="10" atk="2" def="0">
+		<character scale="1.0" tile_size="32" velocity="0.0" camp="1" type="2" name="Skeleton_2" max_hp="10" max_mp="10" atk="20" def="10">
 			<sprite state="1" row_num="60" col_num="4" direction="0" read_mode="1" play_row="1" play_col="0" frame_terminal="3.0" cycle_terminal="3.0" img_path="assets/img/character/enemies_32.png" />
 		</character>
-		<character scale="1.0" tile_size="32" velocity="0.0" camp="1" type="3" name="Skeleton_3" max_hp="10" max_mp="10" atk="2" def="0">
+		<character scale="1.0" tile_size="32" velocity="0.0" camp="1" type="3" name="Skeleton_3" max_hp="10" max_mp="10" atk="30" def="20">
 			<sprite state="1" row_num="60" col_num="4" direction="0" read_mode="1" play_row="2" play_col="0" frame_terminal="3.0" cycle_terminal="3.0" img_path="assets/img/character/enemies_32.png" />
 		</character>
-		<character scale="1.0" tile_size="32" velocity="0.0" camp="1" type="4" name="Skeleton_4" max_hp="10" max_mp="10" atk="2" def="0">
+		<character scale="1.0" tile_size="32" velocity="0.0" camp="1" type="4" name="Skeleton_4" max_hp="10" max_mp="10" atk="40" def="20">
 			<sprite state="1" row_num="60" col_num="4" direction="0" read_mode="1" play_row="3" play_col="0" frame_terminal="3.0" cycle_terminal="3.0" img_path="assets/img/character/enemies_32.png" />
 		</character>
 	</characters>

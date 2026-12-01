@@ -331,6 +331,27 @@ void CGame::ListenEnemiesIdleEvent()
 	}
 }
 
+void CGame::ListenBattleEvent()
+{
+	if (m_character->GetState() == CActor::S_BATTLE)
+	{
+		CCharacter* enemy = dynamic_cast<CCharacter*>(m_map->GetObjects()[m_character->GetPositionLogic() + CGame::UNIT_VECS[m_character->GetDirection()]]);
+		if (enemy && enemy->GetState() == CActor::S_BATTLE)
+		{
+			while (m_character->GetState() == CActor::S_BATTLE && enemy->GetState() == CActor::S_BATTLE)
+			{
+				m_character->Attack(enemy);
+				enemy->Attack(m_character);
+			}
+			if (enemy->GetState() == CActor::S_DEAD)
+			{
+				m_map->RemoveObj(enemy->GetPositionLogic());
+				m_character->UpdateState(CActor::S_IDLE, m_character->GetDirection());
+			}
+		}
+	}
+}
+
 void CGame::Draw()
 {
 	CGraphic::GetInstance()->BeginDraw();
@@ -358,6 +379,7 @@ int CGame::WinRun(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _I
 		ListenCharacterMoveEvent();
 		ListenDoorOpenEvent();
 		ListenEnemiesIdleEvent();
+		ListenBattleEvent();
 	}
 	return 0;
 }

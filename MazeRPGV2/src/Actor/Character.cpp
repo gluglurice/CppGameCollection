@@ -54,6 +54,10 @@ void CCharacter::DetectCollision(CMap* map, CVector3D position)
 		CKey* key = dynamic_cast<CKey*>(map->GetObjects()[position]);
 		AcquireKey(static_cast<int>(key->GetKeyType()));
 		map->RemoveObj(position);
+		this->UpdateState(CCharacter::S_MOVE, this->GetDirection());
+		this->SetTargetPositionRender(this->GetPositionRender() + CGame::UNIT_VECS[this->GetDirection()] * CGame::MAP_TILE_SIZE);
+		this->SetTargetPositionLogic(this->GetPositionLogic() + CGame::UNIT_VECS[this->GetDirection()]);
+		return;
 	}
 
 	/* 检测与 物品 Potion 和 Equipment 的碰撞 */
@@ -67,6 +71,10 @@ void CCharacter::DetectCollision(CMap* map, CVector3D position)
 		CItem* item = dynamic_cast<CItem*>(map->GetObjects()[position]);
 		UseItem(item);
 		map->RemoveObj(position);
+		this->UpdateState(CCharacter::S_MOVE, this->GetDirection());
+		this->SetTargetPositionRender(this->GetPositionRender() + CGame::UNIT_VECS[this->GetDirection()] * CGame::MAP_TILE_SIZE);
+		this->SetTargetPositionLogic(this->GetPositionLogic() + CGame::UNIT_VECS[this->GetDirection()]);
+		return;
 	}
 
 	/* 检测与 敌人 的碰撞 */
@@ -75,7 +83,9 @@ void CCharacter::DetectCollision(CMap* map, CVector3D position)
 		|| elem_obj == CMap::ME_OBJ_MONSTER_SKELETON_3
 		|| elem_obj == CMap::ME_OBJ_MONSTER_SKELETON_4)
 	{
-		
+		CCharacter* enemy = dynamic_cast<CCharacter*>(map->GetObjects()[position]);
+		EnterBattle(enemy);
+		return;
 	}
 
 	/* 检测与 开门 的碰撞 */
@@ -100,10 +110,11 @@ void CCharacter::DetectCollision(CMap* map, CVector3D position)
 		}
 		this->SetTargetPositionRender(this->GetPositionRender() + CGame::UNIT_VECS[this->GetDirection()] * CGame::MAP_TILE_SIZE * move_tile_num);
 		this->SetTargetPositionLogic(this->GetPositionLogic() + CGame::UNIT_VECS[this->GetDirection()] * move_tile_num);
+		return;
 	}
 
 	/* 检测与 闭门 的碰撞 */
-	else if (elem_obj == CMap::ME_OBJ_DOOR_BLUE_SINGLE_CLOSED
+	if (elem_obj == CMap::ME_OBJ_DOOR_BLUE_SINGLE_CLOSED
 		|| elem_obj == CMap::ME_OBJ_DOOR_BLUE_DOUBLE_LEFT_CLOSED
 		|| elem_obj == CMap::ME_OBJ_DOOR_BLUE_DOUBLE_RIGHT_CLOSED
 		|| elem_obj == CMap::ME_OBJ_DOOR_RED_SINGLE_CLOSED
@@ -146,15 +157,13 @@ void CCharacter::DetectCollision(CMap* map, CVector3D position)
 			UseKey(key_type);
 			map->OpenDoorRender(position);
 		}
+		return;
 	}
 
 	/* 无碰撞 */
-	else
-	{
-		this->UpdateState(CCharacter::S_MOVE, this->GetDirection());
-		this->SetTargetPositionRender(this->GetPositionRender() + CGame::UNIT_VECS[this->GetDirection()] * CGame::MAP_TILE_SIZE);
-		this->SetTargetPositionLogic(this->GetPositionLogic() + CGame::UNIT_VECS[this->GetDirection()]);
-	}
+	this->UpdateState(CCharacter::S_MOVE, this->GetDirection());
+	this->SetTargetPositionRender(this->GetPositionRender() + CGame::UNIT_VECS[this->GetDirection()] * CGame::MAP_TILE_SIZE);
+	this->SetTargetPositionLogic(this->GetPositionLogic() + CGame::UNIT_VECS[this->GetDirection()]);
 }
 
 void CCharacter::Idle()
@@ -196,6 +205,27 @@ void CCharacter::UseItem(CItem* item)
 	m_mp = min(m_mp + item->GetMP(), m_max_mp);
 	m_atk += item->GetAtk();
 	m_def += item->GetDef();
+}
+
+void CCharacter::EnterBattle(CCharacter* enemy)
+{
+	this->SetState(CActor::S_BATTLE);
+	enemy->SetState(CActor::S_BATTLE);
+}
+
+void CCharacter::Attack(CCharacter* other)
+{
+	int damage = max(this->GetAtk() - other->GetDef(), 0);
+	if (other->GetHP() > damage)
+	{
+		other->SetHP(other->GetHP() - damage);
+	}
+	else
+	{
+		other->SetHP(0);
+		other->SetState(CActor::S_DEAD);
+		this->SetState(CActor::S_IDLE);
+	}
 }
 
 void CCharacter::Destroy()

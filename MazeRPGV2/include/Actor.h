@@ -24,6 +24,8 @@ public:
 		S_STILL,
 		S_IDLE,
 		S_MOVE,
+		S_BATTLE,
+		S_DEAD,
 		S_COUNT,
 	};
 
