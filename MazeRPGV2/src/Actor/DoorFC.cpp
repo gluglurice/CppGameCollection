@@ -92,7 +92,6 @@ CDoorFC::~CDoorFC()
 		}
 	}
 	m_door_map.clear();
-	DestroyInstance();
 }
 
 CDoor* CDoorFC::CreateDoor(CVector3D position_logic, CDoor::Type type, CDoor::Color color, bool is_open)

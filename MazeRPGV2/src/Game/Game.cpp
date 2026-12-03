@@ -113,13 +113,6 @@ CGame::CGame()
 	}
 }
 
-CGame::~CGame()
-{
-	delete m_map;
-	delete m_character;
-	DestroyInstance();
-}
-
 void CGame::CheckMessage()
 {
 	while (PeekMessage(&m_msg, nullptr, 0, 0, PM_REMOVE))

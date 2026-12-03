@@ -127,7 +127,6 @@ CItemFC::~CItemFC()
 		}
 	}
 	m_item_map.clear();
-	DestroyInstance();
 }
 
 CItem* CItemFC::CreateItem(CVector3D position_logic, int id)

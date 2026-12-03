@@ -101,7 +101,6 @@ CCharacterFC::~CCharacterFC()
 		}
 	}
 	m_character_map.clear();
-	DestroyInstance();
 }
 
 

@@ -80,6 +80,12 @@ CGame::CGame()
 	CGraphic::GetInstance()->LoadTex(L"assets/img/background.jpg", m_background);
 }
 
+CGame::~CGame()
+{
+	delete m_ship;
+	DestroyInstance();
+}
+
 void CGame::CheckMessage()
 {
 	while (PeekMessage(&m_msg, nullptr, 0, 0, PM_REMOVE))

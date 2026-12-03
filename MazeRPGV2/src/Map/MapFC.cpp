@@ -71,6 +71,7 @@ CMapFC::CMapFC()
 	int level = 0;
 	for (TiXmlElement* xml_map = xml_maps->FirstChildElement("map"); xml_map; xml_map = xml_map->NextSiblingElement("map"))
 	{
+		CMap* map_origin;
 		CMap* map;
 
 		int row;
@@ -239,9 +240,10 @@ CMapFC::CMapFC()
 			}
 		}
 
+		map_origin = new CMap(level, col, row, tile_size, scale, map_vals, start_position_logic, end_position_logic, objects);
 		map = new CMap(level, col, row, tile_size, scale, map_vals, start_position_logic, end_position_logic, objects);
 
-		m_level_maps_origin.push_back(map);
+		m_level_maps_origin.push_back(map_origin);
 		m_level_maps.push_back(map);
 		level++;
 	}
@@ -262,7 +264,6 @@ CMapFC::~CMapFC()
 		delete map;
 	}
 	m_level_maps.clear();
-	DestroyInstance();
 }
 
 Image CMapFC::GetElemImg(CMap::MapElem elem)

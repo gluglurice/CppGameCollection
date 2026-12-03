@@ -38,8 +38,6 @@ protected:
 	CGame();
 
 public:
-	~CGame();
-
 	void CheckMessage();
 	void ListenLevelChangeEvent();
 	void ListenCharacterIdleEvent();
