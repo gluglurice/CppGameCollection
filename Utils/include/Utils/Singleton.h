@@ -10,6 +10,9 @@ protected:
 	static T* m_instance;
 
 	CSingleton();
+
+public:
+	void DestroyInstance();
 };
 
 template <typename T>
@@ -27,3 +30,13 @@ T* CSingleton<T>::GetInstance()
 
 template <typename T>
 CSingleton<T>::CSingleton() {}
+
+template <typename T>
+void CSingleton<T>::DestroyInstance()
+{
+	if (m_instance != nullptr)
+	{
+		delete m_instance;
+		m_instance = nullptr;
+	}
+}

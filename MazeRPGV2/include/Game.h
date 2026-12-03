@@ -26,14 +26,14 @@ protected:
 	static map<int, vector<bool>> m_key_pressed;
 	static unsigned m_moving_key_pressed_count;
 
+	static LRESULT WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
+
 	MSG m_msg;
 	bool m_is_game_quit;
 	int m_level;
 	int m_level_change_offset;
 	CMap* m_map;
 	CCharacter* m_character;
-
-	static LRESULT WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
 	CGame();
 

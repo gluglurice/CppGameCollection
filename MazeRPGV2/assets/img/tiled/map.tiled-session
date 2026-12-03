@@ -1,10 +1,44 @@
 {
-    "activeFile": "levels/level_0.tmx",
+    "activeFile": "D:/Documents/9artedu/CppGameCollection/FinalProject/assets/img/tiled/levels/map_level_1.tmx",
     "expandedProjectPaths": [
         "levels",
         "."
     ],
+    "file.lastUsedOpenFilter": "全部文件 (*)",
     "fileStates": {
+        "D:/Documents/9artedu/CppGameCollection/FinalProject/assets/img/tiled/levels/map_level_1.tmx": {
+            "scale": 0.16822916666666668,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 1483.0959752321978,
+                "y": 2428.235294117647
+            }
+        },
+        "D:/Documents/9artedu/CppGameCollection/FinalProject/assets/img/tiled/levels/map_level_1.tmx#item": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1
+        },
+        "D:/Documents/9artedu/CppGameCollection/FinalProject/assets/img/tiled/levels/map_level_1.tmx#ship": {
+            "scaleInDock": 1
+        },
+        "D:/Documents/9artedu/CppGameCollection/FinalProject/assets/img/tiled/levels/map_level_1.tmx#terrain_green": {
+            "scaleInDock": 1
+        },
+        "D:/Documents/9artedu/CppGameCollection/FinalProject/assets/img/tiled/levels/map_level_1.tmx#terrain_red": {
+            "scaleInDock": 1
+        },
+        "D:/Documents/9artedu/CppGameCollection/FinalProject/assets/img/tiled/levels/map_level_1.tmx#terrain_usual": {
+            "scaleInDock": 1
+        },
+        "D:/Documents/9artedu/CppGameCollection/FinalProject/assets/img/tiled/levels/map_level_1.tmx#ui": {
+            "scaleInDock": 1
+        },
+        "D:/Documents/9artedu/CppGameCollection/FinalProject/assets/img/tiled/levels/map_level_1.tmx#vfx": {
+            "scaleInDock": 1
+        },
+        "D:/Documents/9artedu/CppGameCollection/FinalProject/assets/img/tiled/tile sets/bullet.tsx": {
+            "scaleInDock": 1
+        },
         "Dungeon.tsx": {
             "dynamicWrapping": false,
             "scaleInDock": 1,
@@ -55,27 +89,43 @@
             "scaleInDock": 1
         },
         "levels/level_0.tmx": {
-            "scale": 3,
+            "scale": 3.78,
             "selectedLayer": 2,
             "viewCenter": {
-                "x": 204.49999999999997,
-                "y": 181.83333333333331
+                "x": 162.5661375661376,
+                "y": 159.65608465608466
             }
         },
         "levels/level_1.tmx": {
-            "scale": 3,
+            "scale": 3.78,
             "selectedLayer": 2,
             "viewCenter": {
-                "x": 159.83333333333337,
-                "y": 160.16666666666666
+                "x": 159.92063492063494,
+                "y": 160.18518518518522
             }
         },
         "levels/level_2.tmx": {
-            "scale": 3,
+            "scale": 3.78,
             "selectedLayer": 2,
             "viewCenter": {
-                "x": 159.83333333333337,
-                "y": 159.83333333333331
+                "x": 159.92063492063494,
+                "y": 159.92063492063497
+            }
+        },
+        "levels/level_3.tmx": {
+            "scale": 3.78,
+            "selectedLayer": 2,
+            "viewCenter": {
+                "x": 160.18518518518522,
+                "y": 160.18518518518522
+            }
+        },
+        "levels/level_4.tmx": {
+            "scale": 3.7821875,
+            "selectedLayer": 2,
+            "viewCenter": {
+                "x": 160.09253903990745,
+                "y": 160.09253903990748
             }
         },
         "map.tmx": {
@@ -96,24 +146,22 @@
     "last.imagePath": "D:/Documents/9artedu/CppGameCollection/MazeRPGV2/assets/img/tiled/tiles/objects",
     "map.lastUsedFormat": "tmx",
     "openFiles": [
-        "levels/level_0.tmx",
-        "levels/level_1.tmx",
-        "levels/level_2.tmx"
+        "D:/Documents/9artedu/CppGameCollection/FinalProject/assets/img/tiled/levels/map_level_1.tmx"
     ],
     "project": "map.tiled-project",
     "recentFiles": [
-        "Exits.tsx",
-        "Objects.tsx",
+        "D:/Documents/9artedu/CppGameCollection/FinalProject/assets/img/tiled/levels/map_level_1.tmx",
+        "levels/level_4.tmx",
+        "levels/level_3.tmx",
         "levels/level_2.tmx",
         "levels/level_1.tmx",
         "levels/level_0.tmx",
+        "Exits.tsx",
+        "Objects.tsx",
         "door_blue.tsx",
         "door_yellow.tsx",
         "door_white.tsx",
-        "door_red.tsx",
-        "Enemies.tsx",
-        "level_0.tmx",
-        "map.tmx"
+        "door_red.tsx"
     ],
     "tileset.lastUsedFormat": "tsx",
     "tileset.tileSize": {

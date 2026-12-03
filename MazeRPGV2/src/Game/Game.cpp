@@ -117,6 +117,7 @@ CGame::~CGame()
 {
 	delete m_map;
 	delete m_character;
+	DestroyInstance();
 }
 
 void CGame::CheckMessage()

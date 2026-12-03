@@ -262,6 +262,7 @@ CMapFC::~CMapFC()
 		delete map;
 	}
 	m_level_maps.clear();
+	DestroyInstance();
 }
 
 Image CMapFC::GetElemImg(CMap::MapElem elem)
