@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+#include <memory>
+
 #include <Utils.h>
 #include <Graphic.h>
 #include <Vector3D.h>
@@ -32,7 +34,7 @@ public:
 	};
 
 /* 图像 */
-GET_SET_FUN_DECLAR(Image*, m_img, Img)
+GET_SET_FUN_DECLAR(shared_ptr<Image>, m_img, Img)
 GET_SET_FUN_DECLAR(int, m_row_num, RowNum)
 GET_SET_FUN_DECLAR(int, m_col_num, ColNum)
 
@@ -61,8 +63,7 @@ GET_SET_FUN_DECLAR(float, m_waited_time, WaitedTime)
 
 public:
 	CSprite();
-	CSprite(Image* img, int row_num, int col_num, CVector3D center, CVector3D position, CVector3D rotation, CVector3D scale, Direction direction, ReadMode read_mode, int play_row, int play_col, float frame_terminal, float cycle_terminal);
-	~CSprite();
+	CSprite(shared_ptr<Image> img, int row_num, int col_num, CVector3D center, CVector3D position, CVector3D rotation, CVector3D scale, Direction direction, ReadMode read_mode, int play_row, int play_col, float frame_terminal, float cycle_terminal);
 
 	void Update(const float delta_time);
 

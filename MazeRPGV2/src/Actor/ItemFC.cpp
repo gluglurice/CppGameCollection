@@ -48,7 +48,7 @@ CItemFC::CItemFC()
 		CVector3D scale_vec(scale, scale, 1.0f);
 
 		map<int, CSprite*> sprites;
-		map<wstring, Image*> img_map;
+		map<wstring, shared_ptr<Image>> img_map;
 
 		for (TiXmlElement* xml_sprite = xml_item->FirstChildElement("sprite"); xml_sprite; xml_sprite = xml_sprite->NextSiblingElement("sprite"))
 		{
@@ -62,7 +62,7 @@ CItemFC::CItemFC()
 			float frame_terminal;
 			float cycle_terminal;
 
-			Image* img;
+			shared_ptr<Image> img;
 
 			xml_sprite->QueryIntAttribute("state", reinterpret_cast<int*>(&sprite_state));
 			xml_sprite->QueryIntAttribute("row_num", &row_num);
@@ -82,7 +82,7 @@ CItemFC::CItemFC()
 			}
 			else
 			{
-				img = new Image();
+				img = make_shared<Image>();
 				CGraphic::GetInstance()->LoadTex(img_path_w.c_str(), *img);
 				img_map[img_path_w] = img;
 			}
