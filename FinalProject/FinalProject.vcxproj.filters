@@ -42,9 +42,6 @@
     <ClCompile Include="src\Map\Map.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="src\Level\Level.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
     <ClCompile Include="src\Actor\NormalBullet.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
@@ -81,9 +78,6 @@
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="include\Map.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="include\Level.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="include\NormalBullet.h">

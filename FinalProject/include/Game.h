@@ -4,11 +4,10 @@
 
 # define GAME_INI_PATH "config/game_ini.xml"
 
+class CShip;
+
 class CGame : public CSingleton<CGame>
 {
-	/**
-	 * @brief 友元化基类，便于基类指针调用派生类私有构造函数
-	 */
 	friend CSingleton<CGame>;
 
 public:
@@ -17,34 +16,24 @@ public:
 	static unsigned FPS;
 
 protected:
-	/**
-	 * @brief 按键状态，first表示按下，second表示按下后是否处理过
-	 */
-	static map<int, pair<bool, bool>> m_key_pressed;
+	static map<int, bool> m_key_pressed;
+	static int m_moving_key_pressed_count;
 
-	/**
-	 * @brief 窗口消息回调
-	 * @param hwnd
-	 * @param msg
-	 * @param wParam
-	 * @param lParam
-	 * @return
-	 */
 	static LRESULT WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
-	/**
-	 * @brief 单例类私有构造函数
-	 */
+	MSG m_msg;
+	bool m_is_game_quit;
+	Image m_background;
+	CShip* m_ship;
+
 	CGame();
 
 public:
-	/**
-	 * @brief 窗口运行入口
-	 * @param hInstance
-	 * @param hPrevInstance
-	 * @param lpCmdLine
-	 * @param nShowCmd
-	 * @return
-	 */
+	~CGame();
+
+	void CheckMessage();
+
+	void Draw();
+
 	int WinRun(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPSTR lpCmdLine, _In_ int nShowCmd);
 };
