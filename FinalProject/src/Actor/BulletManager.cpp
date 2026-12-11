@@ -2,7 +2,7 @@
 
 #include "Game.h"
 
-map<CBullet::EBulletType, CBullet*> CBulletManager::m_bullet_map;
+map<CBullet::EBulletType, shared_ptr<CBullet>> CBulletManager::m_bullet_map;
 
 CBulletManager::CBulletManager()
 {
@@ -20,13 +20,13 @@ void CBulletManager::Expand(int new_pool_size, CBullet::EBulletType bullet_type)
 	for (int i = m_pool_sizes[static_cast<int>(bullet_type)]; i < new_pool_size; i++)
 	{
 		int bullet_type_index = static_cast<int>(bullet_type);
-		CBullet* bullet = m_bullet_map[bullet_type];
-		CActor::SpritesMap new_sprites;
+		shared_ptr<CBullet> bullet = m_bullet_map[bullet_type];
+		map<int, unique_ptr<CSprite>> new_sprites;
 		for (auto& pair : bullet->GetSprites())
 		{
-			new_sprites[pair.first] = new CSprite(pair.second->GetImg(), pair.second->GetRowNum(), pair.second->GetColNum(), pair.second->GetCenter(), pair.second->GetPosition(), pair.second->GetRotation(), pair.second->GetScale(), pair.second->GetDirection(), pair.second->GetReadMode(), pair.second->GetPlayRow(), pair.second->GetPlayCol(), pair.second->GetFrameTerminal(), pair.second->GetCycleTerminal());
+			new_sprites[pair.first] = make_unique<CSprite>(pair.second->GetImg(), pair.second->GetRowNum(), pair.second->GetColNum(), pair.second->GetCenter(), pair.second->GetPosition(), pair.second->GetRotation(), pair.second->GetScale(), pair.second->GetDirection(), pair.second->GetReadMode(), pair.second->GetPlayRow(), pair.second->GetPlayCol(), pair.second->GetFrameTerminal(), pair.second->GetCycleTerminal());
 		}
-		m_pools[bullet_type_index].push_back(new CBullet(bullet->GetCenter(), CVector3D(0, 0, 0), bullet->GetRotation(), bullet->GetScale(), bullet->GetTileSize(), bullet->GetVelocity(), new_sprites, 0, CBullet::BF_PLAYER, bullet_type));
+		m_pools[bullet_type_index].push_back(make_shared<CBullet>(bullet->GetCenter(), bullet->GetPosition(), bullet->GetRotation(), bullet->GetScale(), bullet->GetTileSize(), bullet->GetVelocity(), new_sprites, 0, CBullet::BF_PLAYER, bullet_type));
 		m_inactive[bullet_type_index].push_back(m_pools[bullet_type_index].back());
 	}
 	m_pool_sizes[static_cast<int>(bullet_type)] = new_pool_size;
@@ -68,7 +68,6 @@ void CBulletManager::InitAssets()
 		CBullet::EBulletType type;
 		float scale;
 		float velocity;
-		CBullet* bullet;
 
 		xml_bullet->QueryIntAttribute("tile_size", &tile_size);
 		xml_bullet->QueryFloatAttribute("scale", &scale);
@@ -80,7 +79,7 @@ void CBulletManager::InitAssets()
 		CVector3D rotation(0.0f, 0.0f, 0.0f);
 		CVector3D scale_vec(scale, scale, 1.0f);
 
-		map<int, CSprite*> sprites_map;
+		map<int, unique_ptr<CSprite>> sprites_map;
 		map<wstring, shared_ptr<Image>> img_map;
 
 		for (TiXmlElement* xml_sprite = xml_bullet->FirstChildElement("sprite"); xml_sprite; xml_sprite = xml_sprite->NextSiblingElement("sprite"))
@@ -120,11 +119,9 @@ void CBulletManager::InitAssets()
 				img_map[img_path_w] = img;
 			}
 			int sprite_index = sprite_state;
-			sprites_map[sprite_index] = new CSprite(img, row_num, col_num, center, position, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
+			sprites_map[sprite_index] = make_unique<CSprite>(img, row_num, col_num, center, position, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
 		}
-
-		bullet = new CBullet(center, position, rotation, scale_vec, tile_size, velocity, sprites_map, 0, CBullet::BF_PLAYER, type);
-		m_bullet_map[type] = bullet;
+		m_bullet_map[type] = make_shared<CBullet>(center, position, rotation, scale_vec, tile_size, velocity, sprites_map, 0, CBullet::BF_PLAYER, type);
 	}
 }
 
@@ -144,21 +141,21 @@ void CBulletManager::InitPool()
 	xml_bullets->QueryIntAttribute("pool_size", &pool_size);
 
 	m_pool_sizes = vector<int>(CBullet::EBulletType::BT_COUNT, 0);
-	m_pools = vector<vector<CBullet*>>(CBullet::EBulletType::BT_COUNT);
-	m_active = vector<list<CBullet*>>(CBullet::EBulletType::BT_COUNT);
-	m_inactive = vector<list<CBullet*>>(CBullet::EBulletType::BT_COUNT);
+	m_pools = vector<vector<shared_ptr<CBullet>>>(CBullet::EBulletType::BT_COUNT);
+	m_active = vector<list<shared_ptr<CBullet>>>(CBullet::EBulletType::BT_COUNT);
+	m_inactive = vector<list<shared_ptr<CBullet>>>(CBullet::EBulletType::BT_COUNT);
 
 	ExpandAll(pool_size);
 }
 
-CBullet* CBulletManager::Create(const CVector3D& position, CBullet::EBulletFrom bullet_from, CBullet::EBulletType bullet_type)
+shared_ptr<CBullet> CBulletManager::Create(const CVector3D& position, CBullet::EBulletFrom bullet_from, CBullet::EBulletType bullet_type)
 {
 	if (m_inactive[static_cast<int>(bullet_type)].empty())
 	{
 		Expand(m_pool_sizes[static_cast<int>(bullet_type)] * 2, bullet_type);
 	}
 
-	CBullet* bullet = m_inactive[static_cast<int>(bullet_type)].back();
+	shared_ptr<CBullet> bullet = m_inactive[static_cast<int>(bullet_type)].back();
 	bullet->SetPosition(position);
 	bullet->SetBulletFrom(bullet_from);
 	bullet->SetBulletType(bullet_type);
@@ -175,13 +172,12 @@ void CBulletManager::Update()
 	{
 		for (auto it = m_active[i].begin(); it != m_active[i].end(); ++it)
 		{
-			CBullet* bullet = *it;
-			if (CheckShouldDestroy(bullet))
+			if (CheckShouldDestroy((*it).get()))
 			{
 				it = Destroy(it);
 				continue;
 			}
-			bullet->Move(CVector3D(0, -bullet->GetVelocity(), 0));
+			(*it)->Move(CVector3D(0, -(*it)->GetVelocity(), 0));
 		}
 	}
 }
@@ -190,20 +186,19 @@ void CBulletManager::Draw()
 {
 	for (int i = 0; i < static_cast<int>(CBullet::EBulletType::BT_COUNT); i++)
 	{
-		for (CBullet* bullet : m_active[i])
+		for (auto it = m_active[i].begin(); it != m_active[i].end(); ++it)
 		{
-			bullet->Draw();
+			(*it)->Draw();
 		}
 	}
 }
 
-list<CBullet*>::iterator CBulletManager::Destroy(list<CBullet*>::iterator it)
+list<shared_ptr<CBullet>>::iterator CBulletManager::Destroy(list<shared_ptr<CBullet>>::iterator it)
 {
-	CBullet* bullet = *it;
-	if (bullet == nullptr)
+	if ((*it) == nullptr)
 	{
 		return it;
 	}
-	m_inactive[static_cast<int>(bullet->GetBulletType())].push_back(bullet);
-	return m_active[static_cast<int>(bullet->GetBulletType())].erase(it);
+	m_inactive[static_cast<int>((*it)->GetBulletType())].push_back(*it);
+	return m_active[static_cast<int>((*it)->GetBulletType())].erase(it);
 }

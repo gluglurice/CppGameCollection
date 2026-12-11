@@ -8,7 +8,7 @@
 class CActor
 {
 public:
-	using SpritesMap = map<int, CSprite*>;
+	using SpritesMap = map<int, unique_ptr<CSprite>>;
 
 GET_SET_FUN_DECLAR(CVector3D, m_center, Center)
 GET_SET_FUN_DECLAR(CVector3D, m_position, Position)
@@ -16,7 +16,10 @@ GET_SET_FUN_DECLAR(CVector3D, m_rotation, Rotation)
 GET_SET_FUN_DECLAR(CVector3D, m_scale, Scale)
 GET_SET_FUN_DECLAR(int, m_tile_size, TileSize)
 GET_SET_FUN_DECLAR(float, m_velocity, Velocity)
-GET_SET_FUN_DECLAR(SpritesMap, m_sprites, Sprites)
+protected:
+	SpritesMap m_sprites;
+public:
+	SpritesMap GetSprites();
 GET_SET_FUN_DECLAR(int, m_cur_sprite, CurSprite)
 
 public:

@@ -5,8 +5,12 @@
 CActor::CActor() {}
 
 CActor::CActor(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int tile_size, float velocity, const SpritesMap& sprites, int cur_sprite)
-	: m_center(center), m_position(position), m_rotation(rotation), m_scale(scale), m_tile_size(tile_size), m_velocity(velocity), m_sprites(sprites), m_cur_sprite(cur_sprite)
+	: m_center(center), m_position(position), m_rotation(rotation), m_scale(scale), m_tile_size(tile_size), m_velocity(velocity), m_cur_sprite(cur_sprite)
 {
+	for (auto& pair : sprites)
+	{
+		m_sprites[pair.first] = make_unique<CSprite>(pair.second->GetImg(), pair.second->GetRowNum(), pair.second->GetColNum(), pair.second->GetCenter(), pair.second->GetPosition(), pair.second->GetRotation(), pair.second->GetScale(), pair.second->GetDirection(), pair.second->GetReadMode(), pair.second->GetPlayRow(), pair.second->GetPlayCol(), pair.second->GetFrameTerminal(), pair.second->GetCycleTerminal());
+	}
 	m_sprites[m_cur_sprite]->SetIsVisible(true);
 	m_sprites[m_cur_sprite]->SetPosition(m_position);
 }
@@ -38,5 +42,13 @@ GET_SET_FUN_DEFINE(CVector3D, CActor, m_rotation, Rotation)
 GET_SET_FUN_DEFINE(CVector3D, CActor, m_scale, Scale)
 GET_SET_FUN_DEFINE(int, CActor, m_tile_size, TileSize)
 GET_SET_FUN_DEFINE(float, CActor, m_velocity, Velocity)
-GET_SET_FUN_DEFINE(CActor::SpritesMap, CActor, m_sprites, Sprites)
+CActor::SpritesMap CActor::GetSprites()
+{
+	CActor::SpritesMap sprites;
+	for (auto& pair : m_sprites)
+	{
+		sprites[pair.first] = make_unique<CSprite>(pair.second->GetImg(), pair.second->GetRowNum(), pair.second->GetColNum(), pair.second->GetCenter(), pair.second->GetPosition(), pair.second->GetRotation(), pair.second->GetScale(), pair.second->GetDirection(), pair.second->GetReadMode(), pair.second->GetPlayRow(), pair.second->GetPlayCol(), pair.second->GetFrameTerminal(), pair.second->GetCycleTerminal());
+	}
+	return sprites;
+}
 GET_SET_FUN_DEFINE(int, CActor, m_cur_sprite, CurSprite)

@@ -2,11 +2,11 @@
 
 #include <Graphic.h>
 
+#include "Ship.h"
+
 #define GAME_INI_PATH "config/game_ini.xml"
 #define PI 3.1415926
 #define ONE_SEC 1000
-
-class CShip;
 
 class CGame : public CSingleton<CGame>
 {
@@ -29,7 +29,7 @@ protected:
 	MSG m_msg;
 	bool m_is_game_quit;
 	Image m_background;
-	CShip* m_ship;
+	unique_ptr<CShip> m_ship;
 
 	CGame();
 

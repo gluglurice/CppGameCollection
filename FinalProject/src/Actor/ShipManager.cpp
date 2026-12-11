@@ -2,7 +2,7 @@
 
 #include "Game.h"
 
-map<CShip::EShipType, CShip*> CShipManager::m_ship_map;
+map<CShip::EShipType, shared_ptr<CShip>> CShipManager::m_ship_map;
 
 CShipManager::CShipManager()
 {
@@ -31,7 +31,6 @@ void CShipManager::InitAssets()
 		int shield;
 		CShip::EBulletType bullet_type;
 		float scale, velocity, firing_rate;
-		CShip* ship;
 
 		xml_ship->QueryIntAttribute("tile_size", &tile_size);
 		xml_ship->QueryFloatAttribute("scale", &scale);
@@ -50,7 +49,7 @@ void CShipManager::InitAssets()
 		CVector3D rotation(0.0f, 0.0f, 0.0f);
 		CVector3D scale_vec(scale, scale, 1.0f);
 
-		map<int, CSprite*> sprites_map;
+		map<int, unique_ptr<CSprite>> sprites_map;
 		map<wstring, shared_ptr<Image>> img_map;
 
 		for (TiXmlElement* xml_sprite = xml_ship->FirstChildElement("sprite"); xml_sprite; xml_sprite = xml_sprite->NextSiblingElement("sprite"))
@@ -90,23 +89,21 @@ void CShipManager::InitAssets()
 				img_map[img_path_w] = img;
 			}
 			int sprite_index = sprite_state;
-			sprites_map[sprite_index] = new CSprite(img, row_num, col_num, center, position, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
+			sprites_map[sprite_index] = make_unique<CSprite>(img, row_num, col_num, center, position, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
 		}
-
-		ship = new CShip(center, position, rotation, scale_vec, tile_size, velocity, sprites_map, 0, CShip::SC_PLAYER, type, max_hp, max_hp, max_mp, max_mp, atk, firing_rate, def, shield, bullet_type);
-		m_ship_map[type] = ship;
+		m_ship_map[type] = make_shared<CShip>(center, position, rotation, scale_vec, tile_size, velocity, sprites_map, 0, CShip::SC_PLAYER, type, max_hp, max_hp, max_mp, max_mp, atk, firing_rate, def, shield, bullet_type);
 	}
 }
 
-CShip* CShipManager::Create(const CVector3D& position, CShip::EShipCamp ship_camp, CShip::EShipType ship_type)
+unique_ptr<CShip> CShipManager::Create(const CVector3D& position, CShip::EShipCamp ship_camp, CShip::EShipType ship_type)
 {
-	CShip* ship = m_ship_map[ship_type];
+	shared_ptr<CShip> ship = m_ship_map[ship_type];
 	CActor::SpritesMap new_sprites;
 
 	for (auto& pair : ship->GetSprites())
 	{
-		new_sprites[pair.first] = new CSprite(pair.second->GetImg(), pair.second->GetRowNum(), pair.second->GetColNum(), pair.second->GetCenter(), pair.second->GetPosition(), pair.second->GetRotation(), pair.second->GetScale(), pair.second->GetDirection(), pair.second->GetReadMode(), pair.second->GetPlayRow(), pair.second->GetPlayCol(), pair.second->GetFrameTerminal(), pair.second->GetCycleTerminal());
+		new_sprites[pair.first] = make_unique<CSprite>(pair.second->GetImg(), pair.second->GetRowNum(), pair.second->GetColNum(), pair.second->GetCenter(), pair.second->GetPosition(), pair.second->GetRotation(), pair.second->GetScale(), pair.second->GetDirection(), pair.second->GetReadMode(), pair.second->GetPlayRow(), pair.second->GetPlayCol(), pair.second->GetFrameTerminal(), pair.second->GetCycleTerminal());
 	}
 
-	return new CShip(ship->GetCenter(), position, ship->GetRotation(), ship->GetScale(), ship->GetTileSize(), ship->GetVelocity(), new_sprites, 0, ship_camp, ship_type, ship->GetMaxHP(), ship->GetMaxHP(), ship->GetMaxMP(), ship->GetMaxMP(), ship->GetAtk(), ship->GetFiringRate(), ship->GetDef(), ship->GetShield(), ship->GetBulletType());
+	return make_unique<CShip>(ship->GetCenter(), position, ship->GetRotation(), ship->GetScale(), ship->GetTileSize(), ship->GetVelocity(), new_sprites, 0, ship_camp, ship_type, ship->GetMaxHP(), ship->GetMaxHP(), ship->GetMaxMP(), ship->GetMaxMP(), ship->GetAtk(), ship->GetFiringRate(), ship->GetDef(), ship->GetShield(), ship->GetBulletType());
 }
