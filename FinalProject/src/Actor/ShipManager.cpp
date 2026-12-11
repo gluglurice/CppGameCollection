@@ -1,0 +1,112 @@
+﻿#include "ShipManager.h"
+
+#include "Game.h"
+
+map<CShip::EShipType, CShip*> CShipManager::m_ship_map;
+
+CShipManager::CShipManager()
+{
+	InitAssets();
+}
+
+void CShipManager::InitAssets()
+{
+	TiXmlDocument xml_doc;
+	if (!xml_doc.LoadFile(GAME_INI_PATH))
+	{
+		cerr << "读取XML文件失败：" << GAME_INI_PATH << endl;
+		return;
+	}
+
+	TiXmlElement* xml_root = xml_doc.RootElement();
+	TiXmlElement* xml_ships = xml_root->FirstChildElement("Ships");
+	for (TiXmlElement* xml_ship = xml_ships->FirstChildElement("Ship"); xml_ship; xml_ship = xml_ship->NextSiblingElement("Ship"))
+	{
+		int tile_size;
+		CShip::EShipType type;
+		int max_hp;
+		int max_mp;
+		int atk;
+		int def;
+		int shield;
+		CShip::EBulletType bullet_type;
+		float scale, velocity, firing_rate;
+		CShip* ship;
+
+		xml_ship->QueryIntAttribute("tile_size", &tile_size);
+		xml_ship->QueryFloatAttribute("scale", &scale);
+		xml_ship->QueryFloatAttribute("velocity", &velocity);
+		xml_ship->QueryIntAttribute("type", reinterpret_cast<int*>(&type));
+		xml_ship->QueryIntAttribute("max_hp", &max_hp);
+		xml_ship->QueryIntAttribute("max_mp", &max_mp);
+		xml_ship->QueryIntAttribute("atk", &atk);
+		xml_ship->QueryFloatAttribute("firing_rate", &firing_rate);
+		xml_ship->QueryIntAttribute("def", &def);
+		xml_ship->QueryIntAttribute("shield", &shield);
+		xml_ship->QueryIntAttribute("bullet_type", reinterpret_cast<int*>(&bullet_type));
+
+		CVector3D center(tile_size / 2.0f, tile_size / 2.0f, 0);
+		CVector3D position(0.0f, 0.0f, 0.0f);
+		CVector3D rotation(0.0f, 0.0f, 0.0f);
+		CVector3D scale_vec(scale, scale, 1.0f);
+
+		map<int, CSprite*> sprites_map;
+		map<wstring, shared_ptr<Image>> img_map;
+
+		for (TiXmlElement* xml_sprite = xml_ship->FirstChildElement("sprite"); xml_sprite; xml_sprite = xml_sprite->NextSiblingElement("sprite"))
+		{
+			int sprite_state;
+			int row_num;
+			int col_num;
+			CSprite::Direction direction;
+			CSprite::ReadMode read_mode;
+			int play_row;
+			int play_col;
+			float frame_terminal;
+			float cycle_terminal;
+
+			shared_ptr<Image> img;
+
+			xml_sprite->QueryIntAttribute("state", reinterpret_cast<int*>(&sprite_state));
+			xml_sprite->QueryIntAttribute("row_num", &row_num);
+			xml_sprite->QueryIntAttribute("col_num", &col_num);
+			xml_sprite->QueryIntAttribute("direction", reinterpret_cast<int*>(&direction));
+			xml_sprite->QueryIntAttribute("read_mode", reinterpret_cast<int*>(&read_mode));
+			xml_sprite->QueryIntAttribute("play_row", &play_row);
+			xml_sprite->QueryIntAttribute("play_col", &play_col);
+			xml_sprite->QueryFloatAttribute("frame_terminal", &frame_terminal);
+			xml_sprite->QueryFloatAttribute("cycle_terminal", &cycle_terminal);
+			string img_path = xml_sprite->Attribute("img_path");
+			wstring img_path_w(img_path.begin(), img_path.end());
+
+			if (img_map.find(img_path_w) != img_map.end())
+			{
+				img = img_map[img_path_w];
+			}
+			else
+			{
+				img = make_shared<Image>();
+				CGraphic::GetInstance()->LoadTex(img_path_w.c_str(), *img);
+				img_map[img_path_w] = img;
+			}
+			int sprite_index = sprite_state;
+			sprites_map[sprite_index] = new CSprite(img, row_num, col_num, center, position, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
+		}
+
+		ship = new CShip(center, position, rotation, scale_vec, tile_size, velocity, sprites_map, 0, CShip::SC_PLAYER, type, max_hp, max_hp, max_mp, max_mp, atk, firing_rate, def, shield, bullet_type);
+		m_ship_map[type] = ship;
+	}
+}
+
+CShip* CShipManager::Create(const CVector3D& position, CShip::EShipCamp ship_camp, CShip::EShipType ship_type)
+{
+	CShip* ship = m_ship_map[ship_type];
+	CActor::SpritesMap new_sprites;
+
+	for (auto& pair : ship->GetSprites())
+	{
+		new_sprites[pair.first] = new CSprite(pair.second->GetImg(), pair.second->GetRowNum(), pair.second->GetColNum(), pair.second->GetCenter(), pair.second->GetPosition(), pair.second->GetRotation(), pair.second->GetScale(), pair.second->GetDirection(), pair.second->GetReadMode(), pair.second->GetPlayRow(), pair.second->GetPlayCol(), pair.second->GetFrameTerminal(), pair.second->GetCycleTerminal());
+	}
+
+	return new CShip(ship->GetCenter(), position, ship->GetRotation(), ship->GetScale(), ship->GetTileSize(), ship->GetVelocity(), new_sprites, 0, ship_camp, ship_type, ship->GetMaxHP(), ship->GetMaxHP(), ship->GetMaxMP(), ship->GetMaxMP(), ship->GetAtk(), ship->GetFiringRate(), ship->GetDef(), ship->GetShield(), ship->GetBulletType());
+}

@@ -2,7 +2,7 @@
 
 #include "Actor.h"
 
-class CNormalBullet;
+class CBullet;
 
 class CShip : public CActor
 {
@@ -11,6 +11,7 @@ public:
 	{
 		SC_PLAYER,
 		SC_ENEMY,
+		SC_COUNT,
 	};
 
 	enum EShipType
@@ -27,19 +28,15 @@ public:
 		ST_YELLOW_S,
 		ST_YELLOW_M,
 		ST_YELLOW_L,
+		ST_COUNT,
 	};
 
-	enum ENormalBulletType
-	{
-		NBT_SINGLE,
-		NBT_DOUBLE,
-		NBT_TRIPLE,
-	};
-
-	enum EBombType
+	enum EBulletType
 	{
 		BT_SINGLE,
 		BT_DOUBLE,
+		BT_TRIPLE,
+		BT_COUNT,
 	};
 
 GET_SET_FUN_DECLAR(EShipCamp, m_ship_camp, ShipCamp)
@@ -52,26 +49,18 @@ GET_SET_FUN_DECLAR(int, m_atk, Atk)
 GET_SET_FUN_DECLAR(float, m_firing_rate, FiringRate)
 GET_SET_FUN_DECLAR(int, m_def, Def)
 GET_SET_FUN_DECLAR(int, m_shield, Shield)
-GET_SET_FUN_DECLAR(ENormalBulletType, m_normal_bullet_type, NormalBulletType)
-GET_SET_FUN_DECLAR(EBombType, m_bomb_type, BombType)
-GET_SET_FUN_DECLAR(list<CNormalBullet*>, m_normal_bullets, NormalBullets)
+GET_SET_FUN_DECLAR(EBulletType, m_bullet_type, BulletType)
 
 public:
 	CShip();
-
-	CShip(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int tile_size, EDirection direction, float velocity, EShipCamp ship_camp, EShipType ship_type, int hp, int max_hp, int mp, int max_mp, int atk, float firing_rate, int def, int shield, ENormalBulletType normal_bullet_type, EBombType bomb_type);
-
-	~CShip();
+	CShip(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int tile_size, float velocity, const CActor::SpritesMap& sprites, int cur_sprite, EShipCamp ship_camp, EShipType ship_type, int hp, int max_hp, int mp, int max_mp, int atk, float firing_rate, int def, int shield, EBulletType bullet_type);
 
 	void Move(const CVector3D& offset) override;
-
 	void Shoot();
+	void Skill();
 
-	void Bomb();
+	void Update() override;
+	void Draw() override;
 
 	void Destroy() override;
-
-	void CheckAndDestroyNormalBullets();
-
-	void Draw() override;
 };

@@ -42,16 +42,10 @@
     <ClCompile Include="src\Map\Map.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="src\Actor\NormalBullet.cpp">
+    <ClCompile Include="src\Actor\ShipManager.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="src\Actor\Bomb.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Actor\ShipFC.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="src\Actor\NormalBulletFC.cpp">
+    <ClCompile Include="src\Actor\BulletManager.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
@@ -80,16 +74,10 @@
     <ClInclude Include="include\Map.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="include\NormalBullet.h">
+    <ClInclude Include="include\ShipManager.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="include\Bomb.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="include\ShipFC.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="include\NormalBulletFC.h">
+    <ClInclude Include="include\BulletManager.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>

@@ -1,15 +1,25 @@
 ﻿#include "Bullet.h"
 
+#include "BulletManager.h"
+
 CBullet::CBullet() {}
 
-CBullet::CBullet(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int tile_size, CActor::EDirection direction, float velocity, EBulletFrom bullet_from)
-	: CActor(center, position, rotation, scale, tile_size, direction, velocity), m_bullet_from(bullet_from) {}
-
-CBullet::~CBullet() {}
+CBullet::CBullet(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int tile_size, float velocity, const CActor::SpritesMap& sprites, int cur_sprite, EBulletFrom bullet_from, EBulletType bullet_type)
+	: CActor(center, position, rotation, scale, tile_size, velocity, sprites, cur_sprite), m_bullet_from(bullet_from), m_bullet_type(bullet_type) {}
 
 void CBullet::Move(const CVector3D& offset)
 {
 	CActor::Move(offset);
+}
+
+void CBullet::Update()
+{
+	CActor::Update();
+}
+
+void CBullet::Draw()
+{
+	CActor::Draw();
 }
 
 void CBullet::Destroy()
@@ -17,9 +27,5 @@ void CBullet::Destroy()
 	CActor::Destroy();
 }
 
-void CBullet::Draw()
-{
-
-}
-
 GET_SET_FUN_DEFINE(CBullet::EBulletFrom, CBullet, m_bullet_from, BulletFrom)
+GET_SET_FUN_DEFINE(CBullet::EBulletType, CBullet, m_bullet_type, BulletType)

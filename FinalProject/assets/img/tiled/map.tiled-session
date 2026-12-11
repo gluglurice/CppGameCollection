@@ -1,9 +1,9 @@
 {
     "activeFile": "levels/map_1.tmx",
     "expandedProjectPaths": [
+        ".",
         "tile sets",
-        "levels",
-        "."
+        "levels"
     ],
     "fileStates": {
         "": {
@@ -17,11 +17,11 @@
             "scaleInDock": 1
         },
         "levels/map_1.tmx": {
-            "scale": 0.6590625,
+            "scale": 0.75,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 493.88335704125166,
-                "y": 656.235182550972
+                "x": 244.66666666666652,
+                "y": 555.3333333333333
             }
         },
         "levels/map_level_1.tmx": {

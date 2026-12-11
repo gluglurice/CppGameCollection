@@ -1,28 +1,28 @@
 ﻿#include "Game.h"
 
+#include "UI.h"
 #include "Actor.h"
 #include "Ship.h"
-#include "ShipFC.h"
-#include "NormalBullet.h"
-#include "NormalBulletFC.h"
-#include "Bomb.h"
+#include "ShipManager.h"
+#include "Bullet.h"
+#include "BulletManager.h"
 #include "Item.h"
-
-#define PI 3.1415926
-#define ONE_SEC 1000
 
 unsigned CGame::GRAPH_WIDTH;
 unsigned CGame::GRAPH_HEIGHT;
 unsigned CGame::FPS;
+float CGame::DELTA_TIME;
+float CGame::SCALE;
 
-map<int, bool> CGame::m_key_pressed = {
+map<WPARAM, bool> CGame::m_key_pressed = {
 	{ 'W', false },
 	{ 'A', false },
 	{ 'S', false },
 	{ 'D', false },
 };
 
-int CGame::m_moving_key_pressed_count = 0;
+unsigned CGame::m_tick_ship_shoot = clock();
+unsigned CGame::m_tick_bullet_move = clock();
 
 LRESULT CGame::WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
@@ -32,20 +32,12 @@ LRESULT CGame::WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 		if (m_key_pressed.find(wParam) != m_key_pressed.end() && !m_key_pressed[wParam])
 		{
 			m_key_pressed[wParam] = true;
-			if (wParam == 'W' || wParam == 'A' || wParam == 'S' || wParam == 'D')
-			{
-				m_moving_key_pressed_count++;
-			}
 		}
 		break;
 	case WM_KEYUP:
 		if (m_key_pressed.find(wParam) != m_key_pressed.end() && m_key_pressed[wParam])
 		{
 			m_key_pressed[wParam] = false;
-			if (wParam == 'W' || wParam == 'A' || wParam == 'S' || wParam == 'D')
-			{
-				m_moving_key_pressed_count--;
-			}
 		}
 		break;
 	case WM_DESTROY:
@@ -69,21 +61,18 @@ CGame::CGame()
 	xml_root->QueryUnsignedAttribute("graph_width", &GRAPH_WIDTH);
 	xml_root->QueryUnsignedAttribute("graph_height", &GRAPH_HEIGHT);
 	xml_root->QueryUnsignedAttribute("fps", &FPS);
+	xml_root->QueryFloatAttribute("delta_time", &DELTA_TIME);
+	xml_root->QueryFloatAttribute("scale", &SCALE);
 
 	/* 初始化窗口 */
 	auto hwnd = CGraphic::GetInstance()->InitWindow(&CGame::WndProc, GRAPH_WIDTH, GRAPH_HEIGHT);
 	CGraphic::GetInstance()->InitDX(hwnd);
+	CGraphic::GetInstance()->m_pDevice->SetRenderState(D3DRS_ZENABLE, false);
 
 	/* 初始化关卡和角色 */
 	m_is_game_quit = false;
-	m_ship = CShipFC::GetInstance()->CreateShip(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT - 50.0f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_S);
-	CGraphic::GetInstance()->LoadTex(L"assets/img/background.jpg", m_background);
-}
-
-CGame::~CGame()
-{
-	delete m_ship;
-	DestroyInstance();
+	m_ship = CShipManager::GetInstance()->Create(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT - 50.0f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_S);
+	CGraphic::GetInstance()->LoadTex(L"assets/img/bg/level_1.png", m_background);
 }
 
 void CGame::CheckMessage()
@@ -99,57 +88,59 @@ void CGame::CheckMessage()
 	}
 }
 
+void CGame::ListenShipMoveEvent()
+{
+	if (m_key_pressed['W'])
+	{
+		m_ship->Move(CVector3D(0, -m_ship->GetVelocity(), 0));
+	}
+	if (m_key_pressed['S'])
+	{
+		m_ship->Move(CVector3D(0, m_ship->GetVelocity(), 0));
+	}
+	if (m_key_pressed['A'])
+	{
+		m_ship->Move(CVector3D(-m_ship->GetVelocity(), 0, 0));
+	}
+	if (m_key_pressed['D'])
+	{
+		m_ship->Move(CVector3D(m_ship->GetVelocity(), 0, 0));
+	}
+}
+
+void CGame::Update()
+{
+	if (clock() - m_tick_ship_shoot > ONE_SEC / m_ship->GetFiringRate())
+	{
+		m_ship->Shoot();
+		m_tick_ship_shoot = clock();
+	}
+
+	if (clock() - m_tick_bullet_move > ONE_SEC / CGame::FPS)
+	{
+		CBulletManager::GetInstance()->Update();
+		m_tick_bullet_move = clock();
+	}
+}
+
 void CGame::Draw()
 {
 	CGraphic::GetInstance()->BeginDraw();
-	m_ship->Draw();
 	CGraphic::GetInstance()->DrawTex(m_background, CVector3D(0, 0, 0));
+	m_ship->Draw();
+	CBulletManager::GetInstance()->Draw();
 	CGraphic::GetInstance()->EndDraw();
 }
 
 int CGame::WinRun(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPSTR lpCmdLine, _In_ int nShowCmd)
 {
-	static unsigned tick_ship_shoot = clock();
-	static unsigned tick_bullet_move = clock();
 
 	while (!m_is_game_quit)
 	{
 		CheckMessage();
 		Draw();
-
-		if (clock() - tick_ship_shoot > ONE_SEC / m_ship->GetFiringRate())
-		{
-			m_ship->Shoot();
-			tick_ship_shoot = clock();
-		}
-
-		if (clock() - tick_bullet_move > ONE_SEC / CGame::FPS)
-		{
-			for (CNormalBullet* bullet : m_ship->GetNormalBullets())
-			{
-				bullet->Move(CVector3D(0, -bullet->GetVelocity(), 0));
-			}
-			tick_bullet_move = clock();
-		}
-
-		if (m_key_pressed['W'])
-		{
-			m_ship->Move(CVector3D(0, -m_ship->GetVelocity(), 0));
-		}
-		if (m_key_pressed['S'])
-		{
-			m_ship->Move(CVector3D(0, m_ship->GetVelocity(), 0));
-		}
-		if (m_key_pressed['A'])
-		{
-			m_ship->Move(CVector3D(-m_ship->GetVelocity(), 0, 0));
-		}
-		if (m_key_pressed['D'])
-		{
-			m_ship->Move(CVector3D(m_ship->GetVelocity(), 0, 0));
-		}
-
-		m_ship->CheckAndDestroyNormalBullets();
+		Update();
+		ListenShipMoveEvent();
 	}
 
 	return 0;
