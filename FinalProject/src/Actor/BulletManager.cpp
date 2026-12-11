@@ -42,8 +42,8 @@ void CBulletManager::ExpandAll(int new_pool_size)
 
 bool CBulletManager::CheckShouldDestroy(CBullet* bullet)
 {
-	if (bullet->GetPosition().x < -bullet->GetTileSize() || bullet->GetPosition().x > CGame::GRAPH_WIDTH
-		|| bullet->GetPosition().y < -bullet->GetTileSize() || bullet->GetPosition().y > CGame::GRAPH_HEIGHT)
+	if (bullet->GetPosition().x <= 0 || bullet->GetPosition().x >= CGame::GRAPH_WIDTH
+		|| bullet->GetPosition().y <= 0 || bullet->GetPosition().y >= CGame::GRAPH_HEIGHT)
 	{
 		return true;
 	}
@@ -150,6 +150,11 @@ void CBulletManager::InitPool()
 
 shared_ptr<CBullet> CBulletManager::Create(const CVector3D& position, CBullet::EBulletFrom bullet_from, CBullet::EBulletType bullet_type)
 {
+	if (position.x <= 0 || position.x >= CGame::GRAPH_WIDTH || position.y <= 0 || position.y >= CGame::GRAPH_HEIGHT)
+	{
+		return nullptr;
+	}
+
 	if (m_inactive[static_cast<int>(bullet_type)].empty())
 	{
 		Expand(m_pool_sizes[static_cast<int>(bullet_type)] * 2, bullet_type);
@@ -170,7 +175,7 @@ void CBulletManager::Update()
 {
 	for (int i = 0; i < static_cast<int>(CBullet::EBulletType::BT_COUNT); i++)
 	{
-		for (auto it = m_active[i].begin(); it != m_active[i].end(); ++it)
+		for (auto it = m_active[i].begin(); it != m_active[i].end(); )
 		{
 			if (CheckShouldDestroy((*it).get()))
 			{
@@ -178,6 +183,7 @@ void CBulletManager::Update()
 				continue;
 			}
 			(*it)->Move(CVector3D(0, -(*it)->GetVelocity(), 0));
+			it++;
 		}
 	}
 }
@@ -186,7 +192,7 @@ void CBulletManager::Draw()
 {
 	for (int i = 0; i < static_cast<int>(CBullet::EBulletType::BT_COUNT); i++)
 	{
-		for (auto it = m_active[i].begin(); it != m_active[i].end(); ++it)
+		for (auto it = m_active[i].begin(); it != m_active[i].end(); it++)
 		{
 			(*it)->Draw();
 		}

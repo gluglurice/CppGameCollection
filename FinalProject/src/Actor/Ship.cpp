@@ -12,6 +12,14 @@ CShip::CShip(const CVector3D& center, const CVector3D& position, const CVector3D
 
 void CShip::Move(const CVector3D& offset)
 {
+	if (m_ship_camp == SC_PLAYER)
+	{
+		CVector3D new_position = m_position + offset;
+		if (new_position.x - m_center.x < 0 || new_position.x + m_center.x > CGame::GRAPH_WIDTH || new_position.y - m_center.y < 0 || new_position.y + m_center.y > CGame::GRAPH_HEIGHT)
+		{
+			return;
+		}
+	}
 	CActor::Move(offset);
 }
 
