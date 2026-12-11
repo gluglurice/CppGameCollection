@@ -14,7 +14,8 @@ GET_SET_FUN_DECLAR(CVector3D, m_center, Center)
 GET_SET_FUN_DECLAR(CVector3D, m_position, Position)
 GET_SET_FUN_DECLAR(CVector3D, m_rotation, Rotation)
 GET_SET_FUN_DECLAR(CVector3D, m_scale, Scale)
-GET_SET_FUN_DECLAR(int, m_tile_size, TileSize)
+GET_SET_FUN_DECLAR(int, m_width, Width)
+GET_SET_FUN_DECLAR(int, m_height, Height)
 GET_SET_FUN_DECLAR(float, m_velocity, Velocity)
 protected:
 	SpritesMap m_sprites;
@@ -24,7 +25,7 @@ GET_SET_FUN_DECLAR(int, m_cur_sprite, CurSprite)
 
 public:
 	CActor();
-	CActor(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int tile_size, float velocity, const SpritesMap& sprites, int cur_sprite);
+	CActor(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int width, int height, float velocity, const SpritesMap& sprites, int cur_sprite);
 	
 	virtual void Move(const CVector3D& offset);
 	virtual void Update();

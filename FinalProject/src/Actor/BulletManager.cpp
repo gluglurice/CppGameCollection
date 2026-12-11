@@ -26,7 +26,7 @@ void CBulletManager::Expand(int new_pool_size, CBullet::EBulletType bullet_type)
 		{
 			new_sprites[pair.first] = make_unique<CSprite>(pair.second->GetImg(), pair.second->GetRowNum(), pair.second->GetColNum(), pair.second->GetCenter(), pair.second->GetPosition(), pair.second->GetRotation(), pair.second->GetScale(), pair.second->GetDirection(), pair.second->GetReadMode(), pair.second->GetPlayRow(), pair.second->GetPlayCol(), pair.second->GetFrameTerminal(), pair.second->GetCycleTerminal());
 		}
-		m_pools[bullet_type_index].push_back(make_shared<CBullet>(bullet->GetCenter(), bullet->GetPosition(), bullet->GetRotation(), bullet->GetScale(), bullet->GetTileSize(), bullet->GetVelocity(), new_sprites, 0, CBullet::BF_PLAYER, bullet_type));
+		m_pools[bullet_type_index].push_back(make_shared<CBullet>(bullet->GetCenter(), bullet->GetPosition(), bullet->GetRotation(), bullet->GetScale(), bullet->GetWidth(), bullet->GetHeight(), bullet->GetVelocity(), new_sprites, 0, CBullet::BF_PLAYER, bullet_type));
 		m_inactive[bullet_type_index].push_back(m_pools[bullet_type_index].back());
 	}
 	m_pool_sizes[static_cast<int>(bullet_type)] = new_pool_size;
@@ -38,16 +38,6 @@ void CBulletManager::ExpandAll(int new_pool_size)
 	{
 		Expand(new_pool_size, static_cast<CBullet::EBulletType>(i));
 	}
-}
-
-bool CBulletManager::CheckShouldDestroy(CBullet* bullet)
-{
-	if (bullet->GetPosition().x <= 0 || bullet->GetPosition().x >= CGame::GRAPH_WIDTH
-		|| bullet->GetPosition().y <= 0 || bullet->GetPosition().y >= CGame::GRAPH_HEIGHT)
-	{
-		return true;
-	}
-	return false;
 }
 
 void CBulletManager::InitAssets()
@@ -64,17 +54,19 @@ void CBulletManager::InitAssets()
 
 	for (TiXmlElement* xml_bullet = xml_bullets->FirstChildElement("Bullet"); xml_bullet; xml_bullet = xml_bullet->NextSiblingElement("Bullet"))
 	{
-		int tile_size;
+		int width;
+		int height;
 		CBullet::EBulletType type;
 		float scale;
 		float velocity;
 
-		xml_bullet->QueryIntAttribute("tile_size", &tile_size);
+		xml_bullet->QueryIntAttribute("width", &width);
+		xml_bullet->QueryIntAttribute("height", &height);
 		xml_bullet->QueryFloatAttribute("scale", &scale);
 		xml_bullet->QueryFloatAttribute("velocity", &velocity);
 		xml_bullet->QueryIntAttribute("type", reinterpret_cast<int*>(&type));
 
-		CVector3D center(tile_size / 2.0f, tile_size / 2.0f, 0);
+		CVector3D center(width / 2.0f, height / 2.0f, 0);
 		CVector3D position(0.0f, 0.0f, 0.0f);
 		CVector3D rotation(0.0f, 0.0f, 0.0f);
 		CVector3D scale_vec(scale, scale, 1.0f);
@@ -121,7 +113,7 @@ void CBulletManager::InitAssets()
 			int sprite_index = sprite_state;
 			sprites_map[sprite_index] = make_unique<CSprite>(img, row_num, col_num, center, position, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
 		}
-		m_bullet_map[type] = make_shared<CBullet>(center, position, rotation, scale_vec, tile_size, velocity, sprites_map, 0, CBullet::BF_PLAYER, type);
+		m_bullet_map[type] = make_shared<CBullet>(center, position, rotation, scale_vec, width, height, velocity, sprites_map, 0, CBullet::BF_PLAYER, type);
 	}
 }
 
@@ -177,7 +169,7 @@ void CBulletManager::Update()
 	{
 		for (auto it = m_active[i].begin(); it != m_active[i].end(); )
 		{
-			if (CheckShouldDestroy((*it).get()))
+			if ((*it)->CheckShouldDestroy())
 			{
 				it = Destroy(it);
 				continue;

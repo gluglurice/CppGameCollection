@@ -4,8 +4,8 @@
 
 CActor::CActor() {}
 
-CActor::CActor(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int tile_size, float velocity, const SpritesMap& sprites, int cur_sprite)
-	: m_center(center), m_position(position), m_rotation(rotation), m_scale(scale), m_tile_size(tile_size), m_velocity(velocity), m_cur_sprite(cur_sprite)
+CActor::CActor(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int width, int height, float velocity, const SpritesMap& sprites, int cur_sprite)
+	: m_center(center), m_position(position), m_rotation(rotation), m_scale(scale), m_width(width), m_height(height), m_velocity(velocity), m_cur_sprite(cur_sprite)
 {
 	for (auto& pair : sprites)
 	{
@@ -40,7 +40,8 @@ GET_SET_FUN_DEFINE(CVector3D, CActor, m_center, Center)
 GET_SET_FUN_DEFINE(CVector3D, CActor, m_position, Position)
 GET_SET_FUN_DEFINE(CVector3D, CActor, m_rotation, Rotation)
 GET_SET_FUN_DEFINE(CVector3D, CActor, m_scale, Scale)
-GET_SET_FUN_DEFINE(int, CActor, m_tile_size, TileSize)
+GET_SET_FUN_DEFINE(int, CActor, m_width, Width)
+GET_SET_FUN_DEFINE(int, CActor, m_height, Height)
 GET_SET_FUN_DEFINE(float, CActor, m_velocity, Velocity)
 CActor::SpritesMap CActor::GetSprites()
 {

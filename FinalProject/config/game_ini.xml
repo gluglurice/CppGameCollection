@@ -2,20 +2,26 @@
 	<name>Final Project</name>
 	<version>dev-0.1</version>
 	
+	<Maps>
+		<Map width="480" height="1120" scale="1.0" velocity="1.0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/bg/level_1.png" />
+		</Map>
+	</Maps>
+	
 	<Ships>
-		<Ship tile_size="32" scale="1.0" velocity="1.0" type="0" max_hp="100" max_mp="100" atk="1" firing_rate="0.2" def="0" shield="0" bullet_type="0">
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="0" max_hp="100" max_mp="100" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
 			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_blue_l.png" />
 		</Ship>
 	</Ships>
 	
 	<Bullets pool_size="100">
-		<Bullet tile_size="16" scale="1.0" velocity="5.0" type="0">
+		<Bullet width="16" height="16" scale="1.0" velocity="5.0" type="0">
 			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/bullet/bullet_single.png" />
 		</Bullet>
-		<Bullet tile_size="16" scale="1.0" velocity="5.0" type="1">
+		<Bullet width="16" height="16" scale="1.0" velocity="5.0" type="1">
 			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/bullet/bullet_double.png" />
 		</Bullet>
-		<Bullet tile_size="16" scale="1.0" velocity="5.0" type="2">
+		<Bullet width="16" height="16" scale="1.0" velocity="5.0" type="2">
 			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/bullet/bullet_triple.png" />
 		</Bullet>
 	</Bullets>

@@ -3,6 +3,7 @@
 #include <Graphic.h>
 
 #include "Ship.h"
+#include "Map.h"
 
 #define GAME_INI_PATH "config/game_ini.xml"
 #define PI 3.1415926
@@ -28,7 +29,8 @@ protected:
 
 	MSG m_msg;
 	bool m_is_game_quit;
-	Image m_background;
+	int level;
+	vector<unique_ptr<CMap>> m_map;
 	unique_ptr<CShip> m_ship;
 
 	CGame();

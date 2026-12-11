@@ -1,0 +1,102 @@
+﻿#include "MapManager.h"
+
+#include "Game.h"
+
+vector<shared_ptr<CMap>> CMapManager::m_maps;
+
+CMapManager::CMapManager()
+{
+	InitAssets();
+}
+
+void CMapManager::InitAssets()
+{
+	TiXmlDocument xml_doc;
+	if (!xml_doc.LoadFile(GAME_INI_PATH))
+	{
+		cerr << "读取XML文件失败：" << GAME_INI_PATH << endl;
+		return;
+	}
+
+	TiXmlElement* xml_root = xml_doc.RootElement();
+	TiXmlElement* xml_maps = xml_root->FirstChildElement("Maps");
+	for (TiXmlElement* xml_map = xml_maps->FirstChildElement("Map"); xml_map; xml_map = xml_map->NextSiblingElement("Map"))
+	{
+		int level = 0;
+
+		int width;
+		int height;
+		float scale;
+		float velocity;
+
+		xml_map->QueryIntAttribute("width", &width);
+		xml_map->QueryIntAttribute("height", &height);
+		xml_map->QueryFloatAttribute("scale", &scale);
+		xml_map->QueryFloatAttribute("velocity", &velocity);
+
+		CVector3D center(0.0f, (height - CGame::GRAPH_HEIGHT) * scale, 0.0f);
+		CVector3D position(0.0f, 0.0f, 0.0f);
+		CVector3D rotation(0.0f, 0.0f, 0.0f);
+		CVector3D scale_vec(scale, scale, 1.0f);
+
+		map<int, unique_ptr<CSprite>> sprites_map;
+		map<wstring, shared_ptr<Image>> img_map;
+
+		for (TiXmlElement* xml_sprite = xml_map->FirstChildElement("sprite"); xml_sprite; xml_sprite = xml_sprite->NextSiblingElement("sprite"))
+		{
+			int sprite_state;
+			int row_num;
+			int col_num;
+			CSprite::Direction direction;
+			CSprite::ReadMode read_mode;
+			int play_row;
+			int play_col;
+			float frame_terminal;
+			float cycle_terminal;
+
+			shared_ptr<Image> img;
+
+			xml_sprite->QueryIntAttribute("state", reinterpret_cast<int*>(&sprite_state));
+			xml_sprite->QueryIntAttribute("row_num", &row_num);
+			xml_sprite->QueryIntAttribute("col_num", &col_num);
+			xml_sprite->QueryIntAttribute("direction", reinterpret_cast<int*>(&direction));
+			xml_sprite->QueryIntAttribute("read_mode", reinterpret_cast<int*>(&read_mode));
+			xml_sprite->QueryIntAttribute("play_row", &play_row);
+			xml_sprite->QueryIntAttribute("play_col", &play_col);
+			xml_sprite->QueryFloatAttribute("frame_terminal", &frame_terminal);
+			xml_sprite->QueryFloatAttribute("cycle_terminal", &cycle_terminal);
+			string img_path = xml_sprite->Attribute("img_path");
+			wstring img_path_w(img_path.begin(), img_path.end());
+
+			if (img_map.find(img_path_w) != img_map.end())
+			{
+				img = img_map[img_path_w];
+			}
+			else
+			{
+				img = make_shared<Image>();
+				CGraphic::GetInstance()->LoadTex(img_path_w.c_str(), *img);
+				img_map[img_path_w] = img;
+			}
+			int sprite_index = sprite_state;
+			sprites_map[sprite_index] = make_unique<CSprite>(img, row_num, col_num, center, position, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
+		}
+		m_maps.push_back(make_shared<CMap>(center, position, rotation, scale_vec, width, height, velocity, sprites_map, 0));
+		level++;
+	}
+}
+
+unique_ptr<CMap> CMapManager::GetMap(int level)
+{
+	if (level < 0 || level >= static_cast<int>(m_maps.size()))
+	{
+		return nullptr;
+	}
+	shared_ptr<CMap> map = m_maps[level];
+	CActor::SpritesMap new_sprites;
+	for (auto& pair : map->GetSprites())
+	{
+		new_sprites[pair.first] = make_unique<CSprite>(pair.second->GetImg(), pair.second->GetRowNum(), pair.second->GetColNum(), pair.second->GetCenter(), pair.second->GetPosition(), pair.second->GetRotation(), pair.second->GetScale(), pair.second->GetDirection(), pair.second->GetReadMode(), pair.second->GetPlayRow(), pair.second->GetPlayCol(), pair.second->GetFrameTerminal(), pair.second->GetCycleTerminal());
+	}
+	return make_unique<CMap>(map->GetCenter(), map->GetPosition(), map->GetRotation(), map->GetScale(), map->GetWidth(), map->GetHeight(), map->GetVelocity(), new_sprites, map->GetCurSprite());
+}

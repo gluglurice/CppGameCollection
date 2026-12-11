@@ -7,8 +7,8 @@
 
 CShip::CShip() {}
 
-CShip::CShip(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int tile_size, float velocity, const CActor::SpritesMap& sprites, int cur_sprite, EShipCamp ship_camp, EShipType ship_type, int hp, int max_hp, int mp, int max_mp, int atk, float firing_rate, int def, int shield, EBulletType bullet_type)
-	: CActor(center, position, rotation, scale, tile_size, velocity, sprites, cur_sprite), m_ship_camp(ship_camp), m_ship_type(ship_type), m_hp(hp), m_max_hp(max_hp), m_mp(mp), m_max_mp(max_mp), m_atk(atk), m_firing_rate(firing_rate), m_def(def), m_shield(shield), m_bullet_type(bullet_type) {}
+CShip::CShip(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int width, int height, float velocity, const CActor::SpritesMap& sprites, int cur_sprite, EShipCamp ship_camp, EShipType ship_type, int hp, int max_hp, int mp, int max_mp, int atk, float firing_rate, int def, int shield, EBulletType bullet_type)
+	: CActor(center, position, rotation, scale, width, height, velocity, sprites, cur_sprite), m_ship_camp(ship_camp), m_ship_type(ship_type), m_hp(hp), m_max_hp(max_hp), m_mp(mp), m_max_mp(max_mp), m_atk(atk), m_firing_rate(firing_rate), m_def(def), m_shield(shield), m_bullet_type(bullet_type) {}
 
 void CShip::Move(const CVector3D& offset)
 {

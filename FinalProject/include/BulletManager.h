@@ -18,7 +18,6 @@ protected:
 
 	void Expand(int new_pool_size, CBullet::EBulletType bullet_type);
 	void ExpandAll(int new_pool_size);
-	bool CheckShouldDestroy(CBullet* bullet);
 
 public:
 	void InitAssets();

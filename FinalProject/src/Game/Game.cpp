@@ -1,7 +1,8 @@
 ﻿#include "Game.h"
 
 #include "UI.h"
-#include "Actor.h"
+#include "Map.h"
+#include "MapManager.h"
 #include "Ship.h"
 #include "ShipManager.h"
 #include "Bullet.h"
@@ -71,8 +72,12 @@ CGame::CGame()
 
 	/* 初始化关卡和角色 */
 	m_is_game_quit = false;
+	level = 0;
 	m_ship = CShipManager::GetInstance()->Create(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT - 50.0f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_S);
-	CGraphic::GetInstance()->LoadTex(L"assets/img/bg/level_1.png", m_background);
+	m_map.push_back(CMapManager::GetInstance()->GetMap(level));
+	m_map.push_back(CMapManager::GetInstance()->GetMap(level));
+	m_map[1]->SetPosition(CVector3D(0, -m_map[1]->GetHeight(), 0));
+	//m_map[1]->SetVisible(false);
 }
 
 void CGame::CheckMessage()
@@ -118,7 +123,13 @@ void CGame::Update()
 
 	if (clock() - m_tick_bullet_move > ONE_SEC / CGame::FPS)
 	{
+		m_ship->Update();
 		CBulletManager::GetInstance()->Update();
+		for (auto& map : m_map)
+		{
+			map->Move(CVector3D(0, m_map[0]->GetVelocity(), 0));
+			map->Update();
+		}
 		m_tick_bullet_move = clock();
 	}
 }
@@ -126,7 +137,10 @@ void CGame::Update()
 void CGame::Draw()
 {
 	CGraphic::GetInstance()->BeginDraw();
-	CGraphic::GetInstance()->DrawTex(m_background, CVector3D(0, 0, 0));
+	for (auto& map : m_map)
+	{
+		map->Draw();
+	}
 	m_ship->Draw();
 	CBulletManager::GetInstance()->Draw();
 	CGraphic::GetInstance()->EndDraw();
