@@ -2,7 +2,7 @@
 
 #include "Game.h"
 
-vector<shared_ptr<CMap>> CMapManager::m_maps;
+vector<unique_ptr<CMap>> CMapManager::m_maps;
 
 CMapManager::CMapManager()
 {
@@ -81,7 +81,7 @@ void CMapManager::InitAssets()
 			int sprite_index = sprite_state;
 			sprites_map[sprite_index] = make_unique<CSprite>(img, row_num, col_num, center, position, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
 		}
-		m_maps.push_back(make_shared<CMap>(center, position, rotation, scale_vec, width, height, velocity, sprites_map, 0));
+		m_maps.push_back(make_unique<CMap>(center, position, rotation, scale_vec, width, height, velocity, sprites_map, 0));
 		level++;
 	}
 }
@@ -92,7 +92,7 @@ unique_ptr<CMap> CMapManager::GetMap(int level)
 	{
 		return nullptr;
 	}
-	shared_ptr<CMap> map = m_maps[level];
+	CMap* map = m_maps[level].get();
 	CActor::SpritesMap new_sprites;
 	for (auto& pair : map->GetSprites())
 	{

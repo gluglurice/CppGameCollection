@@ -7,7 +7,7 @@ class CMapManager : public CSingleton<CMapManager>
 	friend CSingleton<CMapManager>;
 
 protected:
-	static vector<shared_ptr<CMap>> m_maps;
+	static vector<unique_ptr<CMap>> m_maps;
 
 	CMapManager();
 

@@ -75,7 +75,7 @@ CGame::CGame()
 	level = 0;
 	m_ship = CShipManager::GetInstance()->Create(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT - 50.0f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_S);
 	m_map.push_back(CMapManager::GetInstance()->GetMap(level));
-	int map_cycle_count = 1 + (GRAPH_HEIGHT / m_map[0]->GetHeight() ? GRAPH_HEIGHT > m_map[0]->GetHeight() : 1);
+	int map_cycle_count = 1 + (GRAPH_HEIGHT > m_map[0]->GetHeight() ? GRAPH_HEIGHT / m_map[0]->GetHeight() : 1);
 	for (int i = 1; i < map_cycle_count; ++i)
 	{
 		m_map.push_back(CMapManager::GetInstance()->GetMap(level));
