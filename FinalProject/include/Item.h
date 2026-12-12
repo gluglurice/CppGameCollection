@@ -7,7 +7,6 @@ class CItem : public CActor
 public:
 	enum EItemType
 	{
-		IT_HEALTH,
 		IT_POWER,
 		IT_SHIELD,
 		IT_COUNT,

@@ -1,9 +1,6 @@
 ﻿#include "UI.h"
 
-#include <Sprite.h>
-
 #include "Game.h"
-#include "Ship.h"
 
 CUI::CUI()
 {
@@ -18,9 +15,7 @@ CUI::CUI()
 	TiXmlElement* xml_ui = xml_root->FirstChildElement("ui");
 }
 
-CUI::~CUI() {}
-
-void CUI::DrawShipAttributes(CShip* ship)
+void CUI::DrawScore(int score)
 {
 
 }

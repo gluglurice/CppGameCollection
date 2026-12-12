@@ -2,7 +2,7 @@
 
 #include "Game.h"
 
-map<CShip::EShipType, shared_ptr<CShip>> CShipManager::m_ship_map;
+map<CShip::EShipType, unique_ptr<CShip>> CShipManager::m_ship_map;
 
 CShipManager::CShipManager()
 {
@@ -95,13 +95,13 @@ void CShipManager::InitAssets()
 			int sprite_index = sprite_state;
 			sprites_map[sprite_index] = make_unique<CSprite>(img, row_num, col_num, center, position, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
 		}
-		m_ship_map[type] = make_shared<CShip>(center, position, rotation, scale_vec,	 width, height, velocity, sprites_map, 0, CShip::SC_PLAYER, type, max_hp, max_hp, max_mp, max_mp, atk, firing_rate, def, shield, bullet_type);
+		m_ship_map[type] = make_unique<CShip>(center, position, rotation, scale_vec,	 width, height, velocity, sprites_map, 0, CShip::SC_PLAYER, type, max_hp, max_hp, max_mp, max_mp, atk, firing_rate, def, shield, bullet_type);
 	}
 }
 
 unique_ptr<CShip> CShipManager::Create(const CVector3D& position, CShip::EShipCamp ship_camp, CShip::EShipType ship_type)
 {
-	shared_ptr<CShip> ship = m_ship_map[ship_type];
+	CShip* ship = m_ship_map[ship_type].get();
 	CActor::SpritesMap new_sprites;
 
 	for (auto& pair : ship->GetSprites())

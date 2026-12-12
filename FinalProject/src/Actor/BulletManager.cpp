@@ -2,7 +2,7 @@
 
 #include "Game.h"
 
-map<CBullet::EBulletType, shared_ptr<CBullet>> CBulletManager::m_bullet_map;
+map<CBullet::EBulletType, unique_ptr<CBullet>> CBulletManager::m_bullet_map;
 
 CBulletManager::CBulletManager()
 {
@@ -20,14 +20,14 @@ void CBulletManager::Expand(int new_pool_size, CBullet::EBulletType bullet_type)
 	for (int i = m_pool_sizes[static_cast<int>(bullet_type)]; i < new_pool_size; i++)
 	{
 		int bullet_type_index = static_cast<int>(bullet_type);
-		shared_ptr<CBullet> bullet = m_bullet_map[bullet_type];
+		CBullet* bullet = m_bullet_map[bullet_type].get();
 		map<int, unique_ptr<CSprite>> new_sprites;
 		for (auto& pair : bullet->GetSprites())
 		{
 			new_sprites[pair.first] = make_unique<CSprite>(pair.second->GetImg(), pair.second->GetRowNum(), pair.second->GetColNum(), pair.second->GetCenter(), pair.second->GetPosition(), pair.second->GetRotation(), pair.second->GetScale(), pair.second->GetDirection(), pair.second->GetReadMode(), pair.second->GetPlayRow(), pair.second->GetPlayCol(), pair.second->GetFrameTerminal(), pair.second->GetCycleTerminal());
 		}
-		m_pools[bullet_type_index].push_back(make_shared<CBullet>(bullet->GetCenter(), bullet->GetPosition(), bullet->GetRotation(), bullet->GetScale(), bullet->GetWidth(), bullet->GetHeight(), bullet->GetVelocity(), new_sprites, 0, CBullet::BF_PLAYER, bullet_type));
-		m_inactive[bullet_type_index].push_back(m_pools[bullet_type_index].back());
+		m_pools[bullet_type_index].push_back(make_unique<CBullet>(bullet->GetCenter(), bullet->GetPosition(), bullet->GetRotation(), bullet->GetScale(), bullet->GetWidth(), bullet->GetHeight(), bullet->GetVelocity(), new_sprites, 0, CBullet::BF_PLAYER, bullet_type));
+		m_inactive[bullet_type_index].push_back(m_pools[bullet_type_index].back().get());
 	}
 	m_pool_sizes[static_cast<int>(bullet_type)] = new_pool_size;
 }
@@ -113,7 +113,7 @@ void CBulletManager::InitAssets()
 			int sprite_index = sprite_state;
 			sprites_map[sprite_index] = make_unique<CSprite>(img, row_num, col_num, center, position, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
 		}
-		m_bullet_map[type] = make_shared<CBullet>(center, position, rotation, scale_vec, width, height, velocity, sprites_map, 0, CBullet::BF_PLAYER, type);
+		m_bullet_map[type] = make_unique<CBullet>(center, position, rotation, scale_vec, width, height, velocity, sprites_map, 0, CBullet::BF_PLAYER, type);
 	}
 }
 
@@ -133,14 +133,14 @@ void CBulletManager::InitPool()
 	xml_bullets->QueryIntAttribute("pool_size", &pool_size);
 
 	m_pool_sizes = vector<int>(CBullet::EBulletType::BT_COUNT, 0);
-	m_pools = vector<vector<shared_ptr<CBullet>>>(CBullet::EBulletType::BT_COUNT);
-	m_active = vector<list<shared_ptr<CBullet>>>(CBullet::EBulletType::BT_COUNT);
-	m_inactive = vector<list<shared_ptr<CBullet>>>(CBullet::EBulletType::BT_COUNT);
+	m_pools = vector<vector<unique_ptr<CBullet>>>(CBullet::EBulletType::BT_COUNT);
+	m_active = vector<list<CBullet*>>(CBullet::EBulletType::BT_COUNT);
+	m_inactive = vector<list<CBullet*>>(CBullet::EBulletType::BT_COUNT);
 
 	ExpandAll(pool_size);
 }
 
-shared_ptr<CBullet> CBulletManager::Create(const CVector3D& position, CBullet::EBulletFrom bullet_from, CBullet::EBulletType bullet_type)
+CBullet* CBulletManager::Create(const CVector3D& position, CBullet::EBulletFrom bullet_from, CBullet::EBulletType bullet_type)
 {
 	if (position.x <= 0 || position.x >= CGame::GRAPH_WIDTH || position.y <= 0 || position.y >= CGame::GRAPH_HEIGHT)
 	{
@@ -152,7 +152,7 @@ shared_ptr<CBullet> CBulletManager::Create(const CVector3D& position, CBullet::E
 		Expand(m_pool_sizes[static_cast<int>(bullet_type)] * 2, bullet_type);
 	}
 
-	shared_ptr<CBullet> bullet = m_inactive[static_cast<int>(bullet_type)].back();
+	CBullet* bullet = m_inactive[static_cast<int>(bullet_type)].back();
 	bullet->SetPosition(position);
 	bullet->SetBulletFrom(bullet_from);
 	bullet->SetBulletType(bullet_type);
@@ -191,7 +191,7 @@ void CBulletManager::Draw()
 	}
 }
 
-list<shared_ptr<CBullet>>::iterator CBulletManager::Destroy(list<shared_ptr<CBullet>>::iterator it)
+list<CBullet*>::iterator CBulletManager::Destroy(list<CBullet*>::iterator it)
 {
 	if ((*it) == nullptr)
 	{

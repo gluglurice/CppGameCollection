@@ -7,7 +7,7 @@ class CShipManager : public CSingleton<CShipManager>
 	friend CSingleton<CShipManager>;
 
 protected:
-	static map<CShip::EShipType, shared_ptr<CShip>> m_ship_map;
+	static map<CShip::EShipType, unique_ptr<CShip>> m_ship_map;
 
 	CShipManager();
 
