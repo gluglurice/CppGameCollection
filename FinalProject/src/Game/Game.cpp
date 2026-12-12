@@ -136,6 +136,7 @@ void CGame::Draw()
 	{
 		map->Draw();
 	}
+	CUI::GetInstance()->DrawScore(0, 0);
 	m_ship->Draw();
 	CBulletManager::GetInstance()->Draw();
 	CGraphic::GetInstance()->EndDraw();

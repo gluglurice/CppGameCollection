@@ -2,6 +2,11 @@
 	<name>Final Project</name>
 	<version>dev-0.1</version>
 	
+	<UI>
+		<Score img_path="assets/img/ui/score.png" />
+		<Best img_path="assets/img/ui/best.png" />
+	</UI>
+	
 	<Maps>
 		<Map width="480" height="1120" scale="1.0" velocity="1.0">
 			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/bg/level_1.png" />
