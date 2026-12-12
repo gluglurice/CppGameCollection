@@ -171,7 +171,8 @@ void CBulletManager::Update()
 		{
 			if ((*it)->CheckShouldDestroy())
 			{
-				it = Destroy(it);
+				m_inactive[static_cast<int>((*it)->GetBulletType())].push_back(*it);
+				it = m_active[static_cast<int>((*it)->GetBulletType())].erase(it);
 				continue;
 			}
 			(*it)->Move(CVector3D(0, -(*it)->GetVelocity(), 0));
@@ -189,14 +190,4 @@ void CBulletManager::Draw()
 			(*it)->Draw();
 		}
 	}
-}
-
-list<CBullet*>::iterator CBulletManager::Destroy(list<CBullet*>::iterator it)
-{
-	if ((*it) == nullptr)
-	{
-		return it;
-	}
-	m_inactive[static_cast<int>((*it)->GetBulletType())].push_back(*it);
-	return m_active[static_cast<int>((*it)->GetBulletType())].erase(it);
 }

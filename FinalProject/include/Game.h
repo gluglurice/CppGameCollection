@@ -21,8 +21,8 @@ public:
 
 protected:
 	static map<WPARAM, bool> m_key_pressed;
-	static unsigned m_tick_ship_shoot;
 	static unsigned m_tick_update;
+	static unsigned m_tick_ship_shoot;
 
 	static LRESULT WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
 

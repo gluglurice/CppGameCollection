@@ -21,8 +21,8 @@ map<WPARAM, bool> CGame::m_key_pressed = {
 	{ 'D', false },
 };
 
-unsigned CGame::m_tick_ship_shoot = clock();
 unsigned CGame::m_tick_update = clock();
+unsigned CGame::m_tick_ship_shoot = clock();
 
 LRESULT CGame::WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
@@ -71,7 +71,7 @@ CGame::CGame()
 	/* 初始化关卡和角色 */
 	m_is_game_quit = false;
 	level = 0;
-	m_ship = CShipManager::GetInstance()->Create(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT - 50.0f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_L);
+	m_ship = CShipManager::GetInstance()->Create(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT * 0.9f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_L);
 	m_map.push_back(CMapManager::GetInstance()->GetMap(level));
 	int map_cycle_count = 1 + (GRAPH_HEIGHT > m_map[0]->GetHeight() ? GRAPH_HEIGHT / m_map[0]->GetHeight() : 1);
 	for (int i = 1; i < map_cycle_count; ++i)

@@ -9,8 +9,81 @@
 	</Maps>
 	
 	<Ships>
+		<!-- 蓝色飞船 -->
 		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="0" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_blue_s.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="1" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_blue_s_gray.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="2" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_blue_m.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="3" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_blue_m_gray.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="4" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
 			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_blue_l.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="5" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_blue_l_gray.png" />
+		</Ship>
+		<!-- 绿色飞船 -->
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="6" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_green_s.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="7" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_green_s_gray.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="8" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_green_m.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="9" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_green_m_gray.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="10" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_green_l.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="11" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_green_l_gray.png" />
+		</Ship>
+		<!-- 红色飞船 -->
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="12" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_red_s.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="13" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_red_s_gray.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="14" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_red_m.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="15" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_red_m_gray.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="16" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_red_l.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="17" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_red_l_gray.png" />
+		</Ship>
+		<!-- 黄色飞船 -->
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="18" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_yellow_s.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="19" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_yellow_s_gray.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="20" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_yellow_m.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="21" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_yellow_m_gray.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="22" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_yellow_l.png" />
+		</Ship>
+		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="23" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_yellow_l_gray.png" />
 		</Ship>
 	</Ships>
 	

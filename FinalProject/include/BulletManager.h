@@ -26,5 +26,4 @@ public:
 	CBullet* Create(const CVector3D& position, CBullet::EBulletFrom bullet_from, CBullet::EBulletType bullet_type);
 	void Update();
 	void Draw();
-	list<CBullet*>::iterator Destroy(list<CBullet*>::iterator it);
 };
