@@ -23,7 +23,7 @@ void CActor::Move(const CVector3D& offset)
 
 void CActor::Update()
 {
-	m_sprites[m_cur_sprite]->Update(CGame::DELTA_TIME);
+	m_sprites[m_cur_sprite]->Update(ONE_SEC / CGame::FPS);
 }
 
 void CActor::Draw()

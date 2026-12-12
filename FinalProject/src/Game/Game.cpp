@@ -9,10 +9,9 @@
 #include "BulletManager.h"
 #include "Item.h"
 
-unsigned CGame::GRAPH_WIDTH;
-unsigned CGame::GRAPH_HEIGHT;
-unsigned CGame::FPS;
-float CGame::DELTA_TIME;
+int CGame::GRAPH_WIDTH;
+int CGame::GRAPH_HEIGHT;
+int CGame::FPS;
 float CGame::SCALE;
 
 map<WPARAM, bool> CGame::m_key_pressed = {
@@ -23,7 +22,7 @@ map<WPARAM, bool> CGame::m_key_pressed = {
 };
 
 unsigned CGame::m_tick_ship_shoot = clock();
-unsigned CGame::m_tick_bullet_move = clock();
+unsigned CGame::m_tick_update = clock();
 
 LRESULT CGame::WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
@@ -59,10 +58,9 @@ CGame::CGame()
 	}
 
 	TiXmlElement* xml_root = xml_doc.RootElement();
-	xml_root->QueryUnsignedAttribute("graph_width", &GRAPH_WIDTH);
-	xml_root->QueryUnsignedAttribute("graph_height", &GRAPH_HEIGHT);
-	xml_root->QueryUnsignedAttribute("fps", &FPS);
-	xml_root->QueryFloatAttribute("delta_time", &DELTA_TIME);
+	xml_root->QueryIntAttribute("graph_width", &GRAPH_WIDTH);
+	xml_root->QueryIntAttribute("graph_height", &GRAPH_HEIGHT);
+	xml_root->QueryIntAttribute("fps", &FPS);
 	xml_root->QueryFloatAttribute("scale", &SCALE);
 
 	/* 初始化窗口 */
@@ -73,13 +71,13 @@ CGame::CGame()
 	/* 初始化关卡和角色 */
 	m_is_game_quit = false;
 	level = 0;
-	m_ship = CShipManager::GetInstance()->Create(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT - 50.0f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_S);
+	m_ship = CShipManager::GetInstance()->Create(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT - 50.0f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_L);
 	m_map.push_back(CMapManager::GetInstance()->GetMap(level));
 	int map_cycle_count = 1 + (GRAPH_HEIGHT > m_map[0]->GetHeight() ? GRAPH_HEIGHT / m_map[0]->GetHeight() : 1);
 	for (int i = 1; i < map_cycle_count; ++i)
 	{
 		m_map.push_back(CMapManager::GetInstance()->GetMap(level));
-		m_map[i]->SetPosition(CVector3D(0, -i * m_map[0]->GetHeight(), 0));
+		m_map[i]->SetPosition(CVector3D(0.0f, static_cast<float>(-i * m_map[0]->GetHeight()), 0.0f));
 	}
 }
 
@@ -124,7 +122,7 @@ void CGame::Update()
 		m_tick_ship_shoot = clock();
 	}
 
-	if (clock() - m_tick_bullet_move > ONE_SEC / CGame::FPS)
+	if (clock() - m_tick_update > ONE_SEC / CGame::FPS)
 	{
 		m_ship->Update();
 		CBulletManager::GetInstance()->Update();
@@ -133,7 +131,7 @@ void CGame::Update()
 			map->Move(CVector3D(0, m_map[0]->GetVelocity(), 0));
 			map->Update();
 		}
-		m_tick_bullet_move = clock();
+		m_tick_update = clock();
 	}
 }
 

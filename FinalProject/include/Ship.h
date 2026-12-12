@@ -16,18 +16,7 @@ public:
 
 	enum EShipType
 	{
-		ST_BLUE_S,
-		ST_BLUE_M,
 		ST_BLUE_L,
-		ST_RED_S,
-		ST_RED_M,
-		ST_RED_L,
-		ST_GREEN_S,
-		ST_GREEN_M,
-		ST_GREEN_L,
-		ST_YELLOW_S,
-		ST_YELLOW_M,
-		ST_YELLOW_L,
 		ST_COUNT,
 	};
 

@@ -1,4 +1,4 @@
-﻿<game graph_width="480" graph_height="640" fps="60" delta_time="0.1" scale="1.0">
+﻿<game graph_width="480" graph_height="640" fps="60" scale="1.0">
 	<name>Final Project</name>
 	<version>dev-0.1</version>
 	
@@ -28,10 +28,10 @@
 
 	<Items>
 		<Item width="16" height="16" scale="1.0" velocity="1.0" type="0">
-			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/item/item_power.png" />
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/item/power.png" />
 		</Item>
 		<Item width="16" height="16" scale="1.0" velocity="1.0" type="1">
-			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/item/item_shield.png" />
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/item/shield.png" />
 		</Item>
 	</Items>
 </game>
