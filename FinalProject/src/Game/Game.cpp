@@ -71,14 +71,8 @@ CGame::CGame()
 	/* 初始化关卡和角色 */
 	m_is_game_quit = false;
 	level = 0;
-	m_ship = CShipManager::GetInstance()->Create(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT * 0.9f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_L);
-	m_map.push_back(CMapManager::GetInstance()->GetMap(level));
-	int map_cycle_count = 1 + (GRAPH_HEIGHT > m_map[0]->GetHeight() ? GRAPH_HEIGHT / m_map[0]->GetHeight() : 1);
-	for (int i = 1; i < map_cycle_count; ++i)
-	{
-		m_map.push_back(CMapManager::GetInstance()->GetMap(level));
-		m_map[i]->SetPosition(CVector3D(0.0f, static_cast<float>(-i * m_map[0]->GetHeight()), 0.0f));
-	}
+	m_ship = CShipManager::GetInstance()->CreateShip(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT * 0.9f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_L);
+	m_concat_map = CMapManager::GetInstance()->GetConcatMap(level);
 }
 
 void CGame::CheckMessage()
@@ -126,9 +120,9 @@ void CGame::Update()
 	{
 		m_ship->Update();
 		CBulletManager::GetInstance()->Update();
-		for (auto& map : m_map)
+		for (auto& map : m_concat_map)
 		{
-			map->Move(CVector3D(0, m_map[0]->GetVelocity(), 0));
+			map->Move(CVector3D(0, m_concat_map[0]->GetVelocity(), 0));
 			map->Update();
 		}
 		m_tick_update = clock();
@@ -138,7 +132,7 @@ void CGame::Update()
 void CGame::Draw()
 {
 	CGraphic::GetInstance()->BeginDraw();
-	for (auto& map : m_map)
+	for (auto& map : m_concat_map)
 	{
 		map->Draw();
 	}

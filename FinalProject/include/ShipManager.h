@@ -23,7 +23,7 @@ public:
 	void InitAssets();
 	void InitPool();
 
-	unique_ptr<CShip> Create(const CVector3D& position, CShip::EShipCamp ship_camp, CShip::EShipType ship_type);
+	unique_ptr<CShip> CreateShip(const CVector3D& position, CShip::EShipCamp ship_camp, CShip::EShipType ship_type);
 	void CreateObstacles(const CVector3D& position, CShip::EShipCamp ship_camp, CShip::EShipType ship_type);
 
 	void Update();

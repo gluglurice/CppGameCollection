@@ -86,17 +86,28 @@ void CMapManager::InitAssets()
 	}
 }
 
-unique_ptr<CMap> CMapManager::GetMap(int level)
+vector<unique_ptr<CMap>> CMapManager::GetConcatMap(int level)
 {
+	vector<unique_ptr<CMap>> concat_map;
 	if (level < 0 || level >= static_cast<int>(m_maps.size()))
 	{
-		return nullptr;
+		return concat_map;
 	}
+
 	CMap* map = m_maps[level].get();
+
 	CActor::SpritesMap new_sprites;
 	for (auto& pair : map->GetSprites())
 	{
 		new_sprites[pair.first] = make_unique<CSprite>(pair.second->GetImg(), pair.second->GetRowNum(), pair.second->GetColNum(), pair.second->GetCenter(), pair.second->GetPosition(), pair.second->GetRotation(), pair.second->GetScale(), pair.second->GetDirection(), pair.second->GetReadMode(), pair.second->GetPlayRow(), pair.second->GetPlayCol(), pair.second->GetFrameTerminal(), pair.second->GetCycleTerminal());
 	}
-	return make_unique<CMap>(map->GetCenter(), map->GetPosition(), map->GetRotation(), map->GetScale(), map->GetWidth(), map->GetHeight(), map->GetVelocity(), new_sprites, map->GetCurSprite());
+
+	int cycle_count = 1 + (CGame::GRAPH_HEIGHT > map->GetHeight() ? CGame::GRAPH_HEIGHT / map->GetHeight() : 1);
+	for (int i = 0; i < cycle_count; ++i)
+	{
+		concat_map.push_back(make_unique<CMap>(map->GetCenter(), map->GetPosition(), map->GetRotation(), map->GetScale(), map->GetWidth(), map->GetHeight(), map->GetVelocity(), new_sprites, map->GetCurSprite()));
+		concat_map[i]->SetPosition(CVector3D(0.0f, static_cast<float>(-i * map->GetHeight()), 0.0f));
+	}
+
+	return concat_map;
 }

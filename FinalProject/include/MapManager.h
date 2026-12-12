@@ -14,5 +14,5 @@ protected:
 public:
 	void InitAssets();
 
-	unique_ptr<CMap> GetMap(int level);
+	vector<unique_ptr<CMap>> GetConcatMap(int level);
 };

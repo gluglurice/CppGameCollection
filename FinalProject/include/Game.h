@@ -29,7 +29,7 @@ protected:
 	MSG m_msg;
 	bool m_is_game_quit;
 	int level;
-	vector<unique_ptr<CMap>> m_map;
+	vector<unique_ptr<CMap>> m_concat_map;
 	unique_ptr<CShip> m_ship;
 
 	CGame();

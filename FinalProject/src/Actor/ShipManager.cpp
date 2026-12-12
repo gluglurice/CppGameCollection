@@ -152,7 +152,7 @@ void CShipManager::InitPool()
 	ExpandAll(pool_size);
 }
 
-unique_ptr<CShip> CShipManager::Create(const CVector3D& position, CShip::EShipCamp ship_camp, CShip::EShipType ship_type)
+unique_ptr<CShip> CShipManager::CreateShip(const CVector3D& position, CShip::EShipCamp ship_camp, CShip::EShipType ship_type)
 {
 	CShip* ship = m_ship_map[ship_type].get();
 	CActor::SpritesMap new_sprites;
