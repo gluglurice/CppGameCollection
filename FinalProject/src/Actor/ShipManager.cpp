@@ -9,6 +9,36 @@ CShipManager::CShipManager()
 	InitAssets();
 }
 
+void CShipManager::Expand(int new_pool_size, CShip::EShipType ship_type)
+{
+	if (new_pool_size <= m_pool_sizes[static_cast<int>(ship_type)])
+	{
+		return;
+	}
+
+	for (int i = m_pool_sizes[static_cast<int>(ship_type)]; i < new_pool_size; i++)
+	{
+		int ship_type_index = static_cast<int>(ship_type);
+		CShip* ship = m_ship_map[ship_type].get();
+		map<int, unique_ptr<CSprite>> new_sprites;
+		for (auto& pair : ship->GetSprites())
+		{
+			new_sprites[pair.first] = make_unique<CSprite>(pair.second->GetImg(), pair.second->GetRowNum(), pair.second->GetColNum(), pair.second->GetCenter(), pair.second->GetPosition(), pair.second->GetRotation(), pair.second->GetScale(), pair.second->GetDirection(), pair.second->GetReadMode(), pair.second->GetPlayRow(), pair.second->GetPlayCol(), pair.second->GetFrameTerminal(), pair.second->GetCycleTerminal());
+		}
+		m_pools[ship_type_index].push_back(make_unique<CShip>(ship->GetCenter(), ship->GetPosition(), ship->GetRotation(), ship->GetScale(), ship->GetWidth(), ship->GetHeight(), ship->GetVelocity(), new_sprites, 0, CShip::SC_PLAYER, ship_type, ship->GetHP(), ship->GetMaxHP(), ship->GetMP(), ship->GetMaxMP(), ship->GetAtk(), ship->GetFiringRate(), ship->GetDef(), ship->GetShield(), ship->GetBulletType()));
+		m_inactive[ship_type_index].push_back(m_pools[ship_type_index].back().get());
+	}
+	m_pool_sizes[static_cast<int>(ship_type)] = new_pool_size;
+}
+
+void CShipManager::ExpandAll(int new_pool_size)
+{
+	for (int i = 0; i < m_pool_sizes.size(); i++)
+	{
+		Expand(new_pool_size, static_cast<CShip::EShipType>(i));
+	}
+}
+
 void CShipManager::InitAssets()
 {
 	TiXmlDocument xml_doc;
@@ -99,6 +129,29 @@ void CShipManager::InitAssets()
 	}
 }
 
+void CShipManager::InitPool()
+{
+	TiXmlDocument xml_doc;
+	if (!xml_doc.LoadFile(GAME_INI_PATH))
+	{
+		cerr << "读取游戏配置文件失败：" << GAME_INI_PATH << endl;
+		return;
+	}
+
+	TiXmlElement* xml_root = xml_doc.RootElement();
+	TiXmlElement* xml_ships = xml_root->FirstChildElement("Ships");
+
+	int pool_size = 0;
+	xml_ships->QueryIntAttribute("pool_size", &pool_size);
+
+	m_pool_sizes = vector<int>(CShip::EShipType::ST_COUNT, 0);
+	m_pools = vector<vector<unique_ptr<CShip>>>(CShip::EShipType::ST_COUNT);
+	m_active = vector<list<CShip*>>(CShip::EShipType::ST_COUNT);
+	m_inactive = vector<list<CShip*>>(CShip::EShipType::ST_COUNT);
+
+	ExpandAll(pool_size);
+}
+
 unique_ptr<CShip> CShipManager::Create(const CVector3D& position, CShip::EShipCamp ship_camp, CShip::EShipType ship_type)
 {
 	CShip* ship = m_ship_map[ship_type].get();
@@ -110,4 +163,25 @@ unique_ptr<CShip> CShipManager::Create(const CVector3D& position, CShip::EShipCa
 	}
 
 	return make_unique<CShip>(ship->GetCenter(), position, ship->GetRotation(), ship->GetScale(), ship->GetWidth(), ship->GetHeight(), ship->GetVelocity(), new_sprites, 0, ship_camp, ship_type, ship->GetMaxHP(), ship->GetMaxHP(), ship->GetMaxMP(), ship->GetMaxMP(), ship->GetAtk(), ship->GetFiringRate(), ship->GetDef(), ship->GetShield(), ship->GetBulletType());
+}
+
+void CShipManager::CreateObstacles(const CVector3D& position, CShip::EShipCamp ship_camp, CShip::EShipType ship_type)
+{
+
+}
+
+void CShipManager::Update()
+{
+
+}
+
+void CShipManager::Draw()
+{
+	for (int i = 0; i < m_pool_sizes.size(); i++)
+	{
+		for (auto it = m_active[i].begin(); it != m_active[i].end(); it++)
+		{
+			(*it)->Draw();
+		}
+	}
 }

@@ -19,11 +19,14 @@ protected:
 	void Expand(int new_pool_size, CBullet::EBulletType bullet_type);
 	void ExpandAll(int new_pool_size);
 
+	bool CheckShouldDestroy(CBullet* bullet);
+
 public:
 	void InitAssets();
 	void InitPool();
 
-	CBullet* Create(const CVector3D& position, CBullet::EBulletFrom bullet_from, CBullet::EBulletType bullet_type);
+	void Create(const CVector3D& position, CBullet::EBulletFrom bullet_from, CBullet::EBulletType bullet_type);
+
 	void Update();
 	void Draw();
 };

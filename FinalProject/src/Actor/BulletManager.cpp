@@ -34,10 +34,20 @@ void CBulletManager::Expand(int new_pool_size, CBullet::EBulletType bullet_type)
 
 void CBulletManager::ExpandAll(int new_pool_size)
 {
-	for (int i = 0; i < static_cast<int>(CBullet::EBulletType::BT_COUNT); i++)
+	for (int i = 0; i < m_pool_sizes.size(); i++)
 	{
 		Expand(new_pool_size, static_cast<CBullet::EBulletType>(i));
 	}
+}
+
+bool CBulletManager::CheckShouldDestroy(CBullet* bullet)
+{
+	if (bullet->GetPosition().x <= 0 || bullet->GetPosition().x >= CGame::GRAPH_WIDTH
+		|| bullet->GetPosition().y <= 0 || bullet->GetPosition().y >= CGame::GRAPH_HEIGHT)
+	{
+		return true;
+	}
+	return false;
 }
 
 void CBulletManager::InitAssets()
@@ -140,11 +150,11 @@ void CBulletManager::InitPool()
 	ExpandAll(pool_size);
 }
 
-CBullet* CBulletManager::Create(const CVector3D& position, CBullet::EBulletFrom bullet_from, CBullet::EBulletType bullet_type)
+void CBulletManager::Create(const CVector3D& position, CBullet::EBulletFrom bullet_from, CBullet::EBulletType bullet_type)
 {
 	if (position.x <= 0 || position.x >= CGame::GRAPH_WIDTH || position.y <= 0 || position.y >= CGame::GRAPH_HEIGHT)
 	{
-		return nullptr;
+		return;
 	}
 
 	if (m_inactive[static_cast<int>(bullet_type)].empty())
@@ -159,17 +169,15 @@ CBullet* CBulletManager::Create(const CVector3D& position, CBullet::EBulletFrom 
 
 	m_active[static_cast<int>(bullet_type)].push_back(bullet);
 	m_inactive[static_cast<int>(bullet_type)].pop_back();
-
-	return bullet;
 }
 
 void CBulletManager::Update()
 {
-	for (int i = 0; i < static_cast<int>(CBullet::EBulletType::BT_COUNT); i++)
+	for (int i = 0; i < m_pool_sizes.size(); i++)
 	{
 		for (auto it = m_active[i].begin(); it != m_active[i].end(); )
 		{
-			if ((*it)->CheckShouldDestroy())
+			if (CheckShouldDestroy(*it))
 			{
 				m_inactive[static_cast<int>((*it)->GetBulletType())].push_back(*it);
 				it = m_active[static_cast<int>((*it)->GetBulletType())].erase(it);
@@ -183,7 +191,7 @@ void CBulletManager::Update()
 
 void CBulletManager::Draw()
 {
-	for (int i = 0; i < static_cast<int>(CBullet::EBulletType::BT_COUNT); i++)
+	for (int i = 0; i < m_pool_sizes.size(); i++)
 	{
 		for (auto it = m_active[i].begin(); it != m_active[i].end(); it++)
 		{

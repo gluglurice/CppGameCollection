@@ -8,7 +8,7 @@
 		</Map>
 	</Maps>
 	
-	<Ships>
+	<Ships pool_size="100">
 		<!-- 蓝色飞船 -->
 		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="0" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
 			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_blue_s.png" />
