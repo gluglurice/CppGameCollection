@@ -1,12 +1,81 @@
 ﻿#include "MapManager.h"
 
+#include <random>
+#include <fstream>
+#include <sstream>
+
 #include "Game.h"
+#include "ShipManager.h"
+#include "ItemManager.h"
 
 vector<unique_ptr<CMap>> CMapManager::m_maps;
+vector<vector<vector<int>>> CMapManager::m_obstacles;
 
 CMapManager::CMapManager()
 {
 	InitAssets();
+	InitPool();
+}
+
+int CMapManager::CalculateObstacleTypeIndex(CActor* actor)
+{
+	if (!actor)
+	{
+		return -1;
+	}
+
+	CShip* ship = dynamic_cast<CShip*>(actor);
+	CItem* item = dynamic_cast<CItem*>(actor);
+	if (ship)
+	{
+		return ship->GetShipType();
+	}
+	else if (item)
+	{
+		return item->GetItemType() + CShip::ST_COUNT;
+	}
+	return -1;
+}
+
+void CMapManager::Expand(int new_pool_size, int type_index)
+{
+	if (new_pool_size <= m_pool_sizes[type_index])
+	{
+		return;
+	}
+
+	for (int i = m_pool_sizes[type_index]; i < new_pool_size; i++)
+	{
+		unique_ptr<CActor> actor;
+		if (type_index < CShip::ST_COUNT)
+		{
+			actor = CShipManager::GetInstance()->Create(CVector3D(0, 0, 0), CShip::SC_ENEMY, static_cast<CShip::EShipType>(type_index));
+		}
+		else
+		{
+			actor = CItemManager::GetInstance()->Create(CVector3D(0, 0, 0), static_cast<CItem::EItemType>(type_index - CShip::ST_COUNT));
+		}
+		m_pools[type_index].push_back(move(actor));
+		m_inactive[type_index].push_back(m_pools[type_index].back().get());
+	}
+	m_pool_sizes[type_index] = new_pool_size;
+}
+
+void CMapManager::ExpandAll(int new_pool_size)
+{
+	for (int i = 0; i < m_pool_sizes.size(); i++)
+	{
+		Expand(new_pool_size, i);
+	}
+}
+
+bool CMapManager::CheckShouldDestroy(CActor* actor)
+{
+	if (actor->GetPosition().y >= CGame::GRAPH_HEIGHT)
+	{
+		return true;
+	}
+	return false;
 }
 
 void CMapManager::InitAssets()
@@ -86,6 +155,69 @@ void CMapManager::InitAssets()
 	}
 }
 
+void CMapManager::InitPool()
+{
+	TiXmlDocument xml_doc;
+	if (!xml_doc.LoadFile(GAME_INI_PATH))
+	{
+		cerr << "读取游戏配置文件失败：" << GAME_INI_PATH << endl;
+		return;
+	}
+
+	TiXmlElement* xml_root = xml_doc.RootElement();
+	TiXmlElement* xml_maps = xml_root->FirstChildElement("Maps");
+	TiXmlElement* xml_obstacles = xml_maps->FirstChildElement("Obstacles");
+
+	int pool_size = 0;
+
+	xml_obstacles->QueryIntAttribute("width", &m_obstacle_width);
+	xml_obstacles->QueryIntAttribute("height", &m_obstacle_height);
+	xml_obstacles->QueryIntAttribute("pool_size", &pool_size);
+	string obstacles_path = xml_obstacles->Attribute("src_path");
+
+	ifstream infile(obstacles_path, ios::in);
+	if (!infile)
+	{
+		cerr << "无法打开障碍物配置文件：" << obstacles_path << endl;
+		return;
+	}
+	int type_index = 0;
+	while (!infile.eof())
+	{
+		string line;
+		getline(infile, line);
+		if (line.empty())
+		{
+			type_index++;
+			continue;
+		}
+		if (m_obstacles.size() <= type_index)
+		{
+			m_obstacles.push_back(vector<vector<int>>());
+		}
+		istringstream iss(line);
+		m_obstacles[type_index].push_back(vector<int>());
+		int type;
+		while (iss >> type)
+		{
+			m_obstacles[type_index].back().push_back(type);
+		}
+	}
+
+	int obstacle_type_count = CShip::ST_COUNT + CItem::IT_COUNT;
+	m_pool_sizes = vector<int>(obstacle_type_count, 0);
+	m_pools = vector<vector<unique_ptr<CActor>>>(obstacle_type_count);
+	m_active = vector<list<CActor*>>(obstacle_type_count);
+	m_inactive = vector<list<CActor*>>(obstacle_type_count);
+
+	ExpandAll(pool_size);
+}
+
+bool CMapManager::GetShouldGenerateObstacles()
+{
+	return m_should_generate_obstacles;
+}
+
 vector<unique_ptr<CMap>> CMapManager::GetConcatMap(int level)
 {
 	vector<unique_ptr<CMap>> concat_map;
@@ -110,4 +242,68 @@ vector<unique_ptr<CMap>> CMapManager::GetConcatMap(int level)
 	}
 
 	return concat_map;
+}
+
+void CMapManager::CreateObstacles()
+{
+	int obstacles_type_index = rand() % m_obstacles.size();
+
+	int row = m_obstacles[obstacles_type_index].size();
+	int col = m_obstacles[obstacles_type_index][0].size();
+	for (int i = 0; i < row; ++i)
+	{
+		for (int j = 0; j < col; ++j)
+		{
+			int obstacle_type = m_obstacles[obstacles_type_index][i][j] - 1;
+			if (obstacle_type < 0 || obstacle_type >= CShip::ST_COUNT + CItem::IT_COUNT)
+			{
+				continue;
+			}
+			if (m_inactive[obstacle_type].empty())
+			{
+				Expand(m_pool_sizes[obstacle_type] * 2, obstacle_type);
+			}
+			CActor* actor = m_inactive[obstacle_type].back();
+			actor->SetPosition(CVector3D(static_cast<float>(j * m_obstacle_width), static_cast<float>((i - row) * m_obstacle_height), 0.0f) + actor->GetCenter());
+			m_active[obstacle_type].push_back(actor);
+			m_inactive[obstacle_type].pop_back();
+		}
+	}
+}
+
+void CMapManager::Update()
+{
+	bool should_generate_obstacles = true;
+	for (int i = 0; i < m_pool_sizes.size(); i++)
+	{
+		for (auto it = m_active[i].begin(); it != m_active[i].end(); )
+		{
+			if (CheckShouldDestroy(*it))
+			{
+				int type = CalculateObstacleTypeIndex(*it);
+				m_inactive[type].push_back(*it);
+				it = m_active[type].erase(it);
+				continue;
+			}
+			(*it)->Move(CVector3D(0, (*it)->GetVelocity(), 0));
+			(*it)->Update();
+			if (should_generate_obstacles && (*it)->GetPosition().y - (*it)->GetCenter().y <= 0)
+			{
+				should_generate_obstacles = false;
+			}
+			it++;
+		}
+	}
+	m_should_generate_obstacles = should_generate_obstacles;
+}
+
+void CMapManager::DrawObstacles()
+{
+	for (int i = 0; i < m_pool_sizes.size(); i++)
+	{
+		for (auto it = m_active[i].begin(); it != m_active[i].end(); it++)
+		{
+			(*it)->Draw();
+		}
+	}
 }

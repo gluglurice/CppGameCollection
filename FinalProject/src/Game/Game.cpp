@@ -120,8 +120,13 @@ void CGame::Update()
 
 	if (clock() - m_tick_update > ONE_SEC / CGame::FPS)
 	{
+		if (CMapManager::GetInstance()->GetShouldGenerateObstacles())
+		{
+			CMapManager::GetInstance()->CreateObstacles();
+		}
 		m_ship->Update();
 		CBulletManager::GetInstance()->Update();
+		CMapManager::GetInstance()->Update();
 		for (auto& map : m_concat_map)
 		{
 			map->Move(CVector3D(0, m_concat_map[0]->GetVelocity(), 0));
@@ -138,9 +143,10 @@ void CGame::Draw()
 	{
 		map->Draw();
 	}
-	CUI::GetInstance()->DrawScore(0, 0);
+	CMapManager::GetInstance()->DrawObstacles();
 	m_ship->Draw();
 	CBulletManager::GetInstance()->Draw();
+	CUI::GetInstance()->DrawScore(0, 0);
 	CGraphic::GetInstance()->EndDraw();
 }
 

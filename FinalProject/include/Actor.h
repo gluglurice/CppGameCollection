@@ -28,7 +28,9 @@ public:
 	CActor(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int width, int height, float velocity, const SpritesMap& sprites, int cur_sprite);
 	
 	virtual void Move(const CVector3D& offset);
+
 	virtual void Update();
 	virtual void Draw();
+
 	virtual void Destroy();
 };

@@ -165,7 +165,6 @@ void CBulletManager::Create(const CVector3D& position, CBullet::EBulletFrom bull
 	CBullet* bullet = m_inactive[static_cast<int>(bullet_type)].back();
 	bullet->SetPosition(position);
 	bullet->SetBulletFrom(bullet_from);
-	bullet->SetBulletType(bullet_type);
 
 	m_active[static_cast<int>(bullet_type)].push_back(bullet);
 	m_inactive[static_cast<int>(bullet_type)].pop_back();
@@ -184,6 +183,7 @@ void CBulletManager::Update()
 				continue;
 			}
 			(*it)->Move(CVector3D(0, -(*it)->GetVelocity(), 0));
+			(*it)->Update();
 			it++;
 		}
 	}

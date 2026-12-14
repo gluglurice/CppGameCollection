@@ -12,12 +12,13 @@
 	</FX>
 	
 	<Maps>
-		<Map width="480" height="1120" scale="1.0" velocity="1.0">
+		<Map width="480" height="1120" scale="1.0" velocity="0.6">
 			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/bg/level_1.png" />
 		</Map>
+		<Obstacles width="32" height="32" pool_size="100" src_path="config/obstacles.txt" />
 	</Maps>
 	
-	<Ships pool_size="100">
+	<Ships>
 		<!-- 蓝色飞船 -->
 		<Ship width="32" height="32" scale="1.0" velocity="1.0" type="0" max_hp="1" max_mp="3" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
 			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_blue_s.png" />
@@ -95,6 +96,15 @@
 			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_yellow_l_gray.png" />
 		</Ship>
 	</Ships>
+
+	<Items>
+		<Item width="16" height="16" scale="1.0" velocity="1.0" type="0">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/item/power.png" />
+		</Item>
+		<Item width="16" height="16" scale="1.0" velocity="1.0" type="1">
+			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/item/shield.png" />
+		</Item>
+	</Items>
 	
 	<Bullets pool_size="100">
 		<Bullet width="16" height="16" scale="1.0" velocity="5.0" type="0">
@@ -107,13 +117,4 @@
 			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/bullet/bullet_triple.png" />
 		</Bullet>
 	</Bullets>
-
-	<Items>
-		<Item width="16" height="16" scale="1.0" velocity="1.0" type="0">
-			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/item/power.png" />
-		</Item>
-		<Item width="16" height="16" scale="1.0" velocity="1.0" type="1">
-			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/item/shield.png" />
-		</Item>
-	</Items>
 </game>

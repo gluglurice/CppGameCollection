@@ -102,11 +102,20 @@ void CShipManager::InitAssets()
 unique_ptr<CShip> CShipManager::Create(const CVector3D& position, CShip::EShipCamp ship_camp, CShip::EShipType ship_type)
 {
 	CShip* ship = m_ship_map[ship_type].get();
-	CActor::SpritesMap new_sprites;
 
+	CActor::SpritesMap new_sprites;
 	for (auto& pair : ship->GetSprites())
 	{
 		new_sprites[pair.first] = make_unique<CSprite>(pair.second->GetImg(), pair.second->GetRowNum(), pair.second->GetColNum(), pair.second->GetCenter(), pair.second->GetPosition(), pair.second->GetRotation(), pair.second->GetScale(), pair.second->GetDirection(), pair.second->GetReadMode(), pair.second->GetPlayRow(), pair.second->GetPlayCol(), pair.second->GetFrameTerminal(), pair.second->GetCycleTerminal());
+	}
+
+	if (ship_camp == CShip::SC_ENEMY)
+	{
+		ship->SetRotation(CVector3D(0.0f, 0.0f, PI));
+		for (auto& pair : new_sprites)
+		{
+			pair.second->SetRotation(CVector3D(0.0f, 0.0f, PI));
+		}
 	}
 
 	return make_unique<CShip>(ship->GetCenter(), position, ship->GetRotation(), ship->GetScale(), ship->GetWidth(), ship->GetHeight(), ship->GetVelocity(), new_sprites, 0, ship_camp, ship_type, ship->GetMaxHP(), ship->GetMaxHP(), ship->GetMaxMP(), ship->GetMaxMP(), ship->GetAtk(), ship->GetFiringRate(), ship->GetDef(), ship->GetShield(), ship->GetBulletType());

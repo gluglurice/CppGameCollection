@@ -96,4 +96,7 @@
   <ItemGroup>
     <Xml Include="config\game_ini.xml" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="config\obstacles.txt" />
+  </ItemGroup>
 </Project>

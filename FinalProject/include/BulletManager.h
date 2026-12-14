@@ -9,6 +9,7 @@ class CBulletManager : public CSingleton<CBulletManager>
 protected:
 	static map<CBullet::EBulletType, unique_ptr<CBullet>> m_bullet_map;
 
+	/* 子弹对象池 */
 	vector<int> m_pool_sizes;
 	vector<vector<unique_ptr<CBullet>>> m_pools;
 	vector<list<CBullet*>> m_active;

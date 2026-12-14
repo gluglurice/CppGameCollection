@@ -179,6 +179,9 @@
       <Project>{dff0af0e-ccc3-4924-ac37-37ca07ae1a2a}</Project>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="config\obstacles.txt" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
