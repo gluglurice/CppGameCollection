@@ -12,5 +12,5 @@ CFX::CFX()
 		return;
 	}
 	TiXmlElement* xml_root = xml_doc.RootElement();
-	TiXmlElement* xml_ui = xml_root->FirstChildElement("fx");
+	TiXmlElement* xml_ui = xml_root->FirstChildElement("FX");
 }

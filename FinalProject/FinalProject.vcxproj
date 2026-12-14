@@ -144,6 +144,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="src\Actor\BulletManager.cpp" />
+    <ClCompile Include="src\Actor\ItemManager.cpp" />
     <ClCompile Include="src\Actor\ShipManager.cpp" />
     <ClCompile Include="src\Actor\Bullet.cpp" />
     <ClCompile Include="src\Actor\Actor.cpp" />
@@ -158,6 +159,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\BulletManager.h" />
+    <ClInclude Include="include\ItemManager.h" />
     <ClInclude Include="include\MapManager.h" />
     <ClInclude Include="include\ShipManager.h" />
     <ClInclude Include="include\Bullet.h" />

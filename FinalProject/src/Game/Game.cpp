@@ -1,6 +1,7 @@
 ﻿#include "Game.h"
 
 #include "UI.h"
+#include "FX.h"
 #include "Map.h"
 #include "MapManager.h"
 #include "Ship.h"
@@ -8,6 +9,7 @@
 #include "Bullet.h"
 #include "BulletManager.h"
 #include "Item.h"
+#include "ItemManager.h"
 
 int CGame::GRAPH_WIDTH;
 int CGame::GRAPH_HEIGHT;
@@ -71,8 +73,8 @@ CGame::CGame()
 	/* 初始化关卡和角色 */
 	m_is_game_quit = false;
 	level = 0;
-	m_ship = CShipManager::GetInstance()->CreateShip(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT * 0.9f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_L);
 	m_concat_map = CMapManager::GetInstance()->GetConcatMap(level);
+	m_ship = CShipManager::GetInstance()->Create(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT * 0.9f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_L);
 }
 
 void CGame::CheckMessage()

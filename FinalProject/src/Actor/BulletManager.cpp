@@ -66,9 +66,9 @@ void CBulletManager::InitAssets()
 	{
 		int width;
 		int height;
-		CBullet::EBulletType type;
 		float scale;
 		float velocity;
+		CBullet::EBulletType type;
 
 		xml_bullet->QueryIntAttribute("width", &width);
 		xml_bullet->QueryIntAttribute("height", &height);

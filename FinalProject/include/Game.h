@@ -2,8 +2,9 @@
 
 #include <Graphic.h>
 
-#include "Ship.h"
 #include "Map.h"
+#include "Ship.h"
+#include "Item.h"
 
 #define GAME_INI_PATH "config/game_ini.xml"
 #define PI 3.1415926f
