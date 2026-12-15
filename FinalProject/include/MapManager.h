@@ -27,7 +27,7 @@ protected:
 	void ExpandAll(int new_pool_size);
 
 	bool CheckOutOfBoundary(CActor* actor);
-	bool DetectAndHandleCollision(CActor* actor_item, CActor* actor_ship);
+	void DetectAndHandleCollision(CActor* actor, CActor* other);
 
 public:
 	void InitAssets();

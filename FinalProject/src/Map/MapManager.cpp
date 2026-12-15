@@ -60,24 +60,22 @@ bool CMapManager::CheckOutOfBoundary(CActor* actor)
 	return false;
 }
 
-bool CMapManager::DetectAndHandleCollision(CActor* actor_item, CActor* actor_ship)
+void CMapManager::DetectAndHandleCollision(CActor* actor, CActor* other)
 {
-	if (!actor_item->DetectCollision(actor_ship))
+	if (!actor->DetectCollision(other))
 	{
-		return false;
+		return;
 	}
-	if (dynamic_cast<CShip*>(actor_ship) && dynamic_cast<CItem*>(actor_item))
+	if (dynamic_cast<CShip*>(other) && dynamic_cast<CItem*>(actor))
 	{
-		CShip* ship = dynamic_cast<CShip*>(actor_ship);
-		CItem* item = dynamic_cast<CItem*>(actor_item);
+		CShip* ship = dynamic_cast<CShip*>(other);
+		CItem* item = dynamic_cast<CItem*>(actor);
 		if (ship->GetShipCamp() == CShip::SC_PLAYER)
 		{
 			ship->TakeItem(item);
 			item->SetHP(0);
-			return true;
 		}
 	}
-	return false;
 }
 
 void CMapManager::InitAssets()

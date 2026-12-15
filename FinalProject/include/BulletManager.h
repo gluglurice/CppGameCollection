@@ -21,7 +21,7 @@ protected:
 	void ExpandAll(int new_pool_size);
 
 	bool CheckOutOfBoundary(CBullet* bullet);
-	bool DetectAndHandleCollision(CBullet* bullet, CActor* other);
+	void DetectAndHandleCollision(CBullet* bullet, CActor* other);
 
 public:
 	void InitAssets();

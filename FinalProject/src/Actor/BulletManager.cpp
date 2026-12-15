@@ -49,11 +49,11 @@ bool CBulletManager::CheckOutOfBoundary(CBullet* bullet)
 		|| bullet->GetPosition().y <= 0 || bullet->GetPosition().y >= CGame::GRAPH_HEIGHT;
 }
 
-bool CBulletManager::DetectAndHandleCollision(CBullet* bullet, CActor* other)
+void CBulletManager::DetectAndHandleCollision(CBullet* bullet, CActor* other)
 {
 	if (!bullet->DetectCollision(other))
 	{
-		return false;
+		return;
 	}
 	if (dynamic_cast<CShip*>(other) && bullet->GetBulletFrom() == CBullet::BF_PLAYER)
 	{
@@ -61,19 +61,18 @@ bool CBulletManager::DetectAndHandleCollision(CBullet* bullet, CActor* other)
 		if (ship->GetShipCamp() == CShip::SC_ENEMY)
 		{
 			ship->TakeDamage(bullet->GetAtk());
-			return true;
+			bullet->SetHP(0);
 		}
 	}
-	if (dynamic_cast<CShip*>(other) && bullet->GetBulletFrom() == CBullet::BF_ENEMY)
+	else if (dynamic_cast<CShip*>(other) && bullet->GetBulletFrom() == CBullet::BF_ENEMY)
 	{
 		CShip* ship = dynamic_cast<CShip*>(other);
 		if (ship->GetShipCamp() == CShip::SC_PLAYER)
 		{
 			ship->TakeDamage(bullet->GetAtk());
-			return true;
+			bullet->SetHP(0);
 		}
 	}
-	return false;
 }
 
 void CBulletManager::InitAssets()
@@ -193,6 +192,7 @@ void CBulletManager::Create(const CVector3D& position, CBullet::EBulletFrom bull
 	bullet->SetBulletFrom(bullet_from);
 	bullet->SetBulletType(bullet_type);
 	bullet->SetAtk(atk);
+	bullet->SetHP(bullet->GetMaxHP());
 
 	m_active[static_cast<int>(bullet_type)].push_back(bullet);
 	m_inactive[static_cast<int>(bullet_type)].pop_back();
@@ -211,32 +211,21 @@ void CBulletManager::Update()
 				continue;
 			}
 
-			bool collision_detected = false;
+			if ((*it)->GetHP() <= 0)
+			{
+				m_inactive[i].push_back(*it);
+				(*it)->Destroy();
+				it = m_active[i].erase(it);
+				continue;
+			}
+
 			vector<list<CActor*>> active_obstacles = CMapManager::GetInstance()->GetActiveObstacles();
 			for (int j = 0; j < active_obstacles.size(); j++)
 			{
 				for (auto obstacle_it = active_obstacles[j].begin(); obstacle_it != active_obstacles[j].end(); obstacle_it++)
 				{
-					collision_detected = DetectAndHandleCollision(*it, *obstacle_it);
-					if (collision_detected)
-					{
-						m_inactive[static_cast<int>((*it)->GetBulletType())].push_back(*it);
-
-						CSFXManager::GetInstance()->Play(CSFXManager::SFXT_HIT, false);
-						CVFXManager::GetInstance()->Create((*it)->GetPosition(), CVFX::VFXT_HIT, 0.0f);
-
-						it = m_active[static_cast<int>((*it)->GetBulletType())].erase(it);
-						break;
-					}
+					DetectAndHandleCollision(*it, *obstacle_it);
 				}
-				if (collision_detected)
-				{
-					break;
-				}
-			}
-			if (collision_detected)
-			{
-				continue;
 			}
 
 			(*it)->Move(CVector3D(0, -(*it)->GetVelocity(), 0));
