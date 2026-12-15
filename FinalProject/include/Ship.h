@@ -3,6 +3,7 @@
 #include "Actor.h"
 
 class CBullet;
+class CItem;
 
 class CShip : public CActor
 {
@@ -53,8 +54,6 @@ public:
 
 GET_SET_FUN_DECLAR(EShipCamp, m_ship_camp, ShipCamp)
 GET_SET_FUN_DECLAR(EShipType, m_ship_type, ShipType)
-GET_SET_FUN_DECLAR(int, m_hp, HP)
-GET_SET_FUN_DECLAR(int, m_max_hp, MaxHP)
 GET_SET_FUN_DECLAR(int, m_mp, MP)
 GET_SET_FUN_DECLAR(int, m_max_mp, MaxMP)
 GET_SET_FUN_DECLAR(int, m_atk, Atk)
@@ -65,14 +64,11 @@ GET_SET_FUN_DECLAR(EBulletType, m_bullet_type, BulletType)
 
 public:
 	CShip();
-	CShip(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int width, int height, float velocity, const CActor::SpritesMap& sprites, int cur_sprite, EShipCamp ship_camp, EShipType ship_type, int hp, int max_hp, int mp, int max_mp, int atk, float firing_rate, int def, int shield, EBulletType bullet_type);
+	CShip(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int width, int height, float velocity, int hp, int max_hp, const CActor::SpritesMap& sprites, int cur_sprite, EShipCamp ship_camp, EShipType ship_type, int mp, int max_mp, int atk, float firing_rate, int def, int shield, EBulletType bullet_type);
 
 	void Move(const CVector3D& offset) override;
 	void Shoot();
 	void Skill();
-
-	void Update() override;
-	void Draw() override;
-
-	void Destroy() override;
+	void TakeDamage(int damage);
+	void TakeItem(CItem* item);
 };

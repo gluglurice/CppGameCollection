@@ -20,13 +20,14 @@ protected:
 	void Expand(int new_pool_size, CBullet::EBulletType bullet_type);
 	void ExpandAll(int new_pool_size);
 
-	bool CheckShouldDestroy(CBullet* bullet);
+	bool CheckOutOfBoundary(CBullet* bullet);
+	bool DetectAndHandleCollision(CBullet* bullet, CActor* other);
 
 public:
 	void InitAssets();
 	void InitPool();
 
-	void Create(const CVector3D& position, CBullet::EBulletFrom bullet_from, CBullet::EBulletType bullet_type);
+	void Create(const CVector3D& position, CBullet::EBulletFrom bullet_from, CBullet::EBulletType bullet_type, int atk);
 
 	void Update();
 	void Draw();

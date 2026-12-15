@@ -17,6 +17,8 @@ GET_SET_FUN_DECLAR(CVector3D, m_scale, Scale)
 GET_SET_FUN_DECLAR(int, m_width, Width)
 GET_SET_FUN_DECLAR(int, m_height, Height)
 GET_SET_FUN_DECLAR(float, m_velocity, Velocity)
+GET_SET_FUN_DECLAR(int, m_hp, HP)
+GET_SET_FUN_DECLAR(int, m_max_hp, MaxHP)
 protected:
 	SpritesMap m_sprites;
 public:
@@ -25,10 +27,12 @@ GET_SET_FUN_DECLAR(int, m_cur_sprite, CurSprite)
 
 public:
 	CActor();
-	CActor(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int width, int height, float velocity, const SpritesMap& sprites, int cur_sprite);
+	CActor(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int width, int height, float velocity, int hp, int max_hp, const SpritesMap& sprites, int cur_sprite);
 	
 	virtual void Move(const CVector3D& offset);
+	virtual bool DetectCollision(CActor* other);
 
+	virtual void UpdateState(int state);
 	virtual void Update();
 	virtual void Draw();
 

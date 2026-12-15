@@ -15,6 +15,7 @@ protected:
 	int m_obstacle_height;
 
 	/* 障碍物对象池 */
+	/* 对象池 vector 排列规则：Ship * ST_COUNT、Item * IT_COUNT */
 	vector<int> m_pool_sizes;
 	vector<vector<unique_ptr<CActor>>> m_pools;
 	vector<list<CActor*>> m_active;
@@ -22,22 +23,22 @@ protected:
 
 	CMapManager();
 
-	/* 对象池 vector 排列规则：Ship * ST_COUNT、Item * IT_COUNT */
-	int CalculateObstacleTypeIndex(CActor* actor);
-
 	void Expand(int new_pool_size, int type_index);
 	void ExpandAll(int new_pool_size);
 
-	bool CheckShouldDestroy(CActor* actor);
+	bool CheckOutOfBoundary(CActor* actor);
+	bool DetectAndHandleCollision(CActor* actor_item, CActor* actor_ship);
 
 public:
 	void InitAssets();
 	void InitPool();
 
-	bool GetShouldGenerateObstacles();
 	vector<unique_ptr<CMap>> GetConcatMap(int level);
 	void CreateObstacles();
 
 	void Update();
 	void DrawObstacles();
+
+	bool GetShouldGenerateObstacles();
+	vector<list<CActor*>> GetActiveObstacles();
 };

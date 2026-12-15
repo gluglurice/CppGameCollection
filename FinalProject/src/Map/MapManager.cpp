@@ -7,6 +7,8 @@
 #include "Game.h"
 #include "ShipManager.h"
 #include "ItemManager.h"
+#include "SFXManager.h"
+#include "VFXManager.h"
 
 vector<unique_ptr<CMap>> CMapManager::m_maps;
 vector<vector<vector<int>>> CMapManager::m_obstacles;
@@ -15,26 +17,6 @@ CMapManager::CMapManager()
 {
 	InitAssets();
 	InitPool();
-}
-
-int CMapManager::CalculateObstacleTypeIndex(CActor* actor)
-{
-	if (!actor)
-	{
-		return -1;
-	}
-
-	CShip* ship = dynamic_cast<CShip*>(actor);
-	CItem* item = dynamic_cast<CItem*>(actor);
-	if (ship)
-	{
-		return ship->GetShipType();
-	}
-	else if (item)
-	{
-		return item->GetItemType() + CShip::ST_COUNT;
-	}
-	return -1;
 }
 
 void CMapManager::Expand(int new_pool_size, int type_index)
@@ -69,11 +51,31 @@ void CMapManager::ExpandAll(int new_pool_size)
 	}
 }
 
-bool CMapManager::CheckShouldDestroy(CActor* actor)
+bool CMapManager::CheckOutOfBoundary(CActor* actor)
 {
 	if (actor->GetPosition().y >= CGame::GRAPH_HEIGHT)
 	{
 		return true;
+	}
+	return false;
+}
+
+bool CMapManager::DetectAndHandleCollision(CActor* actor_item, CActor* actor_ship)
+{
+	if (!actor_item->DetectCollision(actor_ship))
+	{
+		return false;
+	}
+	if (dynamic_cast<CShip*>(actor_ship) && dynamic_cast<CItem*>(actor_item))
+	{
+		CShip* ship = dynamic_cast<CShip*>(actor_ship);
+		CItem* item = dynamic_cast<CItem*>(actor_item);
+		if (ship->GetShipCamp() == CShip::SC_PLAYER)
+		{
+			ship->TakeItem(item);
+			item->SetHP(0);
+			return true;
+		}
 	}
 	return false;
 }
@@ -150,7 +152,7 @@ void CMapManager::InitAssets()
 			int sprite_index = sprite_state;
 			sprites_map[sprite_index] = make_unique<CSprite>(img, row_num, col_num, center, position, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
 		}
-		m_maps.push_back(make_unique<CMap>(center, position, rotation, scale_vec, width, height, velocity, sprites_map, 0));
+		m_maps.push_back(make_unique<CMap>(center, position, rotation, scale_vec, width, height, velocity, 1, 1, sprites_map, 0));
 		level++;
 	}
 }
@@ -218,6 +220,11 @@ bool CMapManager::GetShouldGenerateObstacles()
 	return m_should_generate_obstacles;
 }
 
+vector<list<CActor*>> CMapManager::GetActiveObstacles()
+{
+	return m_active;
+}
+
 vector<unique_ptr<CMap>> CMapManager::GetConcatMap(int level)
 {
 	vector<unique_ptr<CMap>> concat_map;
@@ -237,7 +244,7 @@ vector<unique_ptr<CMap>> CMapManager::GetConcatMap(int level)
 	int cycle_count = 1 + (CGame::GRAPH_HEIGHT > map->GetHeight() ? CGame::GRAPH_HEIGHT / map->GetHeight() : 1);
 	for (int i = 0; i < cycle_count; ++i)
 	{
-		concat_map.push_back(make_unique<CMap>(map->GetCenter(), map->GetPosition(), map->GetRotation(), map->GetScale(), map->GetWidth(), map->GetHeight(), map->GetVelocity(), new_sprites, map->GetCurSprite()));
+		concat_map.push_back(make_unique<CMap>(map->GetCenter(), map->GetPosition(), map->GetRotation(), map->GetScale(), map->GetWidth(), map->GetHeight(), map->GetVelocity(), map->GetHP(), map->GetMaxHP(), new_sprites, map->GetCurSprite()));
 		concat_map[i]->SetPosition(CVector3D(0.0f, static_cast<float>(-i * map->GetHeight()), 0.0f));
 	}
 
@@ -248,8 +255,8 @@ void CMapManager::CreateObstacles()
 {
 	int obstacles_type_index = rand() % m_obstacles.size();
 
-	int row = m_obstacles[obstacles_type_index].size();
-	int col = m_obstacles[obstacles_type_index][0].size();
+	int row = static_cast<int>(m_obstacles[obstacles_type_index].size());
+	int col = static_cast<int>(m_obstacles[obstacles_type_index][0].size());
 	for (int i = 0; i < row; ++i)
 	{
 		for (int j = 0; j < col; ++j)
@@ -265,6 +272,8 @@ void CMapManager::CreateObstacles()
 			}
 			CActor* actor = m_inactive[obstacle_type].back();
 			actor->SetPosition(CVector3D(static_cast<float>(j * m_obstacle_width), static_cast<float>((i - row) * m_obstacle_height), 0.0f) + actor->GetCenter());
+			actor->SetHP(actor->GetMaxHP());
+			actor->UpdateState(0);
 			m_active[obstacle_type].push_back(actor);
 			m_inactive[obstacle_type].pop_back();
 		}
@@ -278,19 +287,48 @@ void CMapManager::Update()
 	{
 		for (auto it = m_active[i].begin(); it != m_active[i].end(); )
 		{
-			if (CheckShouldDestroy(*it))
+			if (CheckOutOfBoundary(*it))
 			{
-				int type = CalculateObstacleTypeIndex(*it);
-				m_inactive[type].push_back(*it);
-				it = m_active[type].erase(it);
+				m_inactive[i].push_back(*it);
+				it = m_active[i].erase(it);
 				continue;
 			}
+
+			if ((*it)->GetHP() <= 0)
+			{
+				m_inactive[i].push_back(*it);
+
+				if (dynamic_cast<CShip*>(*it))
+				{
+					CSFXManager::GetInstance()->Play(CSFXManager::SFXT_EXPLODE, false);
+					CVFXManager::GetInstance()->Create((*it)->GetPosition(), CVFX::VFXT_EXPLODE, (*it)->GetVelocity());
+				}
+				else if (dynamic_cast<CItem*>(*it))
+				{
+					CItem* item = dynamic_cast<CItem*>(*it);
+					switch (item->GetItemType())
+					{
+					case CItem::IT_POWER:
+						CSFXManager::GetInstance()->Play(CSFXManager::SFXT_COLLECT_POWER, false);
+						break;
+					case CItem::IT_SHIELD:
+						CSFXManager::GetInstance()->Play(CSFXManager::SFXT_COLLECT_SHIELD, false);
+						break;
+					}
+				}
+
+				it = m_active[i].erase(it);
+				continue;
+			}
+
 			(*it)->Move(CVector3D(0, (*it)->GetVelocity(), 0));
 			(*it)->Update();
+
 			if (should_generate_obstacles && (*it)->GetPosition().y - (*it)->GetCenter().y <= 0)
 			{
 				should_generate_obstacles = false;
 			}
+
 			it++;
 		}
 	}

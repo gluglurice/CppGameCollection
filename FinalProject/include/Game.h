@@ -29,7 +29,8 @@ protected:
 
 	MSG m_msg;
 	bool m_is_game_quit;
-	int level;
+	int m_level;
+	int m_score;
 	vector<unique_ptr<CMap>> m_concat_map;
 	unique_ptr<CShip> m_ship;
 
@@ -38,7 +39,11 @@ protected:
 public:
 	void CheckMessage();
 	void ListenShipMoveEvent();
+
 	void Update();
 	void Draw();
+
+	void Destroy();
+
 	int WinRun(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPSTR lpCmdLine, _In_ int nShowCmd);
 };

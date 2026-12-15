@@ -1,6 +1,9 @@
 ﻿#include "BulletManager.h"
 
 #include "Game.h"
+#include "MapManager.h"
+#include "SFXManager.h"
+#include "VFXManager.h"
 
 map<CBullet::EBulletType, unique_ptr<CBullet>> CBulletManager::m_bullet_map;
 
@@ -26,7 +29,7 @@ void CBulletManager::Expand(int new_pool_size, CBullet::EBulletType bullet_type)
 		{
 			new_sprites[pair.first] = make_unique<CSprite>(pair.second->GetImg(), pair.second->GetRowNum(), pair.second->GetColNum(), pair.second->GetCenter(), pair.second->GetPosition(), pair.second->GetRotation(), pair.second->GetScale(), pair.second->GetDirection(), pair.second->GetReadMode(), pair.second->GetPlayRow(), pair.second->GetPlayCol(), pair.second->GetFrameTerminal(), pair.second->GetCycleTerminal());
 		}
-		m_pools[bullet_type_index].push_back(make_unique<CBullet>(bullet->GetCenter(), bullet->GetPosition(), bullet->GetRotation(), bullet->GetScale(), bullet->GetWidth(), bullet->GetHeight(), bullet->GetVelocity(), new_sprites, 0, CBullet::BF_PLAYER, bullet_type));
+		m_pools[bullet_type_index].push_back(make_unique<CBullet>(bullet->GetCenter(), bullet->GetPosition(), bullet->GetRotation(), bullet->GetScale(), bullet->GetWidth(), bullet->GetHeight(), bullet->GetVelocity(), bullet->GetHP(), bullet->GetMaxHP(), new_sprites, 0, CBullet::BF_PLAYER, bullet_type, bullet->GetAtk()));
 		m_inactive[bullet_type_index].push_back(m_pools[bullet_type_index].back().get());
 	}
 	m_pool_sizes[static_cast<int>(bullet_type)] = new_pool_size;
@@ -40,12 +43,35 @@ void CBulletManager::ExpandAll(int new_pool_size)
 	}
 }
 
-bool CBulletManager::CheckShouldDestroy(CBullet* bullet)
+bool CBulletManager::CheckOutOfBoundary(CBullet* bullet)
 {
-	if (bullet->GetPosition().x <= 0 || bullet->GetPosition().x >= CGame::GRAPH_WIDTH
-		|| bullet->GetPosition().y <= 0 || bullet->GetPosition().y >= CGame::GRAPH_HEIGHT)
+	return bullet->GetPosition().x <= 0 || bullet->GetPosition().x >= CGame::GRAPH_WIDTH
+		|| bullet->GetPosition().y <= 0 || bullet->GetPosition().y >= CGame::GRAPH_HEIGHT;
+}
+
+bool CBulletManager::DetectAndHandleCollision(CBullet* bullet, CActor* other)
+{
+	if (!bullet->DetectCollision(other))
 	{
-		return true;
+		return false;
+	}
+	if (dynamic_cast<CShip*>(other) && bullet->GetBulletFrom() == CBullet::BF_PLAYER)
+	{
+		CShip* ship = dynamic_cast<CShip*>(other);
+		if (ship->GetShipCamp() == CShip::SC_ENEMY)
+		{
+			ship->TakeDamage(bullet->GetAtk());
+			return true;
+		}
+	}
+	if (dynamic_cast<CShip*>(other) && bullet->GetBulletFrom() == CBullet::BF_ENEMY)
+	{
+		CShip* ship = dynamic_cast<CShip*>(other);
+		if (ship->GetShipCamp() == CShip::SC_PLAYER)
+		{
+			ship->TakeDamage(bullet->GetAtk());
+			return true;
+		}
 	}
 	return false;
 }
@@ -123,7 +149,7 @@ void CBulletManager::InitAssets()
 			int sprite_index = sprite_state;
 			sprites_map[sprite_index] = make_unique<CSprite>(img, row_num, col_num, center, position, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
 		}
-		m_bullet_map[type] = make_unique<CBullet>(center, position, rotation, scale_vec, width, height, velocity, sprites_map, 0, CBullet::BF_PLAYER, type);
+		m_bullet_map[type] = make_unique<CBullet>(center, position, rotation, scale_vec, width, height, velocity, 1, 1, sprites_map, 0, CBullet::BF_PLAYER, type, 1);
 	}
 }
 
@@ -150,7 +176,7 @@ void CBulletManager::InitPool()
 	ExpandAll(pool_size);
 }
 
-void CBulletManager::Create(const CVector3D& position, CBullet::EBulletFrom bullet_from, CBullet::EBulletType bullet_type)
+void CBulletManager::Create(const CVector3D& position, CBullet::EBulletFrom bullet_from, CBullet::EBulletType bullet_type, int atk)
 {
 	if (position.x <= 0 || position.x >= CGame::GRAPH_WIDTH || position.y <= 0 || position.y >= CGame::GRAPH_HEIGHT)
 	{
@@ -165,6 +191,8 @@ void CBulletManager::Create(const CVector3D& position, CBullet::EBulletFrom bull
 	CBullet* bullet = m_inactive[static_cast<int>(bullet_type)].back();
 	bullet->SetPosition(position);
 	bullet->SetBulletFrom(bullet_from);
+	bullet->SetBulletType(bullet_type);
+	bullet->SetAtk(atk);
 
 	m_active[static_cast<int>(bullet_type)].push_back(bullet);
 	m_inactive[static_cast<int>(bullet_type)].pop_back();
@@ -176,12 +204,41 @@ void CBulletManager::Update()
 	{
 		for (auto it = m_active[i].begin(); it != m_active[i].end(); )
 		{
-			if (CheckShouldDestroy(*it))
+			if (CheckOutOfBoundary(*it))
 			{
 				m_inactive[static_cast<int>((*it)->GetBulletType())].push_back(*it);
 				it = m_active[static_cast<int>((*it)->GetBulletType())].erase(it);
 				continue;
 			}
+
+			bool collision_detected = false;
+			vector<list<CActor*>> active_obstacles = CMapManager::GetInstance()->GetActiveObstacles();
+			for (int j = 0; j < active_obstacles.size(); j++)
+			{
+				for (auto obstacle_it = active_obstacles[j].begin(); obstacle_it != active_obstacles[j].end(); obstacle_it++)
+				{
+					collision_detected = DetectAndHandleCollision(*it, *obstacle_it);
+					if (collision_detected)
+					{
+						m_inactive[static_cast<int>((*it)->GetBulletType())].push_back(*it);
+
+						CSFXManager::GetInstance()->Play(CSFXManager::SFXT_HIT, false);
+						CVFXManager::GetInstance()->Create((*it)->GetPosition(), CVFX::VFXT_HIT, 0.0f);
+
+						it = m_active[static_cast<int>((*it)->GetBulletType())].erase(it);
+						break;
+					}
+				}
+				if (collision_detected)
+				{
+					break;
+				}
+			}
+			if (collision_detected)
+			{
+				continue;
+			}
+
 			(*it)->Move(CVector3D(0, -(*it)->GetVelocity(), 0));
 			(*it)->Update();
 			it++;

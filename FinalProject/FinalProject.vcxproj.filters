@@ -33,10 +33,10 @@
     <ClCompile Include="src\Game\Game.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="src\UI\UI.cpp">
+    <ClCompile Include="src\UI\UIManager.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="src\FX\FX.cpp">
+    <ClCompile Include="src\FX\SFXManager.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="src\Map\Map.cpp">
@@ -52,6 +52,12 @@
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="src\Actor\ItemManager.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\FX\VFX.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="src\FX\VFXManager.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
@@ -71,10 +77,10 @@
     <ClInclude Include="include\Game.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="include\UI.h">
+    <ClInclude Include="include\UIManager.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="include\FX.h">
+    <ClInclude Include="include\SFXManager.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="include\Map.h">
@@ -90,6 +96,12 @@
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="include\ItemManager.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\VFX.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="include\VFXManager.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>

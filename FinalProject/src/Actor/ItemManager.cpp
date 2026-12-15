@@ -81,7 +81,7 @@ void CItemManager::InitAssets()
 			int sprite_index = sprite_state;
 			sprites_map[sprite_index] = make_unique<CSprite>(img, row_num, col_num, center, position, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
 		}
-		m_item_map[type] = make_unique<CItem>(center, position, rotation, scale_vec, width, height, velocity, sprites_map, 0, type);
+		m_item_map[type] = make_unique<CItem>(center, position, rotation, scale_vec, width, height, velocity, 1, 1, sprites_map, 0, type);
 	}
 }
 
@@ -95,5 +95,5 @@ unique_ptr<CItem> CItemManager::Create(const CVector3D& position, CItem::EItemTy
 		new_sprites[pair.first] = make_unique<CSprite>(pair.second->GetImg(), pair.second->GetRowNum(), pair.second->GetColNum(), pair.second->GetCenter(), pair.second->GetPosition(), pair.second->GetRotation(), pair.second->GetScale(), pair.second->GetDirection(), pair.second->GetReadMode(), pair.second->GetPlayRow(), pair.second->GetPlayCol(), pair.second->GetFrameTerminal(), pair.second->GetCycleTerminal());
 	}
 
-	return make_unique<CItem>(item->GetCenter(), position, item->GetRotation(), item->GetScale(), item->GetWidth(), item->GetHeight(), item->GetVelocity(), new_sprites, 0, item_type);
+	return make_unique<CItem>(item->GetCenter(), position, item->GetRotation(), item->GetScale(), item->GetWidth(), item->GetHeight(), item->GetVelocity(), item->GetHP(), item->GetMaxHP(), new_sprites, 0, item_type);
 }

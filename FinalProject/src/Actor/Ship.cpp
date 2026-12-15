@@ -2,13 +2,14 @@
 
 #include "Game.h"
 #include "ShipManager.h"
-#include "Bullet.h"
 #include "BulletManager.h"
+#include "ItemManager.h"
+#include "SFXManager.h"
 
 CShip::CShip() {}
 
-CShip::CShip(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int width, int height, float velocity, const CActor::SpritesMap& sprites, int cur_sprite, EShipCamp ship_camp, EShipType ship_type, int hp, int max_hp, int mp, int max_mp, int atk, float firing_rate, int def, int shield, EBulletType bullet_type)
-	: CActor(center, position, rotation, scale, width, height, velocity, sprites, cur_sprite), m_ship_camp(ship_camp), m_ship_type(ship_type), m_hp(hp), m_max_hp(max_hp), m_mp(mp), m_max_mp(max_mp), m_atk(atk), m_firing_rate(firing_rate), m_def(def), m_shield(shield), m_bullet_type(bullet_type) {}
+CShip::CShip(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int width, int height, float velocity, int hp, int max_hp, const CActor::SpritesMap& sprites, int cur_sprite, EShipCamp ship_camp, EShipType ship_type, int mp, int max_mp, int atk, float firing_rate, int def, int shield, EBulletType bullet_type)
+	: CActor(center, position, rotation, scale, width, height, velocity, hp, max_hp, sprites, cur_sprite), m_ship_camp(ship_camp), m_ship_type(ship_type), m_mp(mp), m_max_mp(max_mp), m_atk(atk), m_firing_rate(firing_rate), m_def(def), m_shield(shield), m_bullet_type(bullet_type) {}
 
 void CShip::Move(const CVector3D& offset)
 {
@@ -26,7 +27,8 @@ void CShip::Move(const CVector3D& offset)
 void CShip::Shoot()
 {
 	CVector3D bullet_position = m_position - CVector3D(0, m_center.y, 0);
-	CBulletManager::GetInstance()->Create(bullet_position, static_cast<CBullet::EBulletFrom>(m_ship_camp), static_cast<CBullet::EBulletType>(m_bullet_type));
+	CBulletManager::GetInstance()->Create(bullet_position, static_cast<CBullet::EBulletFrom>(m_ship_camp), static_cast<CBullet::EBulletType>(m_bullet_type), m_atk);
+	CSFXManager::GetInstance()->Play(CSFXManager::SFXT_SHOOT, false);
 }
 
 void CShip::Skill()
@@ -34,25 +36,25 @@ void CShip::Skill()
 
 }
 
-void CShip::Update()
+void CShip::TakeDamage(int damage)
 {
-	CActor::Update();
+	if (m_shield > 0)
+	{
+		return;
+	}
+	else
+	{
+		m_hp = damage > m_hp ? 0 : m_hp - damage;
+	}
 }
 
-void CShip::Draw()
+void CShip::TakeItem(CItem* item)
 {
-	CActor::Draw();
-}
 
-void CShip::Destroy()
-{
-	CActor::Destroy();
 }
 
 GET_SET_FUN_DEFINE(CShip::EShipCamp, CShip, m_ship_camp, ShipCamp)
 GET_SET_FUN_DEFINE(CShip::EShipType, CShip, m_ship_type, ShipType)
-GET_SET_FUN_DEFINE(int, CShip, m_hp, HP)
-GET_SET_FUN_DEFINE(int, CShip, m_max_hp, MaxHP)
 GET_SET_FUN_DEFINE(int, CShip, m_mp, MP)
 GET_SET_FUN_DEFINE(int, CShip, m_max_mp, MaxMP)
 GET_SET_FUN_DEFINE(int, CShip, m_atk, Atk)
