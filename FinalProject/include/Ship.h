@@ -71,4 +71,6 @@ public:
 	void Skill();
 	void TakeDamage(int damage);
 	void TakeItem(CItem* item);
+
+	void Destroy() override;
 };

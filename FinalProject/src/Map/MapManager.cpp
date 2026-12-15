@@ -297,26 +297,7 @@ void CMapManager::Update()
 			if ((*it)->GetHP() <= 0)
 			{
 				m_inactive[i].push_back(*it);
-
-				if (dynamic_cast<CShip*>(*it))
-				{
-					CSFXManager::GetInstance()->Play(CSFXManager::SFXT_EXPLODE, false);
-					CVFXManager::GetInstance()->Create((*it)->GetPosition(), CVFX::VFXT_EXPLODE, (*it)->GetVelocity());
-				}
-				else if (dynamic_cast<CItem*>(*it))
-				{
-					CItem* item = dynamic_cast<CItem*>(*it);
-					switch (item->GetItemType())
-					{
-					case CItem::IT_POWER:
-						CSFXManager::GetInstance()->Play(CSFXManager::SFXT_COLLECT_POWER, false);
-						break;
-					case CItem::IT_SHIELD:
-						CSFXManager::GetInstance()->Play(CSFXManager::SFXT_COLLECT_SHIELD, false);
-						break;
-					}
-				}
-
+				(*it)->Destroy();
 				it = m_active[i].erase(it);
 				continue;
 			}

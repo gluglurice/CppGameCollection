@@ -5,6 +5,7 @@
 #include "BulletManager.h"
 #include "ItemManager.h"
 #include "SFXManager.h"
+#include "VFXManager.h"
 
 CShip::CShip() {}
 
@@ -51,6 +52,12 @@ void CShip::TakeDamage(int damage)
 void CShip::TakeItem(CItem* item)
 {
 
+}
+
+void CShip::Destroy()
+{
+	CSFXManager::GetInstance()->Play(CSFXManager::SFXT_EXPLODE, false);
+	CVFXManager::GetInstance()->Create(m_position, CVFX::VFXT_EXPLODE, m_velocity);
 }
 
 GET_SET_FUN_DEFINE(CShip::EShipCamp, CShip, m_ship_camp, ShipCamp)

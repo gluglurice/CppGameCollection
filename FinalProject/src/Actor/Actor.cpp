@@ -47,7 +47,7 @@ void CActor::Draw()
 
 void CActor::Destroy()
 {
-	delete this;
+
 }
 
 GET_SET_FUN_DEFINE(CVector3D, CActor, m_center, Center)

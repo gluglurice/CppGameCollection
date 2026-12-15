@@ -13,7 +13,6 @@
 		<SFX type="2" volume="1.0" src_path="assets/audio/vfx/impactMetal_004.ogg" />
 		<SFX type="3" volume="1.0" src_path="assets/audio/vfx/explosionCrunch_000.ogg" />
 		<SFX type="4" volume="1.0" src_path="assets/audio/vfx/collect_power.ogg" />
-		<SFX type="5" volume="1.0" src_path="assets/audio/vfx/collect_shield.ogg" />
 		
 		<VFX width="16" height="16" scale="1.0" velocity="1.0" type="0">
 			<sprite state="0" row_num="1" col_num="1" direction="0" read_mode="1" play_row="0" play_col="0" frame_terminal="100.0" cycle_terminal="0.0" img_path="assets/img/vfx/hit.png" />
