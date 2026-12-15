@@ -32,9 +32,13 @@ protected:
 public:
 	void InitAssets();
 	void InitPool();
+	void ClearActive();
 
 	vector<unique_ptr<CMap>> GetConcatMap(int level);
-	void CreateObstacles();
+	void CreateObstacles(float velocity = -1.0f);
+
+	void StartFever();
+	void EndFever();
 
 	void Update();
 	void DrawObstacles();

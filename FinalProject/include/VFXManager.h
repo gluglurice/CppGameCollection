@@ -24,7 +24,7 @@ public:
 	void InitAssets();
 	void InitPool();
 
-	void Create(const CVector3D& position, CVFX::EVFXType vfx_type, float velocity);
+	void Create(const CVector3D& position, float velocity, CVFX::EVFXType vfx_type);
 
 	void Update();
 	void Draw();

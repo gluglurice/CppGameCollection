@@ -5,7 +5,7 @@
 CActor::CActor() {}
 
 CActor::CActor(const CVector3D& center, const CVector3D& position, const CVector3D& rotation, const CVector3D& scale, int width, int height, float velocity, int hp, int max_hp, const SpritesMap& sprites, int cur_sprite)
-	: m_center(center), m_position(position), m_rotation(rotation), m_scale(scale), m_width(width), m_height(height), m_velocity(velocity), m_hp(hp), m_max_hp(max_hp), m_cur_sprite(cur_sprite)
+	: m_center(center), m_position(position), m_rotation(rotation), m_scale(scale), m_width(width), m_height(height), m_velocity(velocity), m_original_velocity(velocity), m_hp(hp), m_max_hp(max_hp), m_cur_sprite(cur_sprite)
 {
 	for (auto& pair : sprites)
 	{
@@ -23,8 +23,8 @@ void CActor::Move(const CVector3D& offset)
 
 bool CActor::DetectCollision(CActor* other)
 {
-	return abs(this->m_position.x - other->m_position.x) < (this->m_width + other->m_width) / 2
-		&& abs(this->m_position.y - other->m_position.y) < (this->m_height + other->m_height) / 2;
+	return abs(this->m_position.x - other->m_position.x) < (this->m_width + other->m_width) / 2 * 0.7f
+		&& abs(this->m_position.y - other->m_position.y) < (this->m_height + other->m_height) / 2 * 0.7f;
 }
 
 void CActor::UpdateState(int state)
@@ -57,6 +57,7 @@ GET_SET_FUN_DEFINE(CVector3D, CActor, m_scale, Scale)
 GET_SET_FUN_DEFINE(int, CActor, m_width, Width)
 GET_SET_FUN_DEFINE(int, CActor, m_height, Height)
 GET_SET_FUN_DEFINE(float, CActor, m_velocity, Velocity)
+GET_SET_FUN_DEFINE(float, CActor, m_original_velocity, OriginalVelocity)
 GET_SET_FUN_DEFINE(int, CActor, m_hp, HP)
 GET_SET_FUN_DEFINE(int, CActor, m_max_hp, MaxHP)
 CActor::SpritesMap CActor::GetSprites()

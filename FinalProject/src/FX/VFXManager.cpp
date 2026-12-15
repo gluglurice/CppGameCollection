@@ -140,7 +140,7 @@ void CVFXManager::InitPool()
 	ExpandAll(pool_size);
 }
 
-void CVFXManager::Create(const CVector3D& position, CVFX::EVFXType vfx_type, float velocity)
+void CVFXManager::Create(const CVector3D& position, float velocity, CVFX::EVFXType vfx_type)
 {
 	if (position.x <= 0 || position.x >= CGame::GRAPH_WIDTH || position.y <= 0 || position.y >= CGame::GRAPH_HEIGHT)
 	{

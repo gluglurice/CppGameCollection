@@ -51,13 +51,31 @@ void CShip::TakeDamage(int damage)
 
 void CShip::TakeItem(CItem* item)
 {
+	switch (item->GetItemType())
+	{
+	case CItem::IT_POWER:
+		if (m_mp >= m_max_mp)
+		{
+			return;
+		}
+		m_mp += 34;
+		m_mp = m_mp > m_max_mp ? m_max_mp : m_mp;
 
+		if (m_mp >= m_max_mp)
+		{
+			m_shield = 1;
+		}
+
+		break;
+	default:
+		break;
+	}
 }
 
 void CShip::Destroy()
 {
 	CSFXManager::GetInstance()->Play(CSFXManager::SFXT_EXPLODE, false);
-	CVFXManager::GetInstance()->Create(m_position, CVFX::VFXT_EXPLODE, m_velocity);
+	CVFXManager::GetInstance()->Create(m_position, m_velocity, CVFX::VFXT_EXPLODE);
 }
 
 GET_SET_FUN_DEFINE(CShip::EShipCamp, CShip, m_ship_camp, ShipCamp)

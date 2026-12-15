@@ -12,7 +12,9 @@ class CSFXManager : public CSingleton<CSFXManager>
 public:
 	enum ESFXType
 	{
+		SFXT_BGM_MENU,
 		SFXT_BGM_GAME,
+		SFXT_BGM_FEVER,
 		SFXT_SHOOT,
 		SFXT_HIT,
 		SFXT_EXPLODE,
@@ -31,6 +33,7 @@ public:
 protected:
 	SoLoud::Soloud m_soloud;
 	vector<SFX> m_sfxs;
+	bool m_initialized = false;
 
 	CSFXManager();
 
@@ -38,6 +41,7 @@ public:
 	void InitAssets();
 
 	void Play(ESFXType type, bool is_loop, float volume = -1.0f);
+	void StopAll();
 
 	void Destroy();
 };

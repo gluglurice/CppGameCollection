@@ -66,14 +66,26 @@ void CMapManager::DetectAndHandleCollision(CActor* actor, CActor* other)
 	{
 		return;
 	}
-	if (dynamic_cast<CShip*>(other) && dynamic_cast<CItem*>(actor))
+	if (dynamic_cast<CShip*>(other))
 	{
 		CShip* ship = dynamic_cast<CShip*>(other);
-		CItem* item = dynamic_cast<CItem*>(actor);
-		if (ship->GetShipCamp() == CShip::SC_PLAYER)
+		if (dynamic_cast<CItem*>(actor))
 		{
-			ship->TakeItem(item);
-			item->SetHP(0);
+			CItem* item = dynamic_cast<CItem*>(actor);
+			if (ship->GetShipCamp() == CShip::SC_PLAYER)
+			{
+				ship->TakeItem(item);
+				item->SetHP(0);
+			}
+		}
+		if (dynamic_cast<CShip*>(actor))
+		{
+			CShip* obstacle = dynamic_cast<CShip*>(actor);
+			if (ship->GetShipCamp() == CShip::SC_PLAYER)
+			{
+				ship->TakeDamage(ship->GetMaxHP());
+				obstacle->SetHP(0);
+			}
 		}
 	}
 }
@@ -213,6 +225,18 @@ void CMapManager::InitPool()
 	ExpandAll(pool_size);
 }
 
+void CMapManager::ClearActive()
+{
+	for (int i = 0; i < m_pool_sizes.size(); i++)
+	{
+		for (auto it = m_active[i].begin(); it != m_active[i].end(); )
+		{
+			m_inactive[i].push_back(*it);
+			it = m_active[i].erase(it);
+		}
+	}
+}
+
 bool CMapManager::GetShouldGenerateObstacles()
 {
 	return m_should_generate_obstacles;
@@ -249,7 +273,7 @@ vector<unique_ptr<CMap>> CMapManager::GetConcatMap(int level)
 	return concat_map;
 }
 
-void CMapManager::CreateObstacles()
+void CMapManager::CreateObstacles(float velocity)
 {
 	int obstacles_type_index = rand() % m_obstacles.size();
 
@@ -269,11 +293,43 @@ void CMapManager::CreateObstacles()
 				Expand(m_pool_sizes[obstacle_type] * 2, obstacle_type);
 			}
 			CActor* actor = m_inactive[obstacle_type].back();
-			actor->SetPosition(CVector3D(static_cast<float>(j * m_obstacle_width), static_cast<float>((i - row) * m_obstacle_height), 0.0f) + actor->GetCenter());
+			actor->SetPosition(CVector3D(static_cast<float>((j + 0.5f) * m_obstacle_width), static_cast<float>((i - row + 0.5f) * m_obstacle_height), 0.0f));
 			actor->SetHP(actor->GetMaxHP());
+			if (velocity >= 0.0f)
+			{
+				actor->SetVelocity(velocity);
+			}
 			actor->UpdateState(0);
 			m_active[obstacle_type].push_back(actor);
 			m_inactive[obstacle_type].pop_back();
+		}
+	}
+}
+
+void CMapManager::StartFever()
+{
+	for (int i = 0; i < m_pool_sizes.size(); i++)
+	{
+		for (auto it = m_pools[i].begin(); it != m_pools[i].end(); it++)
+		{
+			if ((*it)->GetVelocity() == (*it)->GetOriginalVelocity())
+			{
+				(*it)->SetVelocity((*it)->GetVelocity() * CGame::GetInstance()->GetFeverVelocityTimes());
+			}
+		}
+	}
+}
+
+void CMapManager::EndFever()
+{
+	for (int i = 0; i < m_pool_sizes.size(); i++)
+	{
+		for (auto it = m_pools[i].begin(); it != m_pools[i].end(); it++)
+		{
+			if ((*it)->GetVelocity() != (*it)->GetOriginalVelocity())
+			{
+				(*it)->SetVelocity((*it)->GetOriginalVelocity());
+			}
 		}
 	}
 }
@@ -299,6 +355,9 @@ void CMapManager::Update()
 				it = m_active[i].erase(it);
 				continue;
 			}
+
+			CActor* ship = CGame::GetInstance()->GetShip();
+			DetectAndHandleCollision(*it, ship);
 
 			(*it)->Move(CVector3D(0, (*it)->GetVelocity(), 0));
 			(*it)->Update();

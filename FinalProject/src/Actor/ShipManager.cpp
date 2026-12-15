@@ -95,7 +95,7 @@ void CShipManager::InitAssets()
 			int sprite_index = sprite_state;
 			sprites_map[sprite_index] = make_unique<CSprite>(img, row_num, col_num, center, position, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
 		}
-		m_ship_map[type] = make_unique<CShip>(center, position, rotation, scale_vec, width, height, velocity, max_hp, max_hp, sprites_map, 0, CShip::SC_PLAYER, type, max_mp, max_mp, atk, firing_rate, def, shield, bullet_type);
+		m_ship_map[type] = make_unique<CShip>(center, position, rotation, scale_vec, width, height, velocity, max_hp, max_hp, sprites_map, 0, CShip::SC_PLAYER, type, 0, max_mp, atk, firing_rate, def, shield, bullet_type);
 	}
 }
 
@@ -118,5 +118,5 @@ unique_ptr<CShip> CShipManager::Create(const CVector3D& position, CShip::EShipCa
 		}
 	}
 
-	return make_unique<CShip>(ship->GetCenter(), position, ship->GetRotation(), ship->GetScale(), ship->GetWidth(), ship->GetHeight(), ship->GetVelocity(), ship->GetMaxHP(), ship->GetMaxHP(), new_sprites, 0, ship_camp, ship_type, ship->GetMaxMP(), ship->GetMaxMP(), ship->GetAtk(), ship->GetFiringRate(), ship->GetDef(), ship->GetShield(), ship->GetBulletType());
+	return make_unique<CShip>(ship->GetCenter(), position, ship->GetRotation(), ship->GetScale(), ship->GetWidth(), ship->GetHeight(), ship->GetVelocity(), ship->GetHP(), ship->GetMaxHP(), new_sprites, 0, ship_camp, ship_type, ship->GetMP(), ship->GetMaxMP(), ship->GetAtk(), ship->GetFiringRate(), ship->GetDef(), ship->GetShield(), ship->GetBulletType());
 }

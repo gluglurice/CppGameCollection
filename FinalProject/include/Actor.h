@@ -17,6 +17,7 @@ GET_SET_FUN_DECLAR(CVector3D, m_scale, Scale)
 GET_SET_FUN_DECLAR(int, m_width, Width)
 GET_SET_FUN_DECLAR(int, m_height, Height)
 GET_SET_FUN_DECLAR(float, m_velocity, Velocity)
+GET_SET_FUN_DECLAR(float, m_original_velocity, OriginalVelocity)
 GET_SET_FUN_DECLAR(int, m_hp, HP)
 GET_SET_FUN_DECLAR(int, m_max_hp, MaxHP)
 protected:

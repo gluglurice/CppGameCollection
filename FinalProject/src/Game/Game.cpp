@@ -14,14 +14,16 @@ int CGame::FPS;
 float CGame::SCALE;
 
 map<WPARAM, bool> CGame::m_key_pressed = {
-	{ 'W', false },
 	{ 'A', false },
-	{ 'S', false },
 	{ 'D', false },
+	{ 'R', false },
 };
 
 unsigned CGame::m_tick_update = clock();
 unsigned CGame::m_tick_ship_shoot = clock();
+unsigned CGame::m_tick_fever = clock();
+float CGame::m_fever_time;
+float CGame::m_fever_velocity_times;
 
 LRESULT CGame::WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
@@ -57,23 +59,23 @@ CGame::CGame()
 	}
 
 	TiXmlElement* xml_root = xml_doc.RootElement();
+
+	string game_name = xml_root->Attribute("name");
+	wstring game_name_w(game_name.begin(), game_name.end());
 	xml_root->QueryIntAttribute("graph_width", &GRAPH_WIDTH);
 	xml_root->QueryIntAttribute("graph_height", &GRAPH_HEIGHT);
 	xml_root->QueryIntAttribute("fps", &FPS);
 	xml_root->QueryFloatAttribute("scale", &SCALE);
+	xml_root->QueryFloatAttribute("fever_time", &m_fever_time);
+	xml_root->QueryFloatAttribute("fever_velocity_times", &m_fever_velocity_times);
 
 	/* 初始化窗口 */
-	auto hwnd = CGraphic::GetInstance()->InitWindow(&CGame::WndProc, GRAPH_WIDTH, GRAPH_HEIGHT);
+	auto hwnd = CGraphic::GetInstance()->InitWindow(&CGame::WndProc, GRAPH_WIDTH, GRAPH_HEIGHT, game_name_w);
 	CGraphic::GetInstance()->InitDX(hwnd);
 	CGraphic::GetInstance()->m_pDevice->SetRenderState(D3DRS_ZENABLE, false);
 
 	/* 初始化关卡和角色 */
-	m_is_game_quit = false;
-	m_level = 0;
-	m_score = 0;
-	m_concat_map = CMapManager::GetInstance()->GetConcatMap(m_level);
-	m_ship = CShipManager::GetInstance()->Create(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT * 0.9f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_L);
-	CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_GAME, true);
+	Start();
 }
 
 void CGame::CheckMessage()
@@ -82,7 +84,7 @@ void CGame::CheckMessage()
 	{
 		if (m_msg.message == WM_QUIT)
 		{
-			m_is_game_quit = true;
+			m_game_state = GS_QUIT;
 		}
 		TranslateMessage(&m_msg);
 		DispatchMessage(&m_msg);
@@ -91,14 +93,6 @@ void CGame::CheckMessage()
 
 void CGame::ListenShipMoveEvent()
 {
-	//if (m_key_pressed['W'])
-	//{
-	//	m_ship->Move(CVector3D(0, -m_ship->GetVelocity(), 0));
-	//}
-	//if (m_key_pressed['S'])
-	//{
-	//	m_ship->Move(CVector3D(0, m_ship->GetVelocity(), 0));
-	//}
 	if (m_key_pressed['A'])
 	{
 		m_ship->Move(CVector3D(-m_ship->GetVelocity(), 0, 0));
@@ -109,31 +103,141 @@ void CGame::ListenShipMoveEvent()
 	}
 }
 
+void CGame::ListenRestartEvent()
+{
+	if (m_key_pressed['R'])
+	{
+		Start();
+	}
+}
+
 void CGame::Update()
 {
-	if (clock() - m_tick_ship_shoot > ONE_SEC / m_ship->GetFiringRate())
+	switch (m_game_state)
 	{
-		m_ship->Shoot();
-		m_tick_ship_shoot = clock();
-	}
+	case GS_PLAYING:
+	{
+		if (clock() - m_tick_ship_shoot > ONE_SEC / m_ship->GetFiringRate())
+		{
+			m_ship->Shoot();
+			m_tick_ship_shoot = clock();
+		}
 
-	if (clock() - m_tick_update > ONE_SEC / CGame::FPS)
+		if (clock() - m_tick_update > ONE_SEC / CGame::FPS)
+		{
+			if (m_ship->GetMP() >= m_ship->GetMaxMP())
+			{
+				m_game_state = GS_FEVER;
+				CMapManager::GetInstance()->StartFever();
+				CSFXManager::GetInstance()->StopAll();
+				CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_FEVER, true);
+				m_tick_fever = clock();
+				break;
+			}
+			if (m_ship->GetHP() <= 0)
+			{
+				m_ship->Destroy();
+				m_ship->SetPosition(CVector3D(static_cast<float>(GRAPH_WIDTH + 100), 0.0f, 0.0f));
+				m_game_state = GS_GAME_OVER;
+				SaveBestScore();
+				CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_GAME, true, 0.3f);
+				break;
+			}
+			for (auto& map : m_concat_map)
+			{
+				map->Move(CVector3D(0, m_concat_map[0]->GetVelocity(), 0));
+				map->Update();
+			}
+			if (CMapManager::GetInstance()->GetShouldGenerateObstacles())
+			{
+				CMapManager::GetInstance()->CreateObstacles();
+			}
+			CMapManager::GetInstance()->Update();
+			CBulletManager::GetInstance()->Update();
+			m_ship->Update();
+			CVFXManager::GetInstance()->Update();
+			m_score += static_cast<int>(m_ship->GetVelocity());
+			m_tick_update = clock();
+		}
+	}
+	break;
+	case GS_FEVER:
 	{
-		for (auto& map : m_concat_map)
+		if (clock() - m_tick_ship_shoot > ONE_SEC / m_ship->GetFiringRate())
 		{
-			map->Move(CVector3D(0, m_concat_map[0]->GetVelocity(), 0));
-			map->Update();
+			m_ship->Shoot();
+			m_tick_ship_shoot = clock();
 		}
-		if (CMapManager::GetInstance()->GetShouldGenerateObstacles())
+		if (clock() - m_tick_fever > ONE_SEC * m_fever_time)
 		{
-			CMapManager::GetInstance()->CreateObstacles();
+			m_ship->SetMP(0);
+			m_ship->SetShield(0);
+			m_game_state = GS_PLAYING;
+			CMapManager::GetInstance()->EndFever();
+			CSFXManager::GetInstance()->StopAll();
+			CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_GAME, true);
+			m_tick_fever = clock();
 		}
-		CMapManager::GetInstance()->Update();
-		CBulletManager::GetInstance()->Update();
-		m_ship->Update();
-		CVFXManager::GetInstance()->Update();
-		m_score += static_cast<int>(m_ship->GetVelocity());
-		m_tick_update = clock();
+
+		if (clock() - m_tick_update > ONE_SEC / CGame::FPS)
+		{
+			if (m_ship->GetHP() <= 0)
+			{
+				m_ship->Destroy();
+				m_ship->SetPosition(CVector3D(static_cast<float>(GRAPH_WIDTH + 100), 0.0f, 0.0f));
+				m_game_state = GS_GAME_OVER;
+				SaveBestScore();
+				CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_FEVER, true, 0.3f);
+				break;
+			}
+			for (auto& map : m_concat_map)
+			{
+				map->Move(CVector3D(0, m_concat_map[0]->GetVelocity() * m_fever_velocity_times, 0));
+				map->Update();
+			}
+			if (CMapManager::GetInstance()->GetShouldGenerateObstacles())
+			{
+				CMapManager::GetInstance()->CreateObstacles();
+			}
+			CMapManager::GetInstance()->Update();
+			CBulletManager::GetInstance()->Update();
+			m_ship->Update();
+			CVFXManager::GetInstance()->Update();
+			m_score += static_cast<int>(m_ship->GetVelocity() * m_fever_velocity_times);
+			m_tick_update = clock();
+		}
+	}
+	break;
+	case GS_GAME_OVER:
+	{
+		if (m_ship->GetMP() >= m_ship->GetMaxMP())
+		{
+			m_ship->SetMP(0);
+			CMapManager::GetInstance()->EndFever();
+			m_tick_fever = clock();
+		}
+
+		if (clock() - m_tick_update > ONE_SEC / CGame::FPS)
+		{
+			for (auto& map : m_concat_map)
+			{
+				map->Move(CVector3D(0, m_concat_map[0]->GetVelocity(), 0));
+				map->Update();
+			}
+			if (CMapManager::GetInstance()->GetShouldGenerateObstacles())
+			{
+				CMapManager::GetInstance()->CreateObstacles();
+			}
+			CMapManager::GetInstance()->Update();
+			CBulletManager::GetInstance()->Update();
+			m_ship->Update();
+			CVFXManager::GetInstance()->Update();
+			m_tick_update = clock();
+		}
+	}
+	break;
+	default:
+		break;
 	}
 }
 
@@ -146,10 +250,51 @@ void CGame::Draw()
 	}
 	CMapManager::GetInstance()->DrawObstacles();
 	CBulletManager::GetInstance()->Draw();
-	m_ship->Draw();
+	if (m_ship->GetHP() > 0)
+	{
+		m_ship->Draw();
+	}
 	CVFXManager::GetInstance()->Draw();
+	if (m_game_state == GS_GAME_OVER)
+	{
+		CUIManager::GetInstance()->DrawGameOver();
+	}
 	CUIManager::GetInstance()->DrawScore(m_score);
 	CGraphic::GetInstance()->EndDraw();
+}
+
+void CGame::Start()
+{
+	m_game_state = GS_PLAYING;
+	m_level = 0;
+	m_score = 0;
+	if (m_concat_map.size() == 0)
+	{
+		m_concat_map = CMapManager::GetInstance()->GetConcatMap(m_level);
+	}
+	m_ship = CShipManager::GetInstance()->Create(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT * 0.9f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_L);
+	CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_GAME, true);
+	CMapManager::GetInstance()->ClearActive();
+}
+
+void CGame::SaveBestScore()
+{
+	TiXmlDocument xml_doc;
+	if (!xml_doc.LoadFile(GAME_INI_PATH))
+	{
+		cerr << "读取游戏配置文件失败：" << GAME_INI_PATH << endl;
+		return;
+	}
+
+	TiXmlElement* xml_root = xml_doc.RootElement();
+	TiXmlElement* xml_ui = xml_root->FirstChildElement("UI");
+	TiXmlElement* xml_best = xml_ui->FirstChildElement("Best");
+	if (m_score > CUIManager::GetInstance()->GetBestScore())
+	{
+		CUIManager::GetInstance()->SetBestScore(m_score);
+		xml_best->SetAttribute("score", m_score);
+		xml_doc.SaveFile(GAME_INI_PATH);
+	}
 }
 
 void CGame::Destroy()
@@ -157,14 +302,34 @@ void CGame::Destroy()
 	CSFXManager::GetInstance()->Destroy();
 }
 
+float CGame::GetFeverVelocityTimes()
+{
+	return m_fever_velocity_times;
+}
+
+CShip* CGame::GetShip()
+{
+	return m_ship.get();
+}
+
 int CGame::WinRun(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPSTR lpCmdLine, _In_ int nShowCmd)
 {
-	while (!m_is_game_quit)
+	while (m_game_state != GS_QUIT)
 	{
-		CheckMessage();
-		Draw();
-		Update();
-		ListenShipMoveEvent();
+		while (m_game_state == GS_PLAYING || m_game_state == GS_FEVER)
+		{
+			CheckMessage();
+			Draw();
+			Update();
+			ListenShipMoveEvent();
+		}
+		while (m_game_state == GS_GAME_OVER)
+		{
+			CheckMessage();
+			Draw();
+			Update();
+			ListenRestartEvent();
+		}
 	}
 	Destroy();
 	return 0;

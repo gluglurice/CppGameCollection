@@ -20,15 +20,28 @@ public:
 	static int FPS;
 	static float SCALE;
 
+	enum EGameState
+	{
+		GS_MENU,
+		GS_PLAYING,
+		GS_FEVER,
+		GS_PAUSE,
+		GS_GAME_OVER,
+		GS_QUIT,
+	};
+
 protected:
 	static map<WPARAM, bool> m_key_pressed;
 	static unsigned m_tick_update;
 	static unsigned m_tick_ship_shoot;
+	static unsigned m_tick_fever;
+	static float m_fever_time;
+	static float m_fever_velocity_times;
 
 	static LRESULT WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
+	EGameState m_game_state;
 	MSG m_msg;
-	bool m_is_game_quit;
 	int m_level;
 	int m_score;
 	vector<unique_ptr<CMap>> m_concat_map;
@@ -39,11 +52,17 @@ protected:
 public:
 	void CheckMessage();
 	void ListenShipMoveEvent();
+	void ListenRestartEvent();
 
 	void Update();
 	void Draw();
 
+	void Start();
+	void SaveBestScore();
 	void Destroy();
+
+	float GetFeverVelocityTimes();
+	CShip* GetShip();
 
 	int WinRun(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPSTR lpCmdLine, _In_ int nShowCmd);
 };
