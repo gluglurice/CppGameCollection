@@ -24,7 +24,8 @@ public:
 	void InitAssets();
 	void InitPool();
 
-	void Create(const CVector3D& position, float velocity, CVFX::EVFXType vfx_type);
+	void Create(const CVector3D& position, CVFX::EVFXType vfx_type, float velocity = -1.0f, CSprite::PlayState play_state = CSprite::PS_ONCE_DISAPPEAR);
+	void Destroy(CVFX::EVFXType vfx_type);
 
 	void Update();
 	void Draw();

@@ -13,7 +13,7 @@ CBullet::CBullet(const CVector3D& center, const CVector3D& position, const CVect
 void CBullet::Destroy()
 {
 	CSFXManager::GetInstance()->Play(CSFXManager::SFXT_HIT, false);
-	CVFXManager::GetInstance()->Create(m_position, 0.0f, CVFX::VFXT_HIT);
+	CVFXManager::GetInstance()->Create(m_position, CVFX::VFXT_HIT, 0.0f, CSprite::PS_ONCE_DISAPPEAR);
 }
 
 GET_SET_FUN_DEFINE(CBullet::EBulletFrom, CBullet, m_bullet_from, BulletFrom)

@@ -1,8 +1,9 @@
 ﻿<game name="Final Project" version="dev-0.1" graph_width="480" graph_height="640" fps="60" scale="1.0" fever_time="11.15" fever_velocity_times="3.0">
-    <UI>
-        <Score img_path="assets/img/ui/score.png" />
-        <Best score="15830" img_path="assets/img/ui/best.png" />
-        <GameOver img_path="assets/img/ui/game_over.png" />
+    <UI best_score="11888">
+        <Image type="0" img_path="assets/img/ui/menu.png" />
+        <Image type="1" img_path="assets/img/ui/game_over.png" />
+        <Image type="2" img_path="assets/img/ui/score.png" />
+        <Image type="3" img_path="assets/img/ui/best.png" />
     </UI>
     <FX pool_size="100">
         <SFX type="0" volume="0.8" src_path="assets/audio/bg/MachBit.ogg" />
@@ -18,9 +19,12 @@
         <VFX width="32" height="32" scale="1.0" velocity="1.5" type="1">
             <sprite state="0" row_num="1" col_num="4" direction="0" read_mode="1" play_row="0" play_col="0" frame_terminal="100.0" cycle_terminal="0.0" img_path="assets/img/vfx/explosion_fire_32.png" />
         </VFX>
+        <VFX width="480" height="640" scale="1.0" velocity="0.0" type="2">
+            <sprite state="0" row_num="1" col_num="5" direction="0" read_mode="1" play_row="0" play_col="0" frame_terminal="20.0" cycle_terminal="0.0" img_path="assets/img/vfx/fever.png" />
+        </VFX>
     </FX>
     <Maps>
-        <Map width="480" height="1120" scale="1.0" velocity="1.0">
+        <Map width="480" height="6400" scale="1.0" velocity="1.0">
             <sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/bg/level_1.png" />
         </Map>
         <Obstacles width="32" height="32" pool_size="100" src_path="config/obstacles.txt" />
@@ -39,7 +43,7 @@
         <Ship width="32" height="32" scale="1.0" velocity="1.5" type="3" max_hp="10" max_mp="100" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
             <sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_blue_m_gray.png" />
         </Ship>
-        <Ship width="32" height="32" scale="1.0" velocity="1.0" type="4" max_hp="1" max_mp="100" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">
+        <Ship width="32" height="32" scale="1.0" velocity="1.0" type="4" max_hp="1" max_mp="100" atk="1" firing_rate="0.01" def="0" shield="0" bullet_type="0">
             <sprite state="0" row_num="1" col_num="1" direction="0" read_mode="0" play_row="0" play_col="0" frame_terminal="0.0" cycle_terminal="0.0" img_path="assets/img/ship/ship_blue_l.png" />
         </Ship>
         <Ship width="32" height="32" scale="1.0" velocity="1.5" type="5" max_hp="10" max_mp="100" atk="1" firing_rate="5.0" def="0" shield="0" bullet_type="0">

@@ -140,9 +140,9 @@ void CVFXManager::InitPool()
 	ExpandAll(pool_size);
 }
 
-void CVFXManager::Create(const CVector3D& position, float velocity, CVFX::EVFXType vfx_type)
+void CVFXManager::Create(const CVector3D& position, CVFX::EVFXType vfx_type, float velocity, CSprite::PlayState play_state)
 {
-	if (position.x <= 0 || position.x >= CGame::GRAPH_WIDTH || position.y <= 0 || position.y >= CGame::GRAPH_HEIGHT)
+	if (position.x < 0 || position.x >= CGame::GRAPH_WIDTH || position.y < 0 || position.y >= CGame::GRAPH_HEIGHT)
 	{
 		return;
 	}
@@ -155,11 +155,24 @@ void CVFXManager::Create(const CVector3D& position, float velocity, CVFX::EVFXTy
 	CVFX* vfx = m_inactive[static_cast<int>(vfx_type)].back();
 	vfx->SetPosition(position);
 	vfx->SetVFXType(vfx_type);
+	if (velocity < 0.0f)
+	{
+		velocity = m_vfx_map[vfx_type]->GetVelocity();
+	}
 	vfx->SetVelocity(velocity);
-	vfx->UpdateState(0);
+	vfx->UpdateState(0, play_state);
 
 	m_active[static_cast<int>(vfx_type)].push_back(vfx);
 	m_inactive[static_cast<int>(vfx_type)].pop_back();
+}
+
+void CVFXManager::Destroy(CVFX::EVFXType vfx_type)
+{
+	for (auto it = m_active[static_cast<int>(vfx_type)].begin(); it != m_active[static_cast<int>(vfx_type)].end(); )
+	{
+		m_inactive[static_cast<int>(vfx_type)].push_back(*it);
+		it = m_active[static_cast<int>(vfx_type)].erase(it);
+	}
 }
 
 void CVFXManager::Update()

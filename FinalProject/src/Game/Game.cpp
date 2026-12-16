@@ -17,6 +17,7 @@ map<WPARAM, bool> CGame::m_key_pressed = {
 	{ 'A', false },
 	{ 'D', false },
 	{ 'R', false },
+	{ ' ', false },
 };
 
 unsigned CGame::m_tick_update = clock();
@@ -74,8 +75,8 @@ CGame::CGame()
 	CGraphic::GetInstance()->InitDX(hwnd);
 	CGraphic::GetInstance()->m_pDevice->SetRenderState(D3DRS_ZENABLE, false);
 
-	/* 初始化关卡和角色 */
-	Start();
+	/* 开始菜单 */
+	Menu();
 }
 
 void CGame::CheckMessage()
@@ -88,6 +89,15 @@ void CGame::CheckMessage()
 		}
 		TranslateMessage(&m_msg);
 		DispatchMessage(&m_msg);
+	}
+}
+
+void CGame::ListenMenuEvent()
+{
+	if (m_key_pressed[' '])
+	{
+		m_game_state = GS_PLAYING;
+		Start();
 	}
 }
 
@@ -115,6 +125,27 @@ void CGame::Update()
 {
 	switch (m_game_state)
 	{
+	case GS_MENU:
+	{
+		if (clock() - m_tick_update > ONE_SEC / CGame::FPS)
+		{
+			if (clock() - m_tick_ship_shoot > ONE_SEC / m_ship->GetFiringRate())
+			{
+				m_ship->Shoot();
+				m_tick_ship_shoot = clock();
+			}
+
+			for (auto& map : m_concat_map)
+			{
+				map->Move(CVector3D(0, m_concat_map[0]->GetVelocity(), 0));
+				map->Update();
+			}
+			m_ship->Update();
+			CVFXManager::GetInstance()->Update();
+			m_tick_update = clock();
+		}
+	}
+	break;
 	case GS_PLAYING:
 	{
 		if (clock() - m_tick_ship_shoot > ONE_SEC / m_ship->GetFiringRate())
@@ -131,6 +162,7 @@ void CGame::Update()
 				CMapManager::GetInstance()->StartFever();
 				CSFXManager::GetInstance()->StopAll();
 				CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_FEVER, true);
+				CVFXManager::GetInstance()->Create(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT / 2.0f, 0.0f), CVFX::VFXT_FEVER, -1.0f, CSprite::PS_CYCLE);
 				m_tick_fever = clock();
 				break;
 			}
@@ -176,6 +208,7 @@ void CGame::Update()
 			CMapManager::GetInstance()->EndFever();
 			CSFXManager::GetInstance()->StopAll();
 			CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_GAME, true);
+			CVFXManager::GetInstance()->Destroy(CVFX::VFXT_FEVER);
 			m_tick_fever = clock();
 		}
 
@@ -244,23 +277,55 @@ void CGame::Update()
 void CGame::Draw()
 {
 	CGraphic::GetInstance()->BeginDraw();
+
+	/* 地图 */
 	for (auto& map : m_concat_map)
 	{
 		map->Draw();
 	}
 	CMapManager::GetInstance()->DrawObstacles();
+
+	/* 子弹 */
 	CBulletManager::GetInstance()->Draw();
+
+	/* 飞机 */
 	if (m_ship->GetHP() > 0)
 	{
 		m_ship->Draw();
 	}
+
+	/* 特效 */
 	CVFXManager::GetInstance()->Draw();
-	if (m_game_state == GS_GAME_OVER)
+
+	/* UI */
+	switch (m_game_state)
 	{
+	case GS_MENU:
+		CUIManager::GetInstance()->DrawMenu();
+		break;
+	case GS_GAME_OVER:
 		CUIManager::GetInstance()->DrawGameOver();
+		CUIManager::GetInstance()->DrawScore(m_score);
+		break;
+	case GS_PLAYING:
+	case GS_FEVER:
+		CUIManager::GetInstance()->DrawScore(m_score);
+		break;
 	}
-	CUIManager::GetInstance()->DrawScore(m_score);
+
 	CGraphic::GetInstance()->EndDraw();
+}
+
+void CGame::Menu()
+{
+	m_game_state = GS_MENU;
+	m_level = 0;
+	if (m_concat_map.size() == 0)
+	{
+		m_concat_map = CMapManager::GetInstance()->GetConcatMap(m_level);
+	}
+	m_ship = CShipManager::GetInstance()->Create(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT * 0.8f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_L);
+	CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_MENU, true);
 }
 
 void CGame::Start()
@@ -272,7 +337,8 @@ void CGame::Start()
 	{
 		m_concat_map = CMapManager::GetInstance()->GetConcatMap(m_level);
 	}
-	m_ship = CShipManager::GetInstance()->Create(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT * 0.9f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_L);
+	m_ship = CShipManager::GetInstance()->Create(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT * 0.8f, 0.0f), CShip::EShipCamp::SC_PLAYER, CShip::EShipType::ST_BLUE_L);
+	CSFXManager::GetInstance()->StopAll();
 	CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_GAME, true);
 	CMapManager::GetInstance()->ClearActive();
 }
@@ -288,11 +354,10 @@ void CGame::SaveBestScore()
 
 	TiXmlElement* xml_root = xml_doc.RootElement();
 	TiXmlElement* xml_ui = xml_root->FirstChildElement("UI");
-	TiXmlElement* xml_best = xml_ui->FirstChildElement("Best");
 	if (m_score > CUIManager::GetInstance()->GetBestScore())
 	{
 		CUIManager::GetInstance()->SetBestScore(m_score);
-		xml_best->SetAttribute("score", m_score);
+		xml_ui->SetAttribute("best_score", m_score);
 		xml_doc.SaveFile(GAME_INI_PATH);
 	}
 }
@@ -316,6 +381,13 @@ int CGame::WinRun(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _I
 {
 	while (m_game_state != GS_QUIT)
 	{
+		while (m_game_state == GS_MENU)
+		{
+			CheckMessage();
+			Draw();
+			Update();
+			ListenMenuEvent();
+		}
 		while (m_game_state == GS_PLAYING || m_game_state == GS_FEVER)
 		{
 			CheckMessage();

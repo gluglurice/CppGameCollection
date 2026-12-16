@@ -75,7 +75,7 @@ void CShip::TakeItem(CItem* item)
 void CShip::Destroy()
 {
 	CSFXManager::GetInstance()->Play(CSFXManager::SFXT_EXPLODE, false);
-	CVFXManager::GetInstance()->Create(m_position, m_velocity, CVFX::VFXT_EXPLODE);
+	CVFXManager::GetInstance()->Create(m_position, CVFX::VFXT_EXPLODE, m_velocity, CSprite::PS_ONCE_DISAPPEAR);
 }
 
 GET_SET_FUN_DEFINE(CShip::EShipCamp, CShip, m_ship_camp, ShipCamp)

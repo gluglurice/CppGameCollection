@@ -7,10 +7,10 @@ CVFX::CVFX(const CVector3D& center, const CVector3D& position, const CVector3D& 
 
 GET_SET_FUN_DEFINE(CVFX::EVFXType, CVFX, m_vfx_type, VFXType)
 
-void CVFX::UpdateState(int state)
+void CVFX::UpdateState(int state, CSprite::PlayState play_state)
 {
 	CActor::UpdateState(state);
-	m_sprites[m_cur_sprite]->SetPlayState(CSprite::PS_ONCE_DISAPPEAR);
+	m_sprites[m_cur_sprite]->SetPlayState(play_state);
 }
 
 CSprite::PlayState CVFX::GetPlayState()

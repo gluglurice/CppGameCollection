@@ -51,12 +51,14 @@ protected:
 
 public:
 	void CheckMessage();
+	void ListenMenuEvent();
 	void ListenShipMoveEvent();
 	void ListenRestartEvent();
 
 	void Update();
 	void Draw();
 
+	void Menu();
 	void Start();
 	void SaveBestScore();
 	void Destroy();
