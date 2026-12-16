@@ -156,7 +156,7 @@ void CGame::Menu()
 		m_concat_map = CMapManager::GetInstance()->GetConcatMap(m_level);
 	}
 	m_ship = CShipManager::GetInstance()->CreateOperableShip(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT * 0.8f, 0.0f), m_ship_index);
-	CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_MENU, true);
+	CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_MENU, true, -1.0f, true);
 }
 
 void CGame::Start()
@@ -169,7 +169,7 @@ void CGame::Start()
 		m_concat_map = CMapManager::GetInstance()->GetConcatMap(m_level);
 	}
 	m_ship = CShipManager::GetInstance()->CreateOperableShip(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT * 0.8f, 0.0f), m_ship_index);
-	CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_GAME, true);
+	CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_GAME, true, -1.0f, true);
 }
 
 void CGame::SaveBestScore()
@@ -232,7 +232,7 @@ void CGame::Update()
 				m_game_state = GS_FEVER;
 				CMapManager::GetInstance()->StartFever();
 				CSFXManager::GetInstance()->StopAll();
-				CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_FEVER, true);
+				CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_FEVER, true, -1.0f, true);
 				CVFXManager::GetInstance()->Create(CVector3D(GRAPH_WIDTH / 2.0f, GRAPH_HEIGHT / 2.0f, 0.0f), CVFX::VFXT_FEVER, -1.0f, CSprite::PS_CYCLE);
 				m_tick_fever = clock();
 				break;
@@ -243,7 +243,7 @@ void CGame::Update()
 				m_ship->SetPosition(CVector3D(static_cast<float>(GRAPH_WIDTH + 100), 0.0f, 0.0f));
 				m_game_state = GS_GAME_OVER;
 				SaveBestScore();
-				CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_GAME, true, 0.3f);
+				CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_GAME, true, 0.3f, true);
 				break;
 			}
 			for (auto& map : m_concat_map)
@@ -278,7 +278,7 @@ void CGame::Update()
 			m_game_state = GS_PLAYING;
 			CMapManager::GetInstance()->EndFever();
 			CSFXManager::GetInstance()->StopAll();
-			CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_GAME, true);
+			CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_GAME, true, -1.0f, true);
 			CVFXManager::GetInstance()->Destroy(CVFX::VFXT_FEVER);
 			m_tick_fever = clock();
 		}
@@ -291,7 +291,7 @@ void CGame::Update()
 				m_ship->SetPosition(CVector3D(static_cast<float>(GRAPH_WIDTH + 100), 0.0f, 0.0f));
 				m_game_state = GS_GAME_OVER;
 				SaveBestScore();
-				CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_FEVER, true, 0.3f);
+				CSFXManager::GetInstance()->Play(CSFXManager::SFXT_BGM_FEVER, true, 0.3f, true);
 				break;
 			}
 			for (auto& map : m_concat_map)

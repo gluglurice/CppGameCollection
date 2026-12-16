@@ -47,14 +47,14 @@ void CSFXManager::InitAssets()
 	}
 }
 
-void CSFXManager::Play(ESFXType type, bool is_loop, float volume)
+void CSFXManager::Play(ESFXType type, bool is_loop, float volume, bool is_continuous)
 {
 	if (!m_initialized || type < 0 || type >= SFXT_COUNT)
 	{
 		return;
 	}
 
-	if (!m_soloud.isValidVoiceHandle(m_sfxs[type].handle))
+	if (!is_continuous || !m_soloud.isValidVoiceHandle(m_sfxs[type].handle))
 	{
 		m_sfxs[type].handle = m_soloud.play(m_sfxs[type].sample);
 	}

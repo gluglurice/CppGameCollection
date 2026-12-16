@@ -40,7 +40,7 @@ protected:
 public:
 	void InitAssets();
 
-	void Play(ESFXType type, bool is_loop, float volume = -1.0f);
+	void Play(ESFXType type, bool is_loop, float volume = -1.0f, bool is_continuous = false);
 	void StopAll();
 
 	void Destroy();
