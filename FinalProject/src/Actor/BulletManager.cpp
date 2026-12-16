@@ -175,6 +175,18 @@ void CBulletManager::InitPool()
 	ExpandAll(pool_size);
 }
 
+void CBulletManager::ClearActive()
+{
+	for (int i = 0; i < m_pool_sizes.size(); i++)
+	{
+		for (auto it = m_active[i].begin(); it != m_active[i].end(); )
+		{
+			m_inactive[i].push_back(*it);
+			it = m_active[i].erase(it);
+		}
+	}
+}
+
 void CBulletManager::Create(const CVector3D& position, CBullet::EBulletFrom bullet_from, CBullet::EBulletType bullet_type, int atk)
 {
 	if (position.x <= 0 || position.x >= CGame::GRAPH_WIDTH || position.y <= 0 || position.y >= CGame::GRAPH_HEIGHT)

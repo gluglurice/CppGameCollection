@@ -31,12 +31,13 @@ public:
 	};
 
 protected:
-	static map<WPARAM, bool> m_key_pressed;
+	static map<WPARAM, vector<bool>> m_key_pressed;
 	static unsigned m_tick_update;
 	static unsigned m_tick_ship_shoot;
 	static unsigned m_tick_fever;
 	static float m_fever_time;
 	static float m_fever_velocity_times;
+	static int m_ship_index;
 
 	static LRESULT WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
@@ -55,12 +56,13 @@ public:
 	void ListenShipMoveEvent();
 	void ListenRestartEvent();
 
-	void Update();
-	void Draw();
-
 	void Menu();
 	void Start();
 	void SaveBestScore();
+
+	void Update();
+	void Draw();
+
 	void Destroy();
 
 	float GetFeverVelocityTimes();

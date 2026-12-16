@@ -46,4 +46,10 @@ void CUIManager::DrawScore(int score)
 	CGraphic::GetInstance()->DrawTextW(to_wstring(score), { 12, 40, 110, 70 }, DT_LEFT | DT_TOP, D3DCOLOR_RGBA(255, 241, 210, 255));
 }
 
+void CUIManager::DrawPower(int power_level)
+{
+	EUIType ui_type = static_cast<EUIType>(UIT_POWER_0 + power_level);
+	CGraphic::GetInstance()->DrawTex(m_ui_images[ui_type], CVector3D(0.0f, 0.0f, 0.0f), CVector3D(0.0f, 0.0f, 0.0f), CVector3D(0.0f, 0.0f, 0.0f), CVector3D(CGame::SCALE, CGame::SCALE, 1.0f));
+}
+
 GET_SET_FUN_DEFINE(int, CUIManager, m_best_score, BestScore);

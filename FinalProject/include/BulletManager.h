@@ -26,6 +26,7 @@ protected:
 public:
 	void InitAssets();
 	void InitPool();
+	void ClearActive();
 
 	void Create(const CVector3D& position, CBullet::EBulletFrom bullet_from, CBullet::EBulletType bullet_type, int atk);
 

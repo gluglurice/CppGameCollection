@@ -14,6 +14,10 @@ public:
 		UIT_GAME_OVER,
 		UIT_SCORE,
 		UIT_BEST,
+		UIT_POWER_0,
+		UIT_POWER_1,
+		UIT_POWER_2,
+		UIT_POWER_3,
 		UIT_COUNT,
 	};
 
@@ -28,4 +32,5 @@ public:
 	void DrawMenu();
 	void DrawGameOver();
 	void DrawScore(int score);
+	void DrawPower(int power_level);
 };

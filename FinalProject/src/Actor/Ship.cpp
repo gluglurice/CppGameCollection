@@ -60,12 +60,10 @@ void CShip::TakeItem(CItem* item)
 		}
 		m_mp += 34;
 		m_mp = m_mp > m_max_mp ? m_max_mp : m_mp;
-
 		if (m_mp >= m_max_mp)
 		{
 			m_shield = 1;
 		}
-
 		break;
 	default:
 		break;

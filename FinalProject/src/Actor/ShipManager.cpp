@@ -22,6 +22,7 @@ void CShipManager::InitAssets()
 	TiXmlElement* xml_ships = xml_root->FirstChildElement("Ships");
 	for (TiXmlElement* xml_ship = xml_ships->FirstChildElement("Ship"); xml_ship; xml_ship = xml_ship->NextSiblingElement("Ship"))
 	{
+		int is_operable;
 		int width;
 		int height;
 		float scale;
@@ -35,6 +36,7 @@ void CShipManager::InitAssets()
 		int shield;
 		CShip::EBulletType bullet_type;
 
+		xml_ship->QueryIntAttribute("operable", &is_operable);
 		xml_ship->QueryIntAttribute("width", &width);
 		xml_ship->QueryIntAttribute("height", &height);
 		xml_ship->QueryFloatAttribute("scale", &scale);
@@ -95,7 +97,13 @@ void CShipManager::InitAssets()
 			int sprite_index = sprite_state;
 			sprites_map[sprite_index] = make_unique<CSprite>(img, row_num, col_num, center, position, rotation, scale_vec, direction, read_mode, play_row, play_col, frame_terminal, cycle_terminal);
 		}
+
 		m_ship_map[type] = make_unique<CShip>(center, position, rotation, scale_vec, width, height, velocity, max_hp, max_hp, sprites_map, 0, CShip::SC_PLAYER, type, 0, max_mp, atk, firing_rate, def, shield, bullet_type);
+		
+		if (is_operable)
+		{
+			m_operable_ships.push_back(m_ship_map[type].get());
+		}
 	}
 }
 
@@ -119,4 +127,22 @@ unique_ptr<CShip> CShipManager::Create(const CVector3D& position, CShip::EShipCa
 	}
 
 	return make_unique<CShip>(ship->GetCenter(), position, ship->GetRotation(), ship->GetScale(), ship->GetWidth(), ship->GetHeight(), ship->GetVelocity(), ship->GetHP(), ship->GetMaxHP(), new_sprites, 0, ship_camp, ship_type, ship->GetMP(), ship->GetMaxMP(), ship->GetAtk(), ship->GetFiringRate(), ship->GetDef(), ship->GetShield(), ship->GetBulletType());
+}
+
+unique_ptr<CShip> CShipManager::CreateOperableShip(const CVector3D& position, int ship_index)
+{
+	CShip* ship = m_operable_ships[ship_index];
+
+	CActor::SpritesMap new_sprites;
+	for (auto& pair : ship->GetSprites())
+	{
+		new_sprites[pair.first] = make_unique<CSprite>(pair.second->GetImg(), pair.second->GetRowNum(), pair.second->GetColNum(), pair.second->GetCenter(), pair.second->GetPosition(), pair.second->GetRotation(), pair.second->GetScale(), pair.second->GetDirection(), pair.second->GetReadMode(), pair.second->GetPlayRow(), pair.second->GetPlayCol(), pair.second->GetFrameTerminal(), pair.second->GetCycleTerminal());
+	}
+
+	return make_unique<CShip>(ship->GetCenter(), position, ship->GetRotation(), ship->GetScale(), ship->GetWidth(), ship->GetHeight(), ship->GetVelocity(), ship->GetHP(), ship->GetMaxHP(), new_sprites, 0, CShip::SC_PLAYER, ship->GetShipType(), ship->GetMP(), ship->GetMaxMP(), ship->GetAtk(), ship->GetFiringRate(), ship->GetDef(), ship->GetShield(), ship->GetBulletType());
+}
+
+int CShipManager::GetOperableShipCount()
+{
+	return static_cast<int>(m_operable_ships.size());
 }
